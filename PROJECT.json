@@ -1,0 +1,27 @@
+{
+  "schema": "upr/1",
+  "project_id": "rny2s",
+  "title": "Really-Ng-You-Serious (RNY²S)",
+  "profiles": [
+    "business",
+    "software"
+  ],
+  "tier": "standard",
+  "lifecycle": "active",
+  "visibility": "private",
+  "skill_version": "1.2.0",
+  "roles": {
+    "intent": "intent/INTENT.md",
+    "context": "intent/CONTEXT.md",
+    "knowledge": "knowledge/INDEX.md",
+    "constraints": "knowledge/CONSTRAINTS.md",
+    "state": "state/STATUS.md",
+    "artifacts": "artifacts/INDEX.md",
+    "verification": "verification/INDEX.md",
+    "evolution": "history/DECISIONS.md"
+  },
+  "software": {
+    "controls": "harness/CONTROLS.md",
+    "verification": "verification/SOFTWARE.md"
+  }
+}
