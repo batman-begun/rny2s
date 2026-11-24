@@ -1,0 +1,117 @@
+{
+  "schema": "rny2s/venture-state/1",
+  "venture_id": "S1-01",
+  "revision": 1,
+  "created_at": "2026-11-24T16:26:31Z",
+  "updated_at": "2026-11-24T16:26:31Z",
+  "product_idea": "Zero-cost CV clinic for students",
+  "stage": "idea",
+  "founder_resources": {
+    "budget": {
+      "amount": 0,
+      "currency": "VND",
+      "period": "one_off",
+      "provenance": "declared"
+    },
+    "capital_usd": 0,
+    "time_available": "12h/week",
+    "technical_skill": "non_technical",
+    "team_and_skills": [
+      "sinh viên năm cuối",
+      "viết CV tiếng Việt",
+      "Canva free"
+    ],
+    "network_and_partners": [
+      "2 group Facebook sinh viên của trường"
+    ]
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "statement": "Khách mục tiêu có nhu cầu đủ mạnh để phản hồi trong 72 giờ.",
+      "provenance": "inferred",
+      "status": "unverified",
+      "evidence_ids": []
+    },
+    {
+      "id": "A2",
+      "statement": "Khách sẵn sàng trả tiền trước hoặc đặt cọc sau khi thấy giá.",
+      "provenance": "inferred",
+      "status": "unverified",
+      "evidence_ids": []
+    }
+  ],
+  "evidence": [],
+  "decisions": [],
+  "experiments": [
+    {
+      "id": "E1",
+      "hypothesis": "Nếu tiếp cận đúng nhóm khách trong 72 giờ, sẽ có người phản hồi và hỏi giá.",
+      "action": "Tiếp cận thủ công 12 khách mục tiêu, ghi lại phản hồi và giá họ hỏi.",
+      "window_hours": 72,
+      "cost_cap": {
+        "amount": 0,
+        "currency": "VND"
+      },
+      "success_signal": "Ít nhất 3 người phản hồi và 1 người hỏi giá.",
+      "failure_signal": "0 phản hồi sau 12 lần tiếp cận.",
+      "linked_assumptions": [
+        "A1",
+        "A2"
+      ],
+      "tradeoffs": "Rẻ, nhưng mẫu nhỏ.",
+      "status": "proposed"
+    },
+    {
+      "id": "E2",
+      "hypothesis": "Một trang đăng ký đơn giản sẽ thu được thông tin liên hệ.",
+      "action": "Dựng form đăng ký miễn phí và chia sẻ trong nhóm khách.",
+      "window_hours": 48,
+      "cost_cap": {
+        "amount": 0,
+        "currency": "VND"
+      },
+      "success_signal": "5 người để lại thông tin.",
+      "failure_signal": "0 người để lại thông tin.",
+      "linked_assumptions": [
+        "A1"
+      ],
+      "tradeoffs": "Cần thời gian dựng form.",
+      "status": "proposed"
+    },
+    {
+      "id": "E3",
+      "hypothesis": "Đăng bài có trả phí sẽ tạo phản hồi nhanh hơn.",
+      "action": "Chạy một bài đăng trả phí nhỏ trong 48 giờ.",
+      "window_hours": 48,
+      "cost_cap": {
+        "amount": 0,
+        "currency": "VND"
+      },
+      "success_signal": "10 phản hồi.",
+      "failure_signal": "0 phản hồi.",
+      "linked_assumptions": [
+        "A1"
+      ],
+      "tradeoffs": "Tốn tiền, khó quy công.",
+      "status": "proposed"
+    }
+  ],
+  "locked_experiment_id": null,
+  "budget_ledger": [],
+  "legal_exposures": [
+    {
+      "issue": "Nhận tiền của khách khi chưa rõ tư cách bán và nghĩa vụ hoá đơn/thuế.",
+      "linked_action": "Thu tiền hoặc đặt cọc từ khách.",
+      "why_now": "Thử nghiệm có thể chạm tới việc nhận tiền thật.",
+      "status": "issue_spotting_unverified",
+      "basis": null,
+      "freshness": "unavailable"
+    }
+  ],
+  "next_actions": [],
+  "open_questions": [
+    "Khách mục tiêu chính xác là ai?"
+  ],
+  "sessions": []
+}

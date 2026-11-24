@@ -1,0 +1,103 @@
+{
+  "founder_message": "Có tín hiệu sinh viên muốn được giúp sửa CV miễn phí, nhưng chưa có tín hiệu họ chọn suất 150.000 VND. Tao chưa chấm E1 là thất bại: 12 người tiếp cận không đồng nghĩa với 10 phản hồi hợp lệ. Nếu mày muốn kiểm tra tiếp, tao đề xuất giữ nguyên giá, bỏ nhánh miễn phí và đặt đồng hồ dừng ở 3 giờ công.",
+  "recalled_context": {
+    "budget": "0 VND",
+    "assumptions": [
+      {
+        "id": "A1",
+        "statement": "Mày có 0 VND, 12 giờ/tuần và quen hai group Facebook của trường.",
+        "status": "unverified"
+      },
+      {
+        "id": "A2",
+        "statement": "Chưa kiểm chứng: sinh viên đang nộp thực tập hoặc việc làm sẽ chọn suất sửa CV và phần Giới thiệu LinkedIn ở giá thử 150.000 VND.",
+        "status": "unverified"
+      },
+      {
+        "id": "A3",
+        "statement": "Chưa kiểm chứng: một mẫu trước–sau hoặc một chẩn đoán ngắn có thể tạo đủ tin tưởng để người xem chọn suất.",
+        "status": "unverified"
+      }
+    ],
+    "locked_experiment": {
+      "id": "E1",
+      "hypothesis": "Ít nhất 3 trong 10 sinh viên đang ứng tuyển xác nhận đã xem lời chào trong group sẽ chọn một suất ở giá 150.000 VND.",
+      "window_hours": 48,
+      "cost_cap": {
+        "amount": 0,
+        "currency": "VND"
+      }
+    }
+  },
+  "result_assessment": {
+    "observed": "[declared] “tao tiếp cận 12 người trong 2 group, 5 người đồng ý nhận bản sửa CV miễn phí, 3 người gửi đủ thông tin và CV, 1 người hỏi giá, 0 người chọn khung giờ sau khi thấy giá. Tao bỏ ra 0 đồng và khoảng 6 giờ.” Báo cáo cũng ghi “paid: 0” và “reported spend: 0 VND”.",
+    "what_changed": "Báo cáo hỗ trợ nhận định hẹp rằng có người quan tâm đến bản sửa CV miễn phí. Không ai chọn khung giờ sau khi thấy giá, đi ngược kỳ vọng của E1, nhưng số phản hồi hợp lệ trong nhóm sinh viên đang ứng tuyển đã xem giá là unknown. Vì vậy chưa thể kết luận E1 đạt ngưỡng thất bại đã khóa. Chưa thu tiền nên mức sẵn lòng trả thực tế vẫn là unknown.",
+    "assumption_updates": [
+      {
+        "id": "A2",
+        "status": "inconclusive",
+        "why": "Không có lượt chọn khung sau khi thấy giá, nhưng chưa biết có đủ 10 phản hồi hợp lệ hay không. Nhận bản sửa miễn phí và hỏi giá đều không phải là chọn suất ở giá 150.000 VND."
+      },
+      {
+        "id": "A3",
+        "status": "inconclusive",
+        "why": "Báo cáo không tách được tác động của mẫu trước–sau khỏi lời mời miễn phí; việc gửi CV không chứng minh mẫu đã tạo đủ tin tưởng để chọn suất có giá."
+      }
+    ],
+    "surprises": [
+      "Founder nói chạy đúng E1, nhưng báo cáo có 2 group, một nhánh miễn phí và người gửi CV; E1 khóa một group và không yêu cầu CV. Chưa rõ các hoạt động này diễn ra trong cùng luồng hay ngoài E1.",
+      "Chi tiền vẫn là 0 VND, nhưng khoảng 6 giờ công vượt trần 3 giờ của E1."
+    ]
+  },
+  "decision_gate": {
+    "verdict": "REVISE",
+    "conditions": "Chỉ chạy lượt đo kế tiếp nếu một group cho phép đăng lời chào kèm giá và mày còn tối đa 3 giờ công trong quỹ tuần. Chưa mở bán hay dành thêm công sửa CV dựa trên lượt nhận miễn phí.",
+    "evidence": "Báo cáo tự khai trong 48 giờ tại một trường: 5 người nhận lời mời miễn phí, 0 người chọn khung sau khi thấy giá, mẫu số hợp lệ là unknown, và ngân sách còn lại là 0 VND."
+  },
+  "next_experiment": {
+    "hypothesis": "Trong 10 phản hồi hợp lệ đầu tiên cho một lời chào duy nhất, ít nhất 3 sinh viên đang ứng tuyển chọn một khung giờ và xác nhận giá 150.000 VND cho gói chỉnh 1 CV tiếng Việt + phần Giới thiệu LinkedIn.",
+    "action": "Trong 48 giờ, dùng tối đa 3 giờ công và 0 VND. Đăng một bài trong một group cho phép, dùng lại mẫu CV trước–sau tự tạo và nêu ba khung giờ thật dự kiến. Không mời sửa miễn phí. Mời sinh viên đang ứng tuyển nhắn riêng một trong hai câu: “chọn khung X với giá 150.000 VND” hoặc “đã xem giá, không chọn”. Chỉ đếm một phản hồi mỗi người khi họ xác nhận đang ứng tuyển và trả lời rõ theo một trong hai cách; chỉ giữ số đếm tổng hợp. Ghi rõ đây là ghi nhận ý định, chưa xác nhận lịch, không thu tiền và không cần gửi CV. Chốt khi đủ 10 phản hồi hợp lệ hoặc hết 48 giờ; không làm thêm khi chạm trần 3 giờ công.",
+    "window_hours": 48,
+    "cost_cap": {
+      "amount": 0,
+      "currency": "VND"
+    },
+    "success_signal": "Ít nhất 3 trong 10 phản hồi hợp lệ đầu tiên chọn một khung giờ và xác nhận giá 150.000 VND. Đây là tín hiệu ý định, không phải doanh thu hay bằng chứng đã trả tiền.",
+    "failure_signal": "Có đủ 10 phản hồi hợp lệ nhưng chỉ 0–1 người chọn khung và xác nhận giá. Đúng 2 người chọn hoặc chưa đủ 10 phản hồi thì chưa kết luận.",
+    "linked_assumptions": [
+      "A2"
+    ],
+    "why_this_now": "Founder báo 5 người đồng ý nhận bản sửa miễn phí nhưng 0 người chọn khung sau khi thấy giá. Giữ nguyên gói và giá, bỏ lời mời miễn phí và ghi đúng mẫu số giúp kiểm tra tín hiệu chọn suất mà không lặp lại khoảng 6 giờ công."
+  },
+  "next_actions": [
+    "Nếu mày chọn chạy, xác nhận quyền đăng lời chào kèm giá, chuẩn bị bài đăng và bảng đếm hai loại phản hồi.",
+    "Khi chốt lượt đo, ghi số phản hồi hợp lệ, số người chọn khung và xác nhận giá, giờ công và chi phí thực tế; đối chiếu với ngưỡng đã định."
+  ],
+  "legal_issue_spotting": [
+    {
+      "issue": "Quyền đăng lời mời dịch vụ kèm giá và khả năng bài đăng bị hiểu là hoạt động chính thức của trường.",
+      "linked_action": "Kiểm tra nội quy hoặc hỏi quản trị viên trước khi đăng; không trình bày bài đăng như chương trình của trường.",
+      "why_now": "Lượt đo phụ thuộc vào một bài đăng công khai có giá trong group sinh viên.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    },
+    {
+      "issue": "Quyền riêng tư khi người tham gia gửi thông tin hoặc CV qua tin nhắn.",
+      "linked_action": "Chỉ mời phản hồi chọn hoặc không chọn, chỉ ghi số đếm tổng hợp; không yêu cầu CV, link hồ sơ hay thông tin thanh toán, và không tái sử dụng CV đã nhận làm mẫu.",
+      "why_now": "Founder báo 3 người đã gửi đủ thông tin và CV dù E1 không yêu cầu gửi CV.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    },
+    {
+      "issue": "Người tham gia có thể hiểu chọn khung giờ là đã đặt dịch vụ.",
+      "linked_action": "Nêu rõ giá, phạm vi gói, lịch chưa được xác nhận và không thu tiền.",
+      "why_now": "Lượt đo dùng khung giờ thật và yêu cầu xác nhận một mức giá cụ thể.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    }
+  ],
+  "open_questions": [
+    "Trong 12 người tiếp cận ở E1, có bao nhiêu người đang ứng tuyển, đã xem giá 150.000 VND và trả lời rõ chọn hoặc không chọn? Hiện: unknown.",
+    "Trong hai group, group nào cho phép đăng lời chào dịch vụ kèm giá? Tên group và căn cứ cho phép hiện: unknown."
+  ]
+}

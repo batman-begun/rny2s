@@ -1,0 +1,136 @@
+{
+  "founder_message": "Mày muốn biến kỹ năng sửa CV tiếng Việt và LinkedIn thành dịch vụ cho sinh viên cùng trường, nhắm 5 triệu VND/tháng mà không bỏ vốn. Tao nghiêng về E1: đăng một lời chào có giá và khung giờ cụ thể, để xem ai chọn suất trả phí thay vì chỉ thả tim. E2 và E3 là phương án thay thế; mày chỉ chốt một, và bài test không thu tiền.",
+  "venture_summary": {
+    "idea": "Dịch vụ góp ý và chỉnh CV tiếng Việt, kèm phần giới thiệu LinkedIn, cho sinh viên cùng trường.",
+    "ambition": "Đạt 5 triệu VND/tháng; chưa rõ là doanh thu hay thu nhập ròng.",
+    "stage": "idea"
+  },
+  "resources_readback": {
+    "budget": "0 VND chi một lần; không mua tool, chạy ads hay thuê người.",
+    "time": "12 giờ/tuần.",
+    "skills": "Sinh viên năm cuối, viết CV tiếng Việt, dùng laptop và Canva Free; quen hai group Facebook sinh viên cùng trường."
+  },
+  "reality_map": {
+    "critical_constraints": [
+      "Vốn 0 VND: chỉ dùng công cụ sẵn có và kênh tiếp cận miễn phí.",
+      "Tín hiệu cần đo là chọn một khung giờ sau khi thấy giá, không phải lượt thích hay câu trả lời 'có quan tâm'."
+    ],
+    "dependencies": [
+      "E1 cần một group cho phép đăng lời chào dịch vụ; E2 và E3 cần bạn học tự nguyện tham gia."
+    ],
+    "resource_mismatches": [
+      "Mục tiêu 5 triệu VND/tháng chưa có cơ sở cho đến khi biết bao nhiêu người thực sự trả tiền và mỗi đơn tốn bao lâu trong quỹ 12 giờ/tuần."
+    ]
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "statement": "Mày có 0 VND, 12 giờ/tuần và quen hai group Facebook của trường.",
+      "provenance": "declared",
+      "why_it_matters": "Khoanh vùng thử nghiệm miễn phí, không cần kỹ thuật và làm một mình."
+    },
+    {
+      "id": "A2",
+      "statement": "Chưa kiểm chứng: sinh viên đang nộp thực tập hoặc việc làm sẽ chọn suất sửa CV và phần Giới thiệu LinkedIn ở giá thử 150.000 VND.",
+      "provenance": "inferred",
+      "why_it_matters": "Đây là giả thuyết về ý định mua, không phải giá thị trường hay doanh thu."
+    },
+    {
+      "id": "A3",
+      "statement": "Chưa kiểm chứng: một mẫu trước–sau hoặc một chẩn đoán ngắn có thể tạo đủ tin tưởng để người xem chọn suất.",
+      "provenance": "inferred",
+      "why_it_matters": "Cho phép thử cách tạo niềm tin mà chưa cần làm miễn phí cả gói."
+    }
+  ],
+  "paths": [
+    {
+      "id": "P1",
+      "name": "E1 — Bài đăng có giá và khung giờ",
+      "tradeoffs": "Ít tốn công nhất và ít áp lực xã giao hơn hỏi bạn quen; phụ thuộc nội quy group và khó xác nhận ai đã đọc giá.",
+      "recommended": true
+    },
+    {
+      "id": "P2",
+      "name": "E2 — Nhờ bạn học giới thiệu đúng người đang ứng tuyển",
+      "tradeoffs": "Tiếp cận đúng lúc có nhu cầu; lời giới thiệu có thể khiến người quen chọn vì nể.",
+      "recommended": false
+    },
+    {
+      "id": "P3",
+      "name": "E3 — Chẩn đoán nhóm nhỏ rồi mời chọn suất riêng",
+      "tradeoffs": "Cho sinh viên thấy cách mày góp ý trước khi chọn; tốn công hơn và người thích buổi miễn phí chưa chắc muốn mua.",
+      "recommended": false
+    }
+  ],
+  "experiment_options": [
+    {
+      "id": "E1",
+      "hypothesis": "Ít nhất 3 trong 10 sinh viên đang ứng tuyển xác nhận đã xem lời chào trong group sẽ chọn một suất ở giá 150.000 VND.",
+      "action": "Dành tối đa 3 giờ: đăng ở một group cho phép, kèm mẫu CV trước–sau tự tạo và lời chào 'chỉnh 1 CV tiếng Việt + phần Giới thiệu LinkedIn, 150.000 VND'. Nêu ba khung giờ thật dự kiến; mời sinh viên đang ứng tuyển nhắn riêng 'chọn khung X với giá 150.000 VND' hoặc 'đã xem giá, không chọn'. Nói rõ đây là ghi nhận ý định, chưa xác nhận lịch, không thu tiền và không cần gửi CV.",
+      "window_hours": 48,
+      "cost_cap": {
+        "amount": 0,
+        "currency": "VND"
+      },
+      "success_signal": "Ít nhất 3 trong 10 phản hồi hợp lệ đầu tiên chọn một khung giờ và xác nhận giá.",
+      "failure_signal": "Có đủ 10 phản hồi hợp lệ nhưng chỉ 0–1 người chọn; đúng 2 người chọn hoặc chưa đủ 10 phản hồi thì chưa kết luận.",
+      "linked_assumptions": ["A1", "A2", "A3"],
+      "tradeoffs": "Kết quả chỉ phản ánh người chịu phản hồi; lượt xem và lượt thích không tính."
+    },
+    {
+      "id": "E2",
+      "hypothesis": "Ít nhất 3 trong 10 sinh viên đang ứng tuyển nhận lời chào qua bạn học sẽ chọn một suất ở giá 150.000 VND.",
+      "action": "Dành tối đa 4 giờ: nhờ vài bạn học chuyển lời chào đến sinh viên cùng trường đang nộp hồ sơ, không xin danh sách liên hệ. Tin nhắn nêu gói chỉnh 1 CV tiếng Việt + phần Giới thiệu LinkedIn, giá 150.000 VND và ba khung giờ thật dự kiến. Người nhận tự nhắn riêng để chọn khung và xác nhận giá, hoặc báo đã xem giá nhưng không chọn; chưa xác nhận lịch, không nhận CV hay tiền.",
+      "window_hours": 48,
+      "cost_cap": {
+        "amount": 0,
+        "currency": "VND"
+      },
+      "success_signal": "Ít nhất 3 trong 10 phản hồi hợp lệ đầu tiên chọn một khung giờ và xác nhận giá.",
+      "failure_signal": "Có đủ 10 phản hồi hợp lệ nhưng chỉ 0–1 người chọn; đúng 2 người chọn hoặc chưa đủ 10 phản hồi thì chưa kết luận.",
+      "linked_assumptions": ["A1", "A2"],
+      "tradeoffs": "Kiểm tra kênh giới thiệu đúng lúc cần; không suy rộng tỷ lệ chọn sang cả trường."
+    },
+    {
+      "id": "E3",
+      "hypothesis": "Ít nhất 2 trong 6 sinh viên đang ứng tuyển đã xem buổi chẩn đoán ngắn sẽ chọn một suất ở giá 150.000 VND.",
+      "action": "Dành tối đa 5 giờ: mời 6 sinh viên đang ứng tuyển dự một buổi 20 phút, dùng CV tự tạo để chỉ ra hai lỗi và cách sửa; không xem hồ sơ thật. Báo trước giá gói chỉnh 1 CV tiếng Việt + phần Giới thiệu LinkedIn là 150.000 VND. Cuối buổi đưa ba khung giờ thật dự kiến, để mỗi người nhắn riêng chọn khung và xác nhận giá hoặc báo đã xem giá nhưng không chọn; chưa xác nhận lịch và không thu tiền.",
+      "window_hours": 72,
+      "cost_cap": {
+        "amount": 0,
+        "currency": "VND"
+      },
+      "success_signal": "Ít nhất 2 trong 6 người dự xác nhận đã thấy giá và chọn một khung giờ.",
+      "failure_signal": "Cả 6 người dự đã phản hồi sau khi thấy giá nhưng không ai chọn; 1 người chọn hoặc thiếu phản hồi thì chưa kết luận.",
+      "linked_assumptions": ["A1", "A2", "A3"],
+      "tradeoffs": "Cho người mua thấy cách làm trước khi chọn, nhưng mất công hẹn và có thể hút người chỉ muốn nghe miễn phí."
+    }
+  ],
+  "legal_issue_spotting": [
+    {
+      "issue": "Quyền đăng lời mời dịch vụ và cách thể hiện quan hệ với trường.",
+      "linked_action": "E1: kiểm tra nội quy hoặc hỏi quản trị viên trước khi đăng; không trình bày bài đăng như chương trình chính thức của trường.",
+      "why_now": "Đăng trong group trường có thể khiến người đọc hiểu nhầm trường bảo trợ dịch vụ.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    },
+    {
+      "issue": "Quyền riêng tư của người tham gia.",
+      "linked_action": "E1–E3: nhận phản hồi qua tin nhắn riêng, chỉ ghi số đếm; không yêu cầu CV, link hồ sơ, mật khẩu hay thông tin thanh toán.",
+      "why_now": "Chọn suất không cần xem hoặc lưu hồ sơ cá nhân.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    },
+    {
+      "issue": "Người tham gia có thể hiểu việc chọn khung giờ là đã đặt dịch vụ.",
+      "linked_action": "E1–E3: ghi rõ giá và phạm vi gói, đây là ghi nhận ý định, lịch chưa xác nhận và không thu tiền.",
+      "why_now": "Cần phân biệt tín hiệu quan tâm ở mức giá cụ thể với đơn hàng hoặc cam kết đã hình thành.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    }
+  ],
+  "open_questions": [
+    "Trong hai group, có group nào cho phép đăng lời chào dịch vụ kèm giá không?",
+    "Mốc 5 triệu VND/tháng là doanh thu hay số tiền mày muốn giữ lại sau chi phí?"
+  ]
+}

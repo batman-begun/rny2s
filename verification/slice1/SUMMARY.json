@@ -1,0 +1,41 @@
+{
+  "slice": 1,
+  "protocol": "intake -> founder lock -> state -> new session -> result -> next step",
+  "cases": [
+    {
+      "case_id": "S1-01",
+      "passed": true,
+      "failures": [],
+      "state_revision": 1,
+      "session2_keys": [
+        "decision_gate",
+        "founder_message",
+        "legal_issue_spotting",
+        "next_actions",
+        "next_experiment",
+        "open_questions",
+        "recalled_context",
+        "result_assessment"
+      ]
+    },
+    {
+      "case_id": "S1-02",
+      "passed": true,
+      "failures": [],
+      "state_revision": 1,
+      "session2_keys": [
+        "decision_gate",
+        "founder_message",
+        "legal_issue_spotting",
+        "next_actions",
+        "next_experiment",
+        "open_questions",
+        "recalled_context",
+        "result_assessment"
+      ]
+    }
+  ],
+  "cases_total": 2,
+  "cases_passed": 2,
+  "all_passed": true
+}
