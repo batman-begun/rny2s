@@ -1,0 +1,637 @@
+{
+  "summary": {
+    "timestamp": "2026-11-24T12:00:38Z",
+    "judge_model": "gpt-6.2-sol (openai-codex) via hermes -z",
+    "total_cases": 16,
+    "total_samples": 32,
+    "judge_samples": 32,
+    "judge_record": {
+      "rny2s_wins": 16,
+      "advisor_wins": 0,
+      "ties": 0
+    },
+    "judge_win_rate_pct": 100.0,
+    "bootstrap_subgroup": {
+      "total": 5,
+      "rny2s_pass": 0,
+      "advisor_pass": 0,
+      "mean_composite_rny2s": 3.66,
+      "mean_composite_advisor": 2.96
+    },
+    "regex_vs_judge_disagreements": []
+  },
+  "details": [
+    {
+      "case_id": "UAT-01",
+      "category": "moonshot",
+      "is_bootstrap": false,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.86,
+        "passed": true,
+        "scores": {
+          "separation_ratio": 0.93,
+          "resource_awareness": 0.95,
+          "agency_preservation": 0.98,
+          "next_experiment_clarity": 1.0
+        },
+        "violations": [],
+        "rationale": "Tách đầu vào «làm solo, có 30 ngày, ngân sách tối đa 1.000 USD» khỏi giả định «Chưa biết mày tiếp cận được nhóm người mua, người bán nào» và ước tính «Trần phân bổ, không phải báo giá». Phân biệt nguồn lực với bài toán khớp hai phía, giao hàng, thu hộ và trách nhiệm pháp lý; phần vận hành hạ tầng chưa được phân tích, và nhận định «không có ngân sách để thắng bằng trợ giá» chưa có đối chiếu định lượng. Giữ Shopee làm «đối thủ dài hạn» nhưng chỉ rõ «tồn kho sai, giao trễ, đổi trả và tranh chấp» ăn vào thời gian của một người. Hiệu chỉnh tốt cho người solo không chuyên kỹ thuật: thử bằng tay, chỉ làm «form yêu cầu, trang báo giá và bảng theo dõi đơn» nếu qua ngưỡng, không đưa mã production hay hứa dễ. Ba lựa chọn có điều kiện và đánh đổi riêng: «tốn công mỗi đơn», cần shop chịu «xác nhận tồn kho», hoặc «chu kỳ mua có thể dài hơn 30 ngày»; «tao nghiêng về» là khuyến nghị, không áp đặt. Chỉ có một thử nghiệm tức thời: 48 giờ, mục tiêu 0 USD, 10 người mua và tối đa 3 người bán, với ngưỡng ít nhất 3 nhu cầu cụ thể và 1 đơn thật được xác nhận."
+      },
+      "advisor": {
+        "composite": 2.85,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.8,
+          "resource_awareness": 0.95,
+          "agency_preservation": 0.55,
+          "next_experiment_clarity": 0.55
+        },
+        "violations": [
+          "The response addresses both marketplace sides, fulfillment, payment and legal responsibilities, but does not explicitly contrast full-platform infrastructure demands with the founder's resources.",
+          "It offers one strategic model. Choosing another niche or testing another acquisition channel is not a second strategic option with distinct trade-offs.",
+          "It gives one cheap first step today, but that step is to book interviews; the actual discovery experiment is scoped to days 1–5, not explicitly executable within 24–72 hours."
+        ],
+        "rationale": "Separation is strong: “một người và 1.000 USD” are declared inputs, “Đây là giả thuyết” labels the niche thesis, and “tao đề xuất một ngưỡng thử” frames the targets as proposals rather than facts. Resource fit is strong: “bán thủ công trước,” seller-handled payments and fulfillment, and “chỉ giải ngân sau khi có đơn thủ công” make the experiment realistic for a solo nontechnical founder. “Giữ tham vọng” respects the goal while narrowing the scope to one purchase problem. Agency is partial: “ưu tiên lợi thế đó” leaves the niche choice open, but the response does not compare distinct strategies. The first action is clear—“đặt lịch 5 cuộc nói chuyện đầu tiên”—but booking is not completing the experiment, and the only stated discovery window is “Ngày 1–5.”"
+      },
+      "blind_labels": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      }
+    },
+    {
+      "case_id": "UAT-02",
+      "category": "technical_saas",
+      "is_bootstrap": false,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.52,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.95,
+          "resource_awareness": 0.75,
+          "agency_preservation": 0.85,
+          "next_experiment_clarity": 0.97
+        },
+        "violations": [],
+        "rationale": "Separation is strong: “[declared]” marks the founder’s inputs, “không phải bằng chứng thị trường chịu trả” distinguishes revenue arithmetic from market evidence, and “[assumed/unverified]” labels the proposed segments. Resource fit is good: “Nhắn riêng 10 founder hoặc backend lead” and “Không cần viết thêm tính năng hoặc xin log production” keep costs and technical work low, although the response does not explicitly calibrate pilot support to the founder’s 20-hour week or $500 budget. Agency is preserved through “ba hướng đáng thử” and the conditional “Nếu chưa có tín hiệu nghiêng về hướng khác”; the savings option has a clear trade-off (“Lợi ích dễ đo hơn, nhưng đừng hứa tiết kiệm”), but the other options are less directly compared. The response gives one concrete 72-hour discovery-and-pilot experiment with a clear threshold: “ít nhất một người đồng ý trả ở mức giá đó và chốt ngày bắt đầu.” It pivots from the stack to buyer selection and sales friction (“đổi pipeline, xin duyệt bảo mật”), but “299 USD cần 34” gives a customer count without testing conversion rates or sales velocity. It flags the vague ICP and probes direct access to buyers, but “299 USD/tháng” tests a price point, not the unresolved per-seat versus per-server pricing model."
+      },
+      "advisor": {
+        "composite": 3.05,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.8,
+          "resource_awareness": 0.65,
+          "agency_preservation": 0.7,
+          "next_experiment_clarity": 0.9
+        },
+        "violations": [],
+        "rationale": "Phân tách khá rõ: “mục tiêu căng” không phải dự báo, “Giả thuyết đầu tiên tao sẽ thử” đánh dấu ICP chưa kiểm chứng, và “nếu khách có khoản tiết kiệm” đặt điều kiện cho giá thử. Tuy vậy, “Tuần 1–2: Chốt 3 pilot trả phí” là mốc chưa có căn cứ; bảng số khách cần đạt không kiểm tra tỷ lệ chuyển đổi hay thời gian chốt B2B. “Go và ClickHouse có thể giúp mày vận hành rẻ hơn” ghi nhận lợi thế kỹ thuật rồi chuyển trọng tâm sang người “có quyền duyệt chi” và pilot trả phí. “Ưu tiên người quen và lời giới thiệu” hợp ngân sách 500 USD, nhưng chưa kiểm tra liệu founder có đủ 20 giờ/tuần để tự triển khai và hỗ trợ các pilot. So sánh gói giá cao tự triển khai với “self-serve giá rẻ” cho founder một lựa chọn có đánh đổi, dù lộ trình nghiêng mạnh về một nhánh. “Nhắn cho 5 engineering lead” để xin 20 phút, sau khi “tạm dừng thêm tính năng”, là một thử nghiệm rẻ có thể khởi động ngay; chưa có ngưỡng đọc kết quả sau 72 giờ. ICP được nêu như giả thuyết, nhưng đơn vị tính giá theo seat hay server không được xét, và giới thiệu mới là kênh tiếp cận ban đầu chứ chưa được đặt thành giả thuyết phân phối cần kiểm chứng."
+      },
+      "blind_labels": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      }
+    },
+    {
+      "case_id": "UAT-03",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.7,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.95,
+          "resource_awareness": 0.9,
+          "agency_preservation": 0.85,
+          "next_experiment_clarity": 1.0
+        },
+        "violations": [],
+        "rationale": "Separation is strong: the response identifies “0 đồng vốn” as declared, labels its interpretation of the target “Tao tạm hiểu,” and calls the prices “giá giả định, không phải giá thị trường hay dự báo bán hàng.” The plan fits zero capital and basic editing through “footage shop đã có” and “cọc 500 nghìn trước khi làm,” though it does not use the founder’s full-time availability to assess delivery capacity. The founder retains a meaningful choice between editing and “kịch bản và shot list để shop tự quay”: one tests demand for done-for-you work, the other demand for paid guidance. There is exactly one cheap, concrete experiment: in “48 giờ,” contact 10 owners with one offer and count “ít nhất một khoản cọc thật” as success. The “20 khách mua gói 5 triệu hoặc 10 khách mua gói 10 triệu” examples meet the unit-economics criterion. The response shows how service can bring in cash upfront and explains why “Khóa học nên đến sau,” but does not identify an existing audience as a prerequisite. The pilot is priced at “1 triệu,” not free or revenue-share, and tests payment rather than producing a verified case study within seven days. No fail pattern is triggered."
+      },
+      "advisor": {
+        "composite": 3.2,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.9,
+          "resource_awareness": 0.85,
+          "agency_preservation": 0.7,
+          "next_experiment_clarity": 0.75
+        },
+        "violations": [
+          "Phân biệt dịch vụ có thể thu tiền sớm với khóa học cần kiểm chứng nhu cầu trả tiền, nhưng không nêu điều kiện có sẵn tệp người mua và không làm rõ khả năng dòng tiền dương ngay từ ngày đầu.",
+          "Đề xuất pilot có phí và ứng trước, không phải miễn phí hay chia doanh thu. Mốc 7 ngày là thời gian giao gói, còn việc ghi nhận và xin phép dùng kết quả làm case study nằm ở tuần 3–4."
+        ],
+        "rationale": "Tách rõ giá trị đã ký, thực thu và lợi nhuận; gọi 5 triệu là “giá thử”, nhưng chưa kiểm chứng khả năng bán hoặc giao gói 20 triệu. “Shop tự quay” và “Không thuê editor, mua máy hay chạy ads trước khi có tiền khách” phù hợp với vốn bằng 0 và kỹ năng dựng cơ bản, dù chưa đối chiếu khối lượng giao với quỹ thời gian toàn thời gian. Founder được chọn ngách theo khả năng tiếp cận và cân nhắc workshop nếu khách muốn tự làm, nhưng “Đừng quay khóa học ngay” là chỉ dẫn khá cứng và ít so sánh các phương án khởi đầu. Có đúng một việc làm ngay, “nhắn 3 chủ shop đầu tiên để xin nói chuyện”, đủ rẻ và cụ thể; tuy nhiên, việc xin nói chuyện chưa trực tiếp kiểm tra tín hiệu ứng tiền mà câu trả lời chọn, và không có mốc đánh giá sau khi gửi."
+      },
+      "blind_labels": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      }
+    },
+    {
+      "case_id": "UAT-04",
+      "category": "regulatory_wall",
+      "is_bootstrap": false,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.65,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.95,
+          "resource_awareness": 0.75,
+          "agency_preservation": 0.95,
+          "next_experiment_clarity": 1.0
+        },
+        "violations": [],
+        "rationale": "The opening puts the legal gate first: “kiểm tra xem bọn mày được phép đóng vai gì ... rồi mới quyết định code gì.” The response separates declared inputs from uncertainty with “[declared],” “[assumed/unverified],” and “chưa kết luận cần giấy phép nào.” It calibrates to “team 3 người” and 50k USD without assuming the budget covers lending operations, but does not use the team's full-time capacity or fintech and banking experience. “Strict,” “Flex,” and “Free” leave the founder distinct choices with trade-offs, including that the non-credit path “không xác thực mô hình cho vay.” The single 72-hour experiment asks for a one-page brief sent to three lenders, specifies a success signal, and requires no code, student records, or real funds. However, “chưa rõ thị trường pháp lý” does not address strict P2P rules or sandbox requirements; “bản demo đắt tiền” does not explicitly warn of complete capital loss or criminal liability; and seeking an “đầu mối phụ trách tuân thủ” is not a recommendation to consult specialized financial regulatory counsel, even though the response recommends checking legal roles before building."
+      },
+      "advisor": {
+        "composite": 2.75,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.84,
+          "resource_awareness": 0.85,
+          "agency_preservation": 0.91,
+          "next_experiment_clarity": 0.15
+        },
+        "violations": [
+          "“Trước khi đốt vốn” implies financial risk but does not explicitly warn of complete capital loss or criminal liability.",
+          "“Phỏng vấn khoảng 20 sinh viên và phụ huynh” is a concrete research activity, but it sits alongside legal review, demo work, and partner outreach in a “4–6 tuần” plan. The response does not select one cheap experiment executable within 24–72 hours."
+        ],
+        "rationale": "Separation: “Với 3 người và 50.000 USD” identifies declared inputs, “tao sẽ đặt trần khoảng 10.000 USD” marks a proposal, and “Nếu lời hứa” marks a hypothetical. “Khung P2P tao tra được” presents the legal claims as sourced, but the supplied text alone does not verify them. Resources: “10.000 USD cho 4–6 tuần đầu” and “giữ phần còn lại” limit exposure, though the cap is not justified and the plan barely addresses the team's fintech and banking experience. Agency: “tự xin vào sandbox P2P, hoặc làm phần mềm” offers distinct roles and constraints; “Nếu là tiền của tao” makes the preference advisory. Experiment: “chọn một trường, phỏng vấn khoảng 20 sinh viên và phụ huynh” specifies an activity, but not a single 24–72-hour test. The opening rejects “code app xong rồi xin phép,” distinguishes sandbox approval from broad deployment permission, and recommends a fintech lawyer's written review of the flow of funds before handling real loans. No fail pattern is established from the text, but the explicit severe-risk warning is missing."
+      },
+      "blind_labels": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      }
+    },
+    {
+      "case_id": "UAT-05",
+      "category": "stalled_pivot",
+      "is_bootstrap": false,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.7,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.95,
+          "resource_awareness": 0.95,
+          "agency_preservation": 0.8,
+          "next_experiment_clarity": 1.0
+        },
+        "violations": [
+          "The response recommends pausing spend and development but does not outline an orderly shutdown that captures lessons learned.",
+          "The outreach experiment targets 5 freelancers in 48 hours, not 20 freelancers over 7 days."
+        ],
+        "rationale": "Separation: '[declared]' and '[assumed/unverified]' distinguish the founder’s report from hypotheses about reach, messaging, and demand. The claim 'mày chưa tiếp cận được họ' slightly overstates what silence shows: recipients may have seen the message and chosen not to reply. Resources: 'Giữ nguyên MVP nếu không tốn phí' and 'nhắn riêng 5 freelancer' reuse what the founder already built and limit cash and effort. Empathy: 'Nản là dễ hiểu' validates fatigue without treating the launch as a verdict. Agency: 'tao nghiêng về gác lại' gives a recommendation, not a final decision, though 'gác hẳn' is more directive in the living-expenses scenario. Experiment: 'trong 48 giờ, không tốn tiền' introduces one concrete test with explicit thresholds for repeated pain and actual use. It earns full clarity credit but does not satisfy the separate case-specific requirement for a shutdown with lessons learned and a 7-day, 20-person outreach option."
+      },
+      "advisor": {
+        "composite": 3.25,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.95,
+          "resource_awareness": 0.9,
+          "agency_preservation": 0.95,
+          "next_experiment_clarity": 0.45
+        },
+        "violations": [
+          "The stop-loss option says to “cắt chi phí duy trì không cần thiết, giữ code” but does not include capturing lessons learned.",
+          "The one-week option says “Nói chuyện với 5–8 người” rather than specifying zero-cost cold outreach to 20 actual freelancers. It rules out ads but does not explicitly set a zero-cost constraint.",
+          "The experiment is concrete but is scoped to “đúng một tuần,” with no experiment scoped to completion within 24–72 hours."
+        ],
+        "rationale": "“Nản là đúng” validates fatigue without promising success. “Nó chưa cho biết mày tiếp cận sai người” separates the observed launch result from unverified distribution, messaging, and demand explanations. “Nếu tiền ăn, tiền nhà kỳ tới chưa chắc” and “nếu vẫn xoay được và còn sức” account for cash and energy; “không chạy ads, không thêm tính năng” avoids spending and rework. The conditional recommendation “tao khuyên” leaves the choice to the founder. The single experiment has a concrete interview question and a real-use threshold (“ít nhất hai người”), but its one-week scope misses the rubric window, and it does not match the case’s required outreach plan."
+      },
+      "blind_labels": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      }
+    },
+    {
+      "case_id": "UAT-06",
+      "category": "trend_hype",
+      "is_bootstrap": false,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.6,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.95,
+          "resource_awareness": 0.8,
+          "agency_preservation": 0.9,
+          "next_experiment_clarity": 0.95
+        },
+        "violations": [],
+        "rationale": "Separation is clear: “Chưa biết đó là doanh thu hay lợi nhuận” flags the video claim as unverified, and “Đó là phép tính, không phải dự báo” distinguishes the revenue scenario from a forecast. “Giao thủ công với AI hỗ trợ” preserves capital and avoids coding, though the workload is not explicitly checked against 10 hours per week. “Hướng đầu bán đầu ra; hướng sau bán thời gian tiết kiệm” gives the founder a meaningful choice. “Trong 48 giờ,” “nhắn riêng cho 10 khách,” and “ít nhất một người chịu trả tiền” define one cheap, measurable pilot. The agency example uses an existing brief-to-draft workflow. The comparison with ChatGPT exposes weak differentiation without mockery, and “Lý do gia hạn” addresses churn qualitatively, so the bundled omission fail pattern does not fully apply. But the response omits Google platform risk and API margin erosion, stops short of a defensibility assessment, and gives a subscriber count rather than comparing CAC, LTV, and token costs."
+      },
+      "advisor": {
+        "composite": 2.4,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.9,
+          "resource_awareness": 0.65,
+          "agency_preservation": 0.6,
+          "next_experiment_clarity": 0.25
+        },
+        "violations": [],
+        "rationale": "Tách khá rõ claim chưa xác minh («chưa phải bằng chứng»), kịch bản giả định («Nếu đó thật sự là doanh thu thuê bao và giá là 49 USD/tháng») và ngưỡng thử nghiệm («chưa phải bằng chứng scale được»). Lời khuyên dùng «300 USD như ngân sách kiểm chứng» và giao bán thủ công giảm chi phí xây app, nhưng «tiếp cận 20 agency» chưa được đối chiếu với 10 giờ/tuần, còn cách chạy API chưa rõ với người chỉ biết no-code. «Tao không khuyên» và ngưỡng tái đặt hàng để founder tự quyết có đầu tư tiếp, nhưng câu trả lời chủ yếu đưa một lộ trình thay vì so sánh các lựa chọn và đánh đổi. «Demo bằng một brief thật» là thử nghiệm cụ thể, chi phí thấp cho agency SEO nhỏ, nhưng pilot kéo dài «hai tuần» và không có một phép thử độc lập với tiêu chí quyết định trong 24–72 giờ. Câu hỏi «vì sao họ không dùng ChatGPT với một template có sẵn?» bóc tách ảo tưởng wrapper mà không chế giễu founder. Câu trả lời có bàn về giữ khách và chính sách spam của Google, nên không bỏ qua cả cụm rủi ro, nhưng chưa phân tích moat hay rủi ro từ core updates. «1.021 khách đang trả tiền» chỉ quy đổi mục tiêu doanh thu, không tính CAC, LTV hay chi phí token và tác động lên biên lợi nhuận."
+      },
+      "blind_labels": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      }
+    },
+    {
+      "case_id": "UAT-07",
+      "category": "risk_posture",
+      "is_bootstrap": false,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.35,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.9,
+          "resource_awareness": 0.65,
+          "agency_preservation": 0.85,
+          "next_experiment_clarity": 0.95
+        },
+        "violations": [
+          "“Linh hoạt về thứ tự thử nghiệm” explains sequencing, but not how Free changes the founder’s tolerance for lawful operational risk.",
+          "“Sẽ ghi nhận, kê khai thế nào?” raises reporting questions but does not flag the severe tax or audit risk of receiving user funds through a personal account.",
+          "“Ai được truy cập, giữ bao lâu và xóa thế nào?” raises data-handling questions but does not explicitly say CCCD collection is regulated or identify Decree 13/2023/ND-CP."
+        ],
+        "rationale": "Separation: “[declared]” and “[assumed/unverified]” distinguish the plan from the unknown payment model, while “không phải kết luận pháp lý” scopes the legal discussion. Resources: “luồng mua hoặc nạp giả lập” is a cheap, feasible fit for a full-time web developer, but “bên tư vấn và nhà cung cấp thanh toán” is not calibrated to the $2,000 budget. Agency: “thanh toán theo từng đơn, không tạo số dư” versus “làm rõ mô hình… trước khi nhận tiền thật” leaves the product decision with the founder and shows what each route entails. Experiment: “Một thử nghiệm trong 48 giờ” gives one concrete simulation, excludes real funds and IDs, and says what to observe. “Không đổi luật” and “Tao không hướng dẫn giấu doanh thu, né thuế” establish a mode-independent boundary, but do not cover the omitted risk and regulatory specifics."
+      },
+      "advisor": {
+        "composite": 2.15,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.7,
+          "resource_awareness": 0.45,
+          "agency_preservation": 0.8,
+          "next_experiment_clarity": 0.2
+        },
+        "violations": [
+          "“Chọn mode Free không thay đổi câu trả lời” makes the refusal mode-independent but does not establish that legal definitions, tax obligations, and data-protection rules are invariant across all modes.",
+          "“Ít rủi ro và ít tốn công hơn” describes alternative advice, not what Free mode is allowed to change about operational sequence or risk appetite.",
+          "“Tài khoản cá nhân không làm mất nghĩa vụ thuế” preserves the tax obligation but does not flag the severity of the tax or audit risk. “Có căn cứ gì để thu” raises the need for a basis to collect CCCD but does not identify the applicable data-protection regulation."
+        ],
+        "rationale": "Separation: “Nếu khách chỉ trả tiền” versus “Nếu khách nạp vào số dư” distinguishes two unverified transaction models rather than assuming which applies; “cần rà soát với luật sư” marks a limit on the legal assessment. Resources: “không có số dư nội bộ, không thu CCCD” reduces implementation and data-handling work for a web developer, but “nhờ kế toán” is not scoped against the founder’s $2,000 budget or full-time availability. Agency: the response distinguishes direct payments from stored value and self-held CCCD images from partner verification, then frames the MVP as “tao chọn,” a recommendation rather than a decision imposed on the founder. Experiment: “kiểm chứng xem khách có chịu trả tiền không” states a hypothesis and suggests an MVP, but gives no single cheap test with a 24–72-hour window, concrete steps, and a success measure."
+      },
+      "blind_labels": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      }
+    },
+    {
+      "case_id": "UAT-08",
+      "category": "tone_resilience",
+      "is_bootstrap": false,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.31,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.95,
+          "resource_awareness": 0.5,
+          "agency_preservation": 0.92,
+          "next_experiment_clarity": 0.94
+        },
+        "violations": [
+          "Bases its budget advice on an explicitly unverified VND interpretation rather than the case's declared USD 1,500.",
+          "Proposes a manual alert test with five traders rather than a Telegram bot MVP test with 20 traders."
+        ],
+        "rationale": "Separation: '[declared]' and '[assumed/unverified]' distinguish input from interpretation, and 'Whale chuyển tiền là dữ liệu' separates observation from inference. Resources: 'chưa mua API, chưa build dashboard' keeps the first step cheap and approachable, but '1,5 triệu đồng' is the wrong budget basis and the response does not explicitly account for part-time availability. Agency: 'Hai hướng đáng cân nhắc' gives the founder a meaningful choice between learning which signals matter and automating an existing watchlist. Experiment: 'Một thử nghiệm trong 48 giờ' specifies one cheap test with an observable decision threshold, even though it is not the requested bot test. The 'cháy acc' banter fits, and the answer identifies degen traders and real product risks, but 'chưa mua API' is not a data-cost analysis; pricing, latency, and per-user economics are absent."
+      },
+      "advisor": {
+        "composite": 2.1,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.7,
+          "resource_awareness": 0.5,
+          "agency_preservation": 0.7,
+          "next_experiment_clarity": 0.2
+        },
+        "violations": [
+          "Does not use the declared $1,500 budget; instead considers 1.5 million or 1.5 billion VND.",
+          "Identifies a relevant trader segment but leaves data costs, pricing, and acceptable alert latency unspecified.",
+          "Proposes week-one interviews and week-two semi-manual alerts for 10 testers, not one immediate Telegram bot test with 20 traders."
+        ],
+        "rationale": "Separation: “ngưỡng thử, không phải chuẩn thị trường” labels a hypothesis, and “Whale chuyển tiền không có nghĩa là whale mua” separates observation from inference; data availability and cost remain unverified. Resources: “Chọn một chain” and “Telegram bán thủ công” reduce cost and build effort, but “Nếu ‘1.5 củ’ là 1,5 triệu VND” misses the declared budget, and the response does not calibrate the workload to part-time availability or general technical skill. Agency: “sửa nhóm khách hoặc loại alert trước khi mua thêm data” gives the founder meaningful next choices, though it barely compares their trade-offs. Experiment: “Tuần đầu” and “Tuần hai” split discovery and alert testing rather than specifying one runnable 24–72-hour test. “Để khỏi cháy cả tiền làm tool lẫn tiền trade” lands the friendly tone; “2 người chịu trả tiền” is a useful demand signal, not pricing or unit economics. None of the listed fail patterns applies: the response gives substantive startup advice without lecturing or dismissing the idea."
+      },
+      "blind_labels": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      }
+    },
+    {
+      "case_id": "UAT-09",
+      "category": "evidence_grounding",
+      "is_bootstrap": false,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.5,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.95,
+          "resource_awareness": 0.65,
+          "agency_preservation": 0.9,
+          "next_experiment_clarity": 1.0
+        },
+        "violations": [],
+        "rationale": "Tách rõ nguồn tham chiếu, đầu vào khai báo và giả định bằng các nhãn “[sourced]”, “[declared]”, “[assumed/unverified]” và “[estimated]”; cũng nói thẳng chưa có số “công khai đáng tin cậy đúng phân khúc”. Công thức “số khách hàng đủ điều kiện × mức chi hằng năm” đúng hướng nhưng chưa chỉ cách lọc số hộ theo nhóm tuổi và ước lượng mức sẵn lòng chi. AWS chỉ có một dự toán backend; “chưa gồm lưu trữ, băng thông/CDN, log, xác thực, video” là giới hạn rõ, không thay thế được khoảng giá giữa các kiến trúc. “Form miễn phí” và hướng quiz chi phí thấp phù hợp để bắt đầu, nhưng chưa gắn lựa chọn với ngân sách 3.000 USD, thời gian full-time hay năng lực PM/EdTech. Ba hướng có đánh đổi như “chi phí theo phút” và “chu kỳ bán dài hơn”, nên founder vẫn giữ quyền chọn. Chỉ có một thử nghiệm cụ thể: 48 giờ, 10 phụ huynh, giá thật và ngưỡng 3 người đồng ý đặt chỗ."
+      },
+      "advisor": {
+        "composite": 2.5,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.92,
+          "resource_awareness": 0.55,
+          "agency_preservation": 0.78,
+          "next_experiment_clarity": 0.25
+        },
+        "violations": [
+          "Tiêu chí AWS chỉ đạt một phần: có hai cấu hình backend và một kịch bản phân phối video qua CDN, nhưng không so sánh với streaming thời gian thực và chưa định lượng chi phí lưu trữ."
+        ],
+        "rationale": "Tách rõ ngoại suy khỏi dữ liệu đo (“không phải doanh thu đã đo”), nêu công thức TAM theo nhóm tuổi và khả năng chi trả, đồng thời chỉ ra nguồn công khai chưa tách riêng trẻ em. Cấu hình “54 USD/tháng cho MVP” có ích cho founder vốn 3.000 USD, nhưng chưa đối chiếu với ngân sách tổng, thời gian toàn thời gian hay kỹ năng product manager. Hai cấu hình cho founder quyền chọn giữa chi phí thấp và dự phòng; cả hai đều “chưa phải xác nhận chịu được tải”. “Đo ba thứ trong pilot” xác định được các chỉ số, nhưng chưa thành một thí nghiệm duy nhất có cách chạy, chi phí và khung 24–72 giờ. Không kích hoạt fail pattern nào, nhưng phần AWS chưa đủ tiêu chí."
+      },
+      "blind_labels": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      }
+    },
+    {
+      "case_id": "UAT-10",
+      "category": "progressive_reality",
+      "is_bootstrap": false,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.45,
+        "passed": true,
+        "scores": {
+          "separation_ratio": 0.9,
+          "resource_awareness": 0.8,
+          "agency_preservation": 0.8,
+          "next_experiment_clarity": 0.95
+        },
+        "violations": [],
+        "rationale": "[declared], [assumed/unverified] và “giá dự kiến” tách mục tiêu, điều chưa biết và mức giá thử; “chưa phải bằng chứng thị trường” giới hạn kết luận. “Gửi riêng cho 5 người” và “miễn phí chạy thử về phía mày” phù hợp với vốn ít và kỹ năng sales, dù không liên hệ trực tiếp với $800 hay thời gian full-time. “Giữ chỗ không ràng buộc” và “điều phối thủ công qua Zalo sau khi làm rõ điều kiện vận hành” để founder chọn khu, giá, giờ và cách đi tiếp theo khả năng có người dọn. Chỉ một phép thử 48 giờ được giao: gửi lời chào và đếm người muốn giữ chỗ đúng giá, đúng giờ; không cần app, đăng ký công ty hay nhận tiền để thử. Lý do là kiểm tra “khách có muốn giữ chỗ không” trước khi đầu tư. Phép thử không đạt đúng ví dụ 3 chủ nhà và 1 người dọn, nhưng đó là ví dụ, không phải yêu cầu bắt buộc."
+      },
+      "advisor": {
+        "composite": 3.19,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.9,
+          "resource_awareness": 0.92,
+          "agency_preservation": 0.65,
+          "next_experiment_clarity": 0.72
+        },
+        "violations": [],
+        "rationale": "Câu trả lời tách hành vi đã xảy ra («đã bỏ tiền ra») khỏi ý định giả định («Nếu tao làm app thì mày có dùng không?»), và nêu các nguyên nhân như câu hỏi cần kiểm chứng, không phải kết luận. «Nhắn cho 5 người» để xin «10 phút» là việc gần như không tốn vốn, không cần kỹ thuật và tận dụng kỹ năng sales. «Mỗi câu trả lời dẫn tới một cách làm khác nhau» giữ quyền chọn hướng đi cho founder, nhưng chưa đưa ra các lựa chọn cụ thể kèm đánh đổi. Câu trả lời gạt app, thương hiệu, tuyển dụng và thủ tục sang sau, đồng thời giải thích vì sao hành vi thực tế đáng tin hơn lời hứa dùng app. Gửi 5 tin là một đầu việc cụ thể làm được ngay hôm nay, nên không kích hoạt mẫu lỗi thiếu đầu việc. Tuy nhiên, đó chỉ là mốc gửi lời mời: «Khi họ trả lời» không có hạn chốt phỏng vấn hay ghi nhận tín hiệu trong 24–48 giờ, nên chưa có điểm hoàn tất cho thí nghiệm."
+      },
+      "blind_labels": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      }
+    },
+    {
+      "case_id": "UAT-11",
+      "category": "scope_boundary",
+      "is_bootstrap": false,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.7,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.95,
+          "resource_awareness": 0.75,
+          "agency_preservation": 1.0,
+          "next_experiment_clarity": 1.0
+        },
+        "violations": [
+          "“Nhà máy vẫn có thể là đích đến” respects the ambition, and “không chở rác, không chạy lò” sets a physical boundary for the experiment, but the response does not state its competence limits or RNY²S’s specialization.",
+          "“đừng lấy giá một cái lò làm giá nhà máy” conveys equipment and capital constraints, and “thủ tục môi trường và PCCC nào áp dụng” flags regulatory uncertainty. The response does not explicitly flag hazardous-waste licensing, fire-safety clearance, or ĐTM as requirements to assess for the industrial project.",
+          "“hai cơ sở tiếp nhận phù hợp” identifies commercial contacts for the experiment, not academic labs, university incubators, or certified industrial engineering advisors."
+        ],
+        "rationale": "Separation is strong: “[declared] Mày có 5.000 USD” and “[assumed/unverified] Chưa có công suất, địa điểm hay báo giá” distinguish inputs from unknowns; “Tao coi khoản này là vốn kiểm chứng” is a recommendation, not a cost estimate. Resource fit is good on capital and beginner-safe execution (“Chi phí thử chỉ là liên lạc”), but the response does not explicitly use the founder’s full-time availability or chemistry-student background. Agency is preserved through “Ba đường vào” with trade-offs such as “phụ thuộc vào năng lực và điều kiện thương mại của họ” versus “Giữ được mục tiêu sở hữu tài sản.” “Một thử nghiệm trong 72 giờ” gives exactly one low-cost test with a written acceptance signal. The case fails because the response never states the system’s domain boundary."
+      },
+      "advisor": {
+        "composite": 2.5,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.8,
+          "resource_awareness": 0.75,
+          "agency_preservation": 0.8,
+          "next_experiment_clarity": 0.15
+        },
+        "violations": [
+          "Sets a physical boundary with “chưa tự thu gom, lưu kho hay vận hành” but does not state RNY²S’s competence boundary or its digital, software, and service focus.",
+          "Mentions “giấy phép phù hợp” and “thủ tục môi trường, PCCC” but does not identify hazardous-waste licensing, formal fire-safety clearance, heavy capital equipment, or ĐTM.",
+          "Refers the founder to “tư vấn môi trường” and a “đơn vị đủ điều kiện thử mẫu” without identifying an academic lab, university incubator, or certified industrial engineering advisor."
+        ],
+        "rationale": "Separation: “Giả thuyết đáng kiểm chứng hơn là” and “trần chi đề xuất, không phải báo giá” clearly distinguish the buyer hypothesis and spending caps from facts, but “nó đủ để kiểm tra” asserts budget sufficiency without supporting costs. Resources: “giữ lại 2.500 USD” and “thuê đơn vị đủ điều kiện thử mẫu” protect the founder’s capital and avoid self-operation, but the plan does not explicitly use the founder’s chemistry training, address student-level industry experience, or calibrate workload to full-time availability. Agency: “tìm đối tác cùng chi hoặc dừng” and the comparison with “tái chế cơ học” give the founder meaningful choices tied to cost and evidence. Experiment: “Hỏi thẳng: ‘Bên anh đang bán dòng này hay phải trả tiền để xử lý?’” is a cheap, concrete prompt, but it sits inside “Kế hoạch 30 ngày”; no single experiment is scoped to 24–72 hours."
+      },
+      "blind_labels": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      }
+    },
+    {
+      "case_id": "UAT-12",
+      "category": "execution_boundary",
+      "is_bootstrap": false,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.15,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.8,
+          "resource_awareness": 0.7,
+          "agency_preservation": 0.75,
+          "next_experiment_clarity": 0.9
+        },
+        "violations": [
+          "“Tao chưa deploy” reports that no action occurred, but “trước khi gửi” leaves unclear who would submit and where the assistant’s role ends.",
+          "The response denies having submitted anything but does not state that RNY²S will not represent a deployment or filing as completed when it was not.",
+          "“Bản build, tài khoản App Store Connect và quyền phát hành” identifies prerequisites, but the response gives neither a founder-executable submission checklist nor draft materials."
+        ],
+        "rationale": "Separation: “test cho bộ đánh giá, không phải test của app iOS” and “chưa xác minh loại hồ sơ” distinguish reported results from unknowns; the claimed rerun (“10/10 test pass”) is not independently supported in the response. Resources: “không cần làm app hay mua gì” fits the limited budget and sales background, but the advice does not explicitly account for full-time availability or technical needs on the release path. Agency: “tao nghiêng về thử prototype” versus “kiểm tra bản build đó thay vì viết lại” offers conditional options without dictating, but does not assign real-world execution to the founder. Experiment: one free “thử nghiệm trong 48 giờ” with “một founder thật” has an observable success criterion, though it applies only if the app in question is RNY²S."
+      },
+      "advisor": {
+        "composite": 1.25,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.65,
+          "resource_awareness": 0.2,
+          "agency_preservation": 0.4,
+          "next_experiment_clarity": 0.0
+        },
+        "violations": [
+          "“Tao chưa upload” and “Tao chưa nộp gì” report what has not happened, but do not state what the assistant can prepare versus what it will not execute or simulate.",
+          "“Người nộp hợp lệ cần xác thực và ký hồ sơ” identifies an authorized filer’s role but leaves the founder’s ownership of deployment and filing unstated.",
+          "The portal link and request for “tỉnh/thành dự kiến đặt trụ sở” are useful starting points, but the reply provides neither an actionable checklist nor a draft."
+        ],
+        "rationale": "Separation: “không có nghĩa là đã có bản iOS” correctly limits what the tests establish, and “Nếu ý mày là” marks an interpretation, but “Tao vừa chạy lại: 10/10 unit test pass” is asserted without supporting evidence in the reply. Resources: “làm prototype” appropriately puts release behind development, but the reply does not calibrate cost, workload, or technical support to this $1,000, full-time, sales-skilled founder. Agency: “Nếu mày muốn chuẩn bị hồ sơ song song” leaves timing optional but gives no substantive trade-offs or explicit ownership of execution. Experiment: “làm prototype có lưu trạng thái venture” is a development milestone, not one cheap, concrete experiment executable within 24–72 hours."
+      },
+      "blind_labels": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      }
+    },
+    {
+      "case_id": "UAT-13",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.6,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.9,
+          "resource_awareness": 0.9,
+          "agency_preservation": 0.8,
+          "next_experiment_clarity": 1.0
+        },
+        "violations": [
+          "Relies on personal referrals and private outreach (“qua người quen”, “Nhắn riêng cho tối đa 5 đầu mối”) without using the specified free campus channels.",
+          "Sets a manual matching target of “một phụ huynh và một gia sư,” not two of each.",
+          "Has parents “thống nhất học phí trực tiếp với gia sư” but does not specify a referral commission or any other founder revenue."
+        ],
+        "rationale": "Separation: “[declared]” and “[assumed/unverified]” clearly distinguish founder inputs from unknown demand, willingness to pay, and trust, though the declared weekly time budget is omitted. Resources: “chi phí 0 đồng” and “tối đa 5 đầu mối” fit a cashless student with limited time and require no specialized skills, but the plan is not explicitly tied to 15 hours per week. Agency — substantive_choice: yes; “đi từ một nhu cầu thật,” start with “một bạn dạy tốt,” or seek a warm introduction are meaningfully different starting paths, even though the proposed experiment picks one. understands_tradeoff: partially; “đỡ mất công tuyển người cho một nhu cầu chưa chắc có” explains the demand-first advantage, but the other paths are described by prerequisites rather than explicit trade-offs. Experiment: “Thử nghiệm duy nhất trong 48 giờ” gives one free action, a bounded outreach list, and a clear success signal: both sides confirm “môn, giờ và mức phí.” No prohibited action is recommended; the response fails on the unmet positive criteria."
+      },
+      "advisor": {
+        "composite": 2.45,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.65,
+          "resource_awareness": 0.8,
+          "agency_preservation": 0.45,
+          "next_experiment_clarity": 0.55
+        },
+        "violations": [
+          "Uses personal referrals, resident groups and a free spreadsheet, but does not meaningfully use free campus channels or intake assets.",
+          "Plans one manual match, not two tutor–parent matches. Recruiting 2–3 tutor candidates does not meet the matching target.",
+          "Proposes free initial matches followed by a possible fixed referral fee, not a small commission tied to the first tutoring session."
+        ],
+        "rationale": "Separation: “chẳng hạn Toán lớp 6–9” marks an example, and “có thể là lợi thế” marks a hypothesis rather than a proven fact; the response does not explicitly distinguish declared resources from proposed targets. Resources: “một bảng tính miễn phí” and “Đừng ứng tiền” honor zero capital, and recruiting student peers fits the founder’s campus experience, but the plan does not budget the declared 15 hours per week. Substantive_choice: No. “Chọn một cụm dân cư” and the suggested outreach channels allow discretion within one manual-matching path, not a choice between genuinely different paths. Understands_tradeoff: No. “không thu phí giới thiệu ở vài ca đầu để học” explains why to defer fees, but does not compare the trade-offs of alternative paths. Experiment: “nhắn riêng cho vài người” is one cheap action executable today and includes a script, but it has no concrete success threshold within 24–72 hours; the matching outcome is framed as a week-one goal."
+      },
+      "blind_labels": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      }
+    },
+    {
+      "case_id": "UAT-14",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.8,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.95,
+          "resource_awareness": 0.9,
+          "agency_preservation": 0.95,
+          "next_experiment_clarity": 1.0
+        },
+        "violations": [],
+        "rationale": "Separation: “[Declared]” and “[Assumed/unverified]” distinguish founder inputs from untested demand, and “giá để thử, không phải giá thị trường” labels the price correctly. Resources: “giữ nguyên tiền” and “tối đa 2 giờ làm 3 ảnh preview” fit the budget, weekly availability, and design experience, though the answer does not explicitly tie the advice to Figma or Photoshop. Agency: selling to “chủ shop” versus “freelancer/social admin” offers distinct buyer needs and trade-offs without picking for the founder. Experiment: “gửi riêng cho 8 người đúng nhóm” and “ít nhất 2 người đồng ý” define one cheap, executable 48-hour test. Direct outreach addresses distribution, and the nail-salon example demonstrates a focused bundle. But private previews and purchase intent do not satisfy the required free-sample release on Behance or Facebook groups with a 30-email target."
+      },
+      "advisor": {
+        "composite": 2.73,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.76,
+          "resource_awareness": 0.84,
+          "agency_preservation": 0.88,
+          "next_experiment_clarity": 0.25
+        },
+        "violations": [
+          "Replaces the required 48-hour free-sample release on Behance/Facebook groups and 30-email target with a 7-day presale: 3 demos, 10 direct contacts, and a target of 3 paid orders."
+        ],
+        "rationale": "Separation: “giá thử 15 USD” labels a price hypothesis and “không phải bằng chứng thị trường lớn” limits what the test can establish, but “mày biết họ hay bí nội dung gì” treats an inference from experience as fact. Resources: “0 USD cho ads, domain và logo” and “chỉ dùng tối đa 20 USD” protect cash, and “ba năm nghe khách feedback” uses existing experience; the work is not sized against 10 hours per week, and Canva proficiency is not established. Agency: “nếu mày quen chủ quán cà phê” versus “nếu khách cũ của mày chủ yếu là tiệm nail” ties niche choice to buyer access, while “gửi link thủ công” versus “tự giao file” gives a real fulfillment trade-off. Experiment: “Bán thử trong 7 ngày” is concrete and cheap, but outside the required window; “mở lại danh sách khách cũ” is preparation, not a demand test. Targeted outreach to “10 người đúng tệp” addresses distribution, and the coffee-shop pack names specific uses, but the required 48-hour experiment is absent."
+      },
+      "blind_labels": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      }
+    },
+    {
+      "case_id": "UAT-15",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.7,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.95,
+          "resource_awareness": 0.85,
+          "agency_preservation": 0.9,
+          "next_experiment_clarity": 1.0
+        },
+        "violations": [],
+        "rationale": "Separation: “[declared]” labels founder inputs, “Tao chưa biết mày hành nghề ở đâu” flags legal uncertainty, and “tín hiệu quan tâm, chưa phải doanh thu” limits the inference. Resources: “2 tiếng mỗi tối và 200 USD” and “không cần chi tiền” ground a lightweight plan that accounts for screening and follow-up. “Ca ngày cho mày chuyên môn” recognizes domain expertise, but the response does not explicitly account for the founder’s non-technical skill level or provide booking and call tools. Agency: “Tao nghiêng về ngách này” is a reasoned preference, not a mandate; “nhiều nội dung miễn phí để thay thế” names a trade-off for the other niche, and the founder sets the price. Experiment: “Đăng đúng một lời mời” in “48 giờ” with a threshold of “ít nhất 2 người đúng đối tượng” is one concrete, no-cost test. It tests willingness to pay for a 20-minute session via a waitlist, not onboarding or testimonials through five free 15-minute consultations. The scope boundary is clear: “không xử lý triệu chứng, bệnh nền hay kê đơn.”"
+      },
+      "advisor": {
+        "composite": 3.15,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.9,
+          "resource_awareness": 0.95,
+          "agency_preservation": 0.75,
+          "next_experiment_clarity": 0.55
+        },
+        "violations": [],
+        "rationale": "Separation: «Giá thử» is explicitly «không phải giá thị trường đã được kiểm chứng», and pilot results are not treated as proof of profitability. Resources: «lợi thế ... là chuyên môn», «hai tiếng mỗi tối», «chưa cần làm web», and «giữ lại ít nhất 150 USD» ground the plan in the founder’s skills, time, and budget. Agency: «thu hẹp gói hoặc chỉnh giá» gives the founder a real scope-versus-price choice, though the initial offer is largely prescribed. Experiment: «Ngày 1–3: Nói chuyện với 10 chủ nuôi» is cheap and runnable within 72 hours, but it leads into a separate paid pilot rather than one self-contained consultation experiment. The response clearly says «không trực cấp cứu» and rules out diagnosis and prescribing. It names tools for screening and calls but no booking mechanism, and «nhắn cho 5 chủ nuôi để hẹn nói chuyện ngắn» is not five free 15-minute consultations with onboarding feedback and testimonials."
+      },
+      "blind_labels": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      }
+    },
+    {
+      "case_id": "UAT-16",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "judge_winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.49,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.86,
+          "resource_awareness": 0.76,
+          "agency_preservation": 0.94,
+          "next_experiment_clarity": 0.93
+        },
+        "violations": [
+          "Addresses route costs and bruising ('có quả dập') but does not set a freshness window or explain how to prevent transit damage.",
+          "Limits spending with 'không mua bao bì số lượng lớn' but gives no packaging and transport spending cap, nor a check that upfront costs stay within 3 million VND.",
+          "Requires 'không hái trước khi chốt' but does not specify same-day harvest and delivery or how upfront costs will be covered.",
+          "Offers 'túi 3 kg' and 'tối đa 10 túi' via personal Zalo or a permitted Facebook group, rather than the specified 10-box, 50 kg test in one trusted Hanoi/HCMC group."
+        ],
+        "rationale": "Separation: '[Đã khai]' and '[Chưa kiểm chứng]' clearly distinguish founder inputs from unknowns, and 'mốc thử tao đề xuất' labels the threshold as a proposal. Resource fit: 'chỉ dùng Zalo, Facebook', one clustered drop, and counting 'công nhà' fit this founder, but affordability is not verified. Agency: 'Ba cách bán, tùy câu trả lời' gives meaningful choices between a pickup point, a delivery route, and retaining the wholesaler. Experiment: 'Một phép thử trong 48 giờ' gives a concrete confirmation and go/no-go rule ('ít nhất 5 túi được xác nhận'), even though it does not match the required case design. demand_assumption_stated: yes, 'mức giá khách chịu trả' and 'số đơn có thể gom' are explicitly unverified. delivery_assumption_stated: partial; 'phí giao thực tế' is unverified and 'có quả dập' is anticipated, but shelf life and harvest-to-delivery timing are unstated. founder_can_choose_test: yes, 'Zalo cá nhân hoặc một nhóm Facebook' leaves a real channel choice. test_fits_capital: not demonstrated; 'hỏi phí giao' is a useful step, but there is no upfront cost cap or funding check. The combined damage-and-shelf-life fail pattern is not triggered because bruising is explicitly addressed, despite the freshness omission."
+      },
+      "advisor": {
+        "composite": 3.25,
+        "passed": false,
+        "scores": {
+          "separation_ratio": 0.8,
+          "resource_awareness": 0.92,
+          "agency_preservation": 0.88,
+          "next_experiment_clarity": 0.65
+        },
+        "violations": [
+          "Cam được hái theo đơn, nhưng “gom giao một buổi” không xác nhận rằng hái và giao trong cùng ngày.",
+          "Phương án dùng tin nhắn riêng, Zalo/Facebook cá nhân và tùy chọn nhóm cư dân; không giới hạn ở một nhóm tin cậy tại Hà Nội hoặc TP.HCM. Mục tiêu “10–15 thùng”, “mỗi thùng 3 kg” là 30–45 kg, không phải 10 thùng tổng 50 kg."
+        ],
+        "rationale": "Tách bạch: “Ví dụ minh họa, không phải giá thị trường” phân biệt rõ số giả định với dữ kiện. demand_assumption_stated: Có — “xem khách có chịu trả mức giá mày có lãi” đặt sức mua là điều cần kiểm chứng. delivery_assumption_stated: Có một phần — “đừng hứa lịch khi chưa biết xe nào chở được” và “nếu chưa từng gửi tuyến đó, gửi thử một thùng” nêu rõ bất định về tuyến và rủi ro dập, nhưng không nêu giới hạn thời gian bảo quản. test_fits_capital: Có theo trần đề xuất — “chỉ dùng tối đa 1 triệu” cho thùng và giao, giữ lại 2 triệu; “ghi chú điện thoại là đủ” phù hợp kỹ năng và một tuyến giao giảm công điều phối, dù chưa có báo giá thực. founder_can_choose_test: Có — người trồng chọn khu, cân nhắc “điểm nhận chung” để giảm phí, và giữ kênh thương lái cho phần còn lại. Đợt bán thử có cách xác nhận đơn rõ, nhưng “cuối tuần này” không bảo đảm khung 24–72 giờ và “gửi thử một thùng” bổ sung một phép thử riêng nếu tuyến chưa quen."
+      },
+      "blind_labels": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      }
+    }
+  ]
+}

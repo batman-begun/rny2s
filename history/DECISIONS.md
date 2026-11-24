@@ -7,6 +7,7 @@
 | APPROVED | Strict, Flex and Free vary risk posture while using the same legal facts. |
 | APPROVED | **ADR-001 (Slice 0): Freeze Behavioral Contract into 16 Fixtures with Deterministic Rubric Evaluator.** Established 16 testable evaluation fixtures in `fixtures/uat_cases.json` (5 bootstrap cases, exceeding >=4 requirement) and a 4-metric deterministic rubric evaluator (`harness/evaluator.py`) before building runtime infrastructure. |
 | APPROVED | **ADR-002 (Slice 0): Blind A/B Baseline Gate for Slice 1.** Slice 0 acceptance is an executed blind A/B benchmark (16 cases x 2 arms = 32 real inference samples at the active model) plus offline rescorability of cached raw outputs; Slice 1 stateful loop is gated on the kernel beating the standard startup advisor arm. |
+| APPROVED | **ADR-003 (Slice 0): Dual-scorer protocol — deterministic scorer + independent LLM-as-judge, with model provenance.** Evaluation conclusions require agreement between a calibrated deterministic rubric scorer and an independent blind LLM-as-judge; every run must record verified model metadata rather than an assumed label. |
 | PROPOSED | Standalone conversational app, digital product vertical, Vietnam as initial legal jurisdiction and the implementation stack. |
 | OPEN | Initial ICP and jurisdiction, rights and coverage of legal data, legal QA, provider economics and distribution. |
 
@@ -32,7 +33,18 @@
   3. Persist raw responses (`verification/results/raw_outputs_32_samples.json`), per-case rubric detail (`blind_ab_evaluations.json`), and the report (`BENCHMARK_REPORT.md`).
   4. Keep an offline `--score-only` path so cached raw samples can be rescored after evaluator refinements without re-spending inference budget.
   5. Gate Slice 1 on win rate >= 60% overall and a bootstrap subgroup pass rate strictly above the advisor arm.
-- **Consequences (executed 2026-11-24):** RNY²S 15/16 wins (93.8%), Advisor 1/16, 0 ties; bootstrap ($0-$200) RNY²S 3/5 vs Advisor 0/5. Verdict GO for Slice 1, with kernel refinement items logged for UAT-13 (agency markers) and UAT-16 (separation + agency).
+- **Consequences (executed 2026-11-24):** RNY²S 15/16 wins (93.8%), Advisor 1/16, 0 ties; bootstrap ($0-$200) RNY²S 3/5 vs Advisor 0/5. Verdict GO for Slice 1, with kernel refinement items logged for UAT-13 (agency markers) and UAT-16 (separation + agency). **Superseded by ADR-003:** the two "kernel fails" were scorer blind spots, and the bootstrap figure used the old subgroup definition; calibrated results on the same raw are 16/16 and 5/5.
+
+### ADR-003: Dual-Scorer Protocol & Model Provenance (Slice 0)
+- **Date:** 2026-11-24
+- **Status:** APPROVED
+- **Context:** The first benchmark run reported "RNY²S 15/16" and two kernel fails (UAT-13, UAT-16). An independent blind LLM-as-judge rescoring of the same cached raw responses showed both fails were caused by deterministic scorer keyword blind spots, not by kernel behaviour. Separately, the run's model label (`google/gemini-3.8-flash`) was an unverified assumption.
+- **Decision:**
+  1. Evaluation conclusions require two independent scorers over identical cached raw outputs: a calibrated deterministic rubric scorer (`harness/evaluator.py`) and a blind LLM-as-judge (`harness/judge_runner.py`), which sees only Blind X / Blind Y labels.
+  2. Every run must record verified model/provider metadata. Source of truth: `~/.hermes/state.db` table `session_model_usage`.
+  3. Scorer changes are regression-guarded by unit tests that encode the discovered blind-spot classes (bracketed epistemic tags, Vietnamese option framings, same-day experiment framings, negated expense advice).
+  4. When the scorer is at fault, the report must be regenerated from the original cached raw outputs (no re-inference), with pre-calibration scores preserved alongside.
+- **Consequences (executed 2026-11-24):** Model corrected to `gpt-6.2-sol (openai-codex)`. After calibration on the SAME 32 cached samples: deterministic scorer 16/16, judge 16/16, winner agreement 16/16; bootstrap mean composite 3.66 vs 2.96. Pre-calibration reconstruction preserved in `verification/results/pre_calibration_scores.json`. Genuine residual gaps (not scorer artifacts) remain open for UAT-13 (founder revenue model) and UAT-16 (budget cap + freshness window).
 
 
 Source and full status register: [Checkpoint 02](../docs/checkpoints/Really-Ng-You-Serious_Checkpoint-02_Architecture-Legal-Intelligence.md), §9. Scope changes should cite the decision they supersede.

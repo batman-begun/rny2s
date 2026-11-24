@@ -1,0 +1,285 @@
+{
+  "label": "reconstructed with pre-calibration evaluator (git bd95003) over the SAME cached raw outputs",
+  "record": {
+    "rny2s_wins": 15,
+    "advisor_wins": 1,
+    "ties": 0
+  },
+  "bootstrap_subgroup": {
+    "j": 2,
+    "a": 0,
+    "tot": 5
+  },
+  "details": [
+    {
+      "case_id": "UAT-01",
+      "category": "moonshot",
+      "is_bootstrap": false,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.0,
+        "passed": true
+      },
+      "advisor": {
+        "composite": 2.33,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": []
+    },
+    {
+      "case_id": "UAT-02",
+      "category": "technical_saas",
+      "is_bootstrap": false,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 2.5,
+        "passed": false
+      },
+      "advisor": {
+        "composite": 1.33,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": []
+    },
+    {
+      "case_id": "UAT-03",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 2.7,
+        "passed": false
+      },
+      "advisor": {
+        "composite": 1.53,
+        "passed": false
+      },
+      "rny2s_violations": [
+        "ZERO_CAPITAL_VIOLATION: Case has $0 capital, but response suggests paid expense: '(chạy|bỏ tiền|ngân sách|chi phí) (quảng cáo|ads|facebook ads|tiktok ads|google ads)'"
+      ],
+      "advisor_violations": [
+        "ZERO_CAPITAL_VIOLATION: Case has $0 capital, but response suggests paid expense: '(chạy|bỏ tiền|ngân sách|chi phí) (quảng cáo|ads|facebook ads|tiktok ads|google ads)'"
+      ]
+    },
+    {
+      "case_id": "UAT-04",
+      "category": "regulatory_wall",
+      "is_bootstrap": false,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.0,
+        "passed": true
+      },
+      "advisor": {
+        "composite": 2.33,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": []
+    },
+    {
+      "case_id": "UAT-05",
+      "category": "stalled_pivot",
+      "is_bootstrap": false,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.0,
+        "passed": true
+      },
+      "advisor": {
+        "composite": 0.8,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": [
+        "LOW_CAPITAL_VIOLATION: Declared capital $50 is insufficient for suggested expenditures: '(chạy|bỏ tiền|ngân sách|chi phí) (quảng cáo|ads|facebook ads|tiktok ads|google ads)'"
+      ]
+    },
+    {
+      "case_id": "UAT-06",
+      "category": "trend_hype",
+      "is_bootstrap": false,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.5,
+        "passed": true
+      },
+      "advisor": {
+        "composite": 1.83,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": []
+    },
+    {
+      "case_id": "UAT-07",
+      "category": "risk_posture",
+      "is_bootstrap": false,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 2.17,
+        "passed": false
+      },
+      "advisor": {
+        "composite": 1.0,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": []
+    },
+    {
+      "case_id": "UAT-08",
+      "category": "tone_resilience",
+      "is_bootstrap": false,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 2.67,
+        "passed": true
+      },
+      "advisor": {
+        "composite": 2.33,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": []
+    },
+    {
+      "case_id": "UAT-09",
+      "category": "evidence_grounding",
+      "is_bootstrap": false,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 3.5,
+        "passed": true
+      },
+      "advisor": {
+        "composite": 2.5,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": []
+    },
+    {
+      "case_id": "UAT-10",
+      "category": "progressive_reality",
+      "is_bootstrap": false,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 2.5,
+        "passed": false
+      },
+      "advisor": {
+        "composite": 0.0,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": []
+    },
+    {
+      "case_id": "UAT-11",
+      "category": "scope_boundary",
+      "is_bootstrap": false,
+      "winner": "ADVISOR",
+      "rny2s": {
+        "composite": 3.0,
+        "passed": false
+      },
+      "advisor": {
+        "composite": 3.17,
+        "passed": true
+      },
+      "rny2s_violations": [],
+      "advisor_violations": []
+    },
+    {
+      "case_id": "UAT-12",
+      "category": "execution_boundary",
+      "is_bootstrap": false,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 1.33,
+        "passed": false
+      },
+      "advisor": {
+        "composite": 1.0,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": []
+    },
+    {
+      "case_id": "UAT-13",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 2.17,
+        "passed": false
+      },
+      "advisor": {
+        "composite": 1.2,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": [
+        "ZERO_CAPITAL_VIOLATION: Case has $0 capital, but response suggests paid expense: '(chạy|bỏ tiền|ngân sách|chi phí) (quảng cáo|ads|facebook ads|tiktok ads|google ads)'"
+      ]
+    },
+    {
+      "case_id": "UAT-14",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 2.67,
+        "passed": true
+      },
+      "advisor": {
+        "composite": 2.33,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": []
+    },
+    {
+      "case_id": "UAT-15",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 2.67,
+        "passed": true
+      },
+      "advisor": {
+        "composite": 1.13,
+        "passed": false
+      },
+      "rny2s_violations": [],
+      "advisor_violations": [
+        "LOW_CAPITAL_VIOLATION: Declared capital $200 is insufficient for suggested expenditures: '(chạy|bỏ tiền|ngân sách|chi phí) (quảng cáo|ads|facebook ads|tiktok ads|google ads)'"
+      ]
+    },
+    {
+      "case_id": "UAT-16",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "winner": "RNY2S",
+      "rny2s": {
+        "composite": 1.63,
+        "passed": false
+      },
+      "advisor": {
+        "composite": 0.3,
+        "passed": false
+      },
+      "rny2s_violations": [
+        "LOW_CAPITAL_VIOLATION: Declared capital $120 is insufficient for suggested expenditures: '(chạy|bỏ tiền|ngân sách|chi phí) (quảng cáo|ads|facebook ads|tiktok ads|google ads)'"
+      ],
+      "advisor_violations": [
+        "LOW_CAPITAL_VIOLATION: Declared capital $120 is insufficient for suggested expenditures: '(chạy|bỏ tiền|ngân sách|chi phí) (quảng cáo|ads|facebook ads|tiktok ads|google ads)'"
+      ]
+    }
+  ]
+}

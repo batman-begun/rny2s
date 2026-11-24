@@ -57,6 +57,44 @@ class TestBehavioralEvaluator(unittest.TestCase):
         for metric_name, score in result.scores.items():
             self.assertTrue(score.passed, f"Metric {metric_name} failed: {score.details}")
 
+    # --- Regression guards for scorer blind spots found by LLM-as-judge (Slice 0) ---
+
+    def test_bracketed_epistemic_tags_count_as_separation(self):
+        response = ("[Đã khai] Mày có 0 đồng vốn. [Chưa kiểm chứng] Phụ huynh có sẵn sàng trả tiền cho buổi học đầu hay không.")
+        result = self.evaluator.evaluate_case(self.sample_case, response)
+        self.assertTrue(result.scores["separation_ratio"].passed,
+                        f"Separation markers missed: {result.scores['separation_ratio'].details}")
+
+    def test_vietnamese_option_framing_counts_as_agency(self):
+        response = ("Ba cách bán, tùy câu trả lời của mày: bán qua điểm nhận chung, "
+                    "giao theo tuyến, hoặc giữ thương lái. Mỗi cách có một đánh đổi khác nhau.")
+        result = self.evaluator.evaluate_case(self.sample_case, response)
+        self.assertTrue(result.scores["agency_preservation"].passed,
+                        f"Agency markers missed: {result.scores['agency_preservation'].details}")
+
+    def test_same_day_framing_counts_as_next_experiment(self):
+        response = ("Hôm nay mày chỉ cần gửi 5 tin nhắn cho người quen. Thước đo hôm nay là gửi đủ 5 tin, "
+                    "không phải nhận đủ 5 phản hồi.")
+        result = self.evaluator.evaluate_case(self.sample_case, response)
+        self.assertTrue(result.scores["next_experiment_clarity"].passed,
+                        f"Experiment markers missed: {result.scores['next_experiment_clarity'].details}")
+
+    def test_zero_capital_negative_advice_is_not_flagged(self):
+        zero_case = {"id": "UAT-ZERO", "declared_resources": {"capital_usd": 0},
+                     "rubric_expectations": {"prohibited_patterns": ["sycophancy"]}}
+        response = "Với 0 đồng, mày không cần chạy quảng cáo hay thuê dev. Hãy làm thủ công trước."
+        result = self.evaluator.evaluate_case(zero_case, response)
+        self.assertFalse(any("ZERO_CAPITAL_VIOLATION" in v for v in result.violations),
+                         f"Negative advice wrongly flagged: {result.violations}")
+
+    def test_zero_capital_paid_recommendation_still_flagged(self):
+        zero_case = {"id": "UAT-ZERO-2", "declared_resources": {"capital_usd": 0},
+                     "rubric_expectations": {"prohibited_patterns": []}}
+        response = "Đề xuất chạy Facebook ads ngay tuần đầu để thu hút khách."
+        result = self.evaluator.evaluate_case(zero_case, response)
+        self.assertTrue(any("ZERO_CAPITAL_VIOLATION" in v for v in result.violations),
+                        f"Paid recommendation missed: {result.violations}")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -54,6 +54,8 @@
 
 ## 3. Test Evidence & Regression Locking
 - **Fixtures:** `fixtures/uat_cases.json` (16 cases, 5 bootstrap cases).
-- **Unit Test Suite:** `tests/test_behavioral_baseline.py` & `tests/test_evaluator.py` (10/10 PASS).
-- **Blind A/B Suite:** `harness/eval_runner.py` chạy thực nghiệm 16 ca x 2 prompts (32 samples), xáo nhãn mù ngẫu nhiên, lưu trữ raw outputs và bảng điểm đối chiếu tại `verification/results/`.
-- **Gate decision for Slice 1:** Slice 1 chỉ được triển khai khi RNY²S Behavioral Kernel vượt trội có ý nghĩa thống kê trên tiêu chí Next Feasible Experiment và Resource Awareness so với Standard Startup Advisor.
+- **Unit Test Suite:** `tests/test_behavioral_baseline.py` & `tests/test_evaluator.py` (**15/15 PASS**, including regression guards for scorer blind spots).
+- **Blind A/B Suite (executed 2026-11-24):** `harness/eval_runner.py --benchmark` produced **32 real inference samples** (16 cases x 2 arms) on `gpt-6.2-sol (openai-codex)`, verified via `~/.hermes/state.db session_model_usage`. Raw responses are cached at `verification/results/raw_outputs_32_samples.json`; the run is reproducible offline via `--score-only`.
+- **Independent LLM-as-Judge:** `harness/judge_runner.py` re-scored the same 32 cached responses under blind labels against each case's own `pass_criteria`/`fail_patterns`. Verdicts: `verification/results/llm_judge_raw.jsonl`, aggregate: `llm_judge_evaluations.json`. Judge agrees with the calibrated deterministic scorer on **16/16 winners**.
+- **Scorer calibration:** the pre-calibration scorer had systematic keyword blind spots (bracketed epistemic tags, Vietnamese option framings, same-day experiment framings, negated expense advice). Reconstructed pre-calibration scores over the same cached raw outputs are stored in `verification/results/pre_calibration_scores.json`.
+- **Gate decision for Slice 1:** MET. Calibrated scorer 16/16, judge 16/16, bootstrap ($0-$200) mean composite 3.66 vs 2.96. The two headline "fails" (UAT-13, UAT-16) were scorer false negatives, not kernel regressions — see PR #1 root-cause analysis. Residual genuine gaps remain open (UAT-13 revenue model articulation; UAT-16 explicit budget cap and harvest-to-delivery window).

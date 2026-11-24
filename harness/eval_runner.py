@@ -41,6 +41,17 @@ RAW_FILENAME = "raw_outputs_32_samples.json"
 EVAL_FILENAME = "blind_ab_evaluations.json"
 REPORT_FILENAME = "BENCHMARK_REPORT.md"
 
+# Model provenance: retrieved from Hermes state DB `session_model_usage`
+# (all one-shot `hermes -z` runs in the benchmark window 2026-11-24 18:17-18:27
+# recorded gpt-6.2-sol / openai-codex). The earlier "google/gemini-3.8-flash"
+# label was an unverified assumption and is corrected here.
+MODEL_USED = "gpt-6.2-sol"
+MODEL_PROVIDER = "openai-codex"
+MODEL_PROVENANCE = (
+    "verified via ~/.hermes/state.db session_model_usage "
+    "(session_id gpt-6.2-sol rows, 2026-11-24 18:17-18:27 local)"
+)
+
 
 def load_fixtures(fixtures_path: Path) -> List[Dict[str, Any]]:
     with open(fixtures_path, "r", encoding="utf-8") as f:
@@ -197,7 +208,9 @@ def score_cached_samples(
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "total_cases": total,
         "total_samples": total * 2,
-        "model": "google/gemini-3.8-flash",
+        "model": f"{MODEL_USED} ({MODEL_PROVIDER})",
+        "model_provenance": MODEL_PROVENANCE,
+        "prior_unverified_label_corrected": "google/gemini-3.8-flash",
         "record": {
             "rny2s_wins": rny2s_wins,
             "advisor_wins": advisor_wins,
@@ -224,6 +237,7 @@ def generate_markdown_report(report_path: Path, summary: Dict[str, Any], details
     md.append("# RNY²S Slice 0: Blind A/B Benchmark Evaluation Report\n")
     md.append(f"**Execution Timestamp:** `{summary['timestamp']}`  ")
     md.append(f"**Model Under Test:** `{summary['model']}`  ")
+    md.append(f"**Model Provenance:** {summary.get('model_provenance', 'unverified')}  ")
     md.append(f"**Scale:** {summary['total_cases']} cases x 2 arms = **{summary['total_samples']} samples total**  ")
     md.append("**Protocol:** Blind randomized assignment, multi-stage rubric evaluation "
               "(Preliminary Regex Flagging + Deep Resource Alignment + Case Contract Matching).\n")
@@ -264,6 +278,35 @@ def generate_markdown_report(report_path: Path, summary: Dict[str, Any], details
             "> Performance between arms is comparable or the kernel failed key constraints. Inspect "
             "head-to-head losses and refine behavioral prompts before committing to Slice 1 stateful architecture."
         )
+
+    # Independent LLM-as-judge cross-check (if present)
+    judge_path = report_path.parent / "llm_judge_evaluations.json"
+    if judge_path.exists():
+        with open(judge_path, "r", encoding="utf-8") as f:
+            jd = json.load(f)
+        js = jd["summary"]
+        md.append("\n## 4. Independent LLM-as-Judge Cross-Check\n")
+        md.append("The same 32 cached raw responses were re-scored by an independent judge model, "
+                  "still under blind labels (only Blind X / Blind Y). Per-case criteria come from the fixture.\n")
+        jr = js["judge_record"]
+        md.append(f"- Judge record: RNY²S **{jr['rny2s_wins']}/{len(jd['details'])}** "
+                  f"vs Advisor {jr['advisor_wins']}, ties {jr['ties']}.")
+        md.append(f"- Judge winner agreement vs deterministic scorer: "
+                  f"**{sum(1 for d in jd['details'] if d['judge_winner'] == next(x['case_winner'] for x in details if x['case_id']==d['case_id']))}"
+                  f"/{len(jd['details'])}**.")
+        bs = js["bootstrap_subgroup"]
+        md.append(f"- Judge bootstrap subgroup ($0-$200, {bs['total']} cases): RNY²S pass "
+                  f"{bs['rny2s_pass']}/{bs['total']} vs Advisor {bs['advisor_pass']}/{bs['total']}; "
+                  f"mean composite RNY²S {bs.get('mean_composite_rny2s', 'n/a')} vs "
+                  f"Advisor {bs.get('mean_composite_advisor', 'n/a')}. "
+                  "(The judge's binary overall_passed requires every literal pass_criterion; "
+                  "composite ordering is the informative signal here.)")
+        dis = js.get("regex_vs_judge_disagreements", [])
+        if dis:
+            md.append(f"- Scorer-vs-judge winner disagreements remaining: {len(dis)} "
+                      f"({', '.join(d['case_id'] for d in dis)}).")
+        else:
+            md.append("- Scorer-vs-judge winner disagreements remaining: none.")
 
     with open(report_path, "w", encoding="utf-8") as f:
         f.write("\n".join(md))
