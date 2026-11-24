@@ -1,0 +1,30 @@
+{
+  "experiment": {
+    "id": "E1",
+    "hypothesis": "Trong 48 giờ, một bài đăng ghi giá 99.000 VND sẽ có ít nhất 2 sinh viên xác nhận muốn một khung giờ cụ thể ở mức giá đó.",
+    "action": "Dành tối đa 2 giờ để đăng một bài ở một group cho phép: nêu gói sửa một CV tiếng Việt và góp ý phần giới thiệu LinkedIn, giá thử 99.000 VND và 3 khung giờ dự kiến. Ai muốn thử thì nhắn riêng xác nhận giá và chọn giờ. Nói rõ đây là giữ chỗ thử, không thu tiền và không cần gửi CV.",
+    "window_hours": 48,
+    "cost_cap": {
+      "amount": 0,
+      "currency": "VND"
+    },
+    "success_signal": "Ít nhất 2 sinh viên khác nhau xác nhận muốn chọn một khung giờ ở giá 99.000 VND.",
+    "failure_signal": "Chỉ 0–1 sinh viên xác nhận sau 48 giờ kể từ khi bài được đăng; nếu bài không được duyệt thì chưa có kết quả về nhu cầu.",
+    "linked_assumptions": [
+      "A1",
+      "A2",
+      "A3"
+    ],
+    "tradeoffs": "Đo phản ứng với lời mời công khai; ít người chọn có thể do bài ít người thấy."
+  },
+  "decision": {
+    "id": "D1",
+    "type": "experiment_lock",
+    "date": "2026-11-24T17:21:34Z",
+    "owner": "founder",
+    "experiment_id": "E1",
+    "decision": "Lock E1: Dành tối đa 2 giờ để đăng một bài ở một group cho phép: nêu gói sửa một CV tiếng Việt và góp ý phần giới thiệu LinkedIn, giá thử 99.000 VND và 3 khung giờ dự kiến. Ai muốn thử thì nhắn riêng xác nhận giá và chọn giờ. Nói rõ đây là giữ chỗ thử, không thu tiền và không cần gửi CV.",
+    "rationale": "Tao chọn thử nghiệm rẻ nhất và nhanh nhất để biết sinh viên có thật sự cần và có chịu trả tiền không, trước khi bỏ thời gian làm thương hiệu.",
+    "status": "approved"
+  }
+}

@@ -8,6 +8,7 @@
 | APPROVED | **ADR-001 (Slice 0): Freeze Behavioral Contract into 16 Fixtures with Deterministic Rubric Evaluator.** Established 16 testable evaluation fixtures in `fixtures/uat_cases.json` (5 bootstrap cases, exceeding >=4 requirement) and a 4-metric deterministic rubric evaluator (`harness/evaluator.py`) before building runtime infrastructure. |
 | APPROVED | **ADR-002 (Slice 0): Blind A/B Baseline Gate for Slice 1.** Slice 0 acceptance is an executed blind A/B benchmark (16 cases x 2 arms = 32 real inference samples at the active model) plus offline rescorability of cached raw outputs; Slice 1 stateful loop is gated on the kernel beating the standard startup advisor arm. |
 | APPROVED | **ADR-003 (Slice 0): Dual-scorer protocol — deterministic scorer + independent LLM-as-judge, with model provenance.** Evaluation conclusions require agreement between a calibrated deterministic rubric scorer and an independent blind LLM-as-judge; every run must record verified model metadata rather than an assumed label. |
+| APPROVED | **ADR-004 (Slice 1): Persisted Venture State is the source of truth across sessions; a locked 24–72h experiment is immutable.** The loop is intake → founder lock → atomic JSON state → new session built from state only → founder result → next step inside the remaining budget. Legal stays at issue spotting, unverified. |
 | PROPOSED | Standalone conversational app, digital product vertical, Vietnam as initial legal jurisdiction and the implementation stack. |
 | OPEN | Initial ICP and jurisdiction, rights and coverage of legal data, legal QA, provider economics and distribution. |
 
@@ -45,6 +46,18 @@
   3. Scorer changes are regression-guarded by unit tests that encode the discovered blind-spot classes (bracketed epistemic tags, Vietnamese option framings, same-day experiment framings, negated expense advice).
   4. When the scorer is at fault, the report must be regenerated from the original cached raw outputs (no re-inference), with pre-calibration scores preserved alongside.
 - **Consequences (executed 2026-11-24):** Model corrected to `gpt-6.2-sol (openai-codex)`. After calibration on the SAME 32 cached samples: deterministic scorer 16/16, judge 16/16, winner agreement 16/16; bootstrap mean composite 3.66 vs 2.96. Pre-calibration reconstruction preserved in `verification/results/pre_calibration_scores.json`. Genuine residual gaps (not scorer artifacts) remain open for UAT-13 (founder revenue model) and UAT-16 (budget cap + freshness window).
+
+### ADR-004: Persisted Venture State as Source of Truth; Immutable Locked Experiment (Slice 1)
+- **Date:** 2026-11-24
+- **Status:** APPROVED
+- **Context:** Checkpoint 02, §2.3 defines Venture State as the durable record and §10.2 makes Slice 1 a conversational loop plus persistent state plus legal issue spotting. The product's claim — "Venture State, not chat, is the source of truth" — is untested unless a second session must recall state without the first transcript. Without immutability rules, a later session can quietly rewrite the experiment it was supposed to test, which destroys the evidence trail.
+- **Decision:**
+  1. Persist one portable JSON document per venture (`schema: rny2s/venture-state/1`) with atomic writes and a monotonically increasing `revision`: resources/budget ledger, assumptions with provenance + status, evidence, decisions, experiments, legal exposures and sessions.
+  2. The founder locks exactly one experiment as a separate, logged decision. After lock, `hypothesis`, `action`, `window_hours` and `cost_cap` are immutable; results append evidence, assumption updates and a new decision instead of overwriting.
+  3. Session 2 is built from the rendered state block plus the founder's new report only. The intake transcript and intake output keys are never passed forward, so recall is a state-memory test.
+  4. The next experiment must be 24–72h with `cost_cap <= remaining budget`, computed from the reported spend.
+  5. Acceptance is deterministic (`harness/loop_evaluator.py`): memory fidelity, result grounding, state integrity, legal boundary, plus the Slice 0 zero-tolerance behavioral scan. Legal remains `issue_spotting_unverified` with `basis: null`; citations, penalty amounts and compliance claims fail the check.
+- **Consequences (executed 2026-11-24):** Two new bootstrap fixtures (`S1-01` zero capital 0 VND, `S1-02` real spend 1,500,000 VND / 850,000 spent) ran the full loop on verified `gpt-6.2-sol (openai-codex)`: both PASS on all four deterministic checks and the behavioral gate. 37/37 automated tests pass. Evidence: `verification/SLICE1.md`, `verification/slice1/SUMMARY.json`. Limits: n=2, scripted founder results, one model, legal unverified by design.
 
 
 Source and full status register: [Checkpoint 02](../docs/checkpoints/Really-Ng-You-Serious_Checkpoint-02_Architecture-Legal-Intelligence.md), §9. Scope changes should cite the decision they supersede.

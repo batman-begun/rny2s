@@ -1,0 +1,107 @@
+{
+  "founder_message": "Mày đã thấy có người chịu gửi CV để nhận góp ý miễn phí; đó là tín hiệu đáng giữ. Nhưng chưa ai chọn giờ ở giá thử: gửi CV và giữ chỗ ở 99.000 VND là hai chuyện khác nhau. Tao nghiêng về thử lại với đúng nhóm đang chuẩn bị ứng tuyển, thay vì bỏ thêm giờ sửa CV miễn phí.",
+  "recalled_context": {
+    "budget": "0 VND",
+    "assumptions": [
+      {
+        "id": "A1",
+        "statement": "Mày có 12 giờ/tuần và 0 VND vốn.",
+        "status": "unverified"
+      },
+      {
+        "id": "A2",
+        "statement": "[unverified] Ít nhất một group cho phép đăng lời mời chọn slot có ghi giá.",
+        "status": "unverified"
+      },
+      {
+        "id": "A3",
+        "statement": "[unverified] Có sinh viên cùng trường sẵn sàng chọn giờ cho gói sửa một CV tiếng Việt và góp ý phần giới thiệu LinkedIn ở giá thử 99.000 VND.",
+        "status": "unverified"
+      },
+      {
+        "id": "A4",
+        "statement": "[unverified] Xem một ví dụ trước–sau giúp sinh viên hiểu giá trị gói đủ rõ để chọn giờ.",
+        "status": "unverified"
+      }
+    ],
+    "locked_experiment": {
+      "id": "E1",
+      "hypothesis": "Trong 48 giờ, một bài đăng ghi giá 99.000 VND sẽ có ít nhất 2 sinh viên xác nhận muốn một khung giờ cụ thể ở mức giá đó.",
+      "window_hours": 48,
+      "cost_cap": {
+        "amount": 0,
+        "currency": "VND"
+      }
+    }
+  },
+  "result_assessment": {
+    "observed": "[declared] Mày báo chạy trong “48 giờ”, với giá thử “99.000 VND” và “3 khung giờ dự kiến”. Kết quả: “tao tiếp cận 12 người trong 2 group, 5 người đồng ý nhận bản sửa CV miễn phí, 3 người gửi đủ thông tin và CV, 1 người hỏi giá, 0 người chọn khung giờ sau khi thấy giá. Tao bỏ ra 0 đồng và khoảng 6 giờ.” Chỉ số báo cáo thêm: “paid: 0”; chi tiền báo cáo: “0 VND”.",
+    "what_changed": "Báo cáo cho thấy có người nhận lời và gửi CV khi được mời miễn phí, nhưng 0 lượt chọn giờ sau khi thấy giá không đạt ngưỡng ít nhất 2 của E1. Kết quả tổng hợp không tách riêng bài đăng E1 khỏi lượt tiếp cận ở 2 group và luồng miễn phí; tổng thời gian báo cáo cũng vượt mức tối đa 2 giờ của hành động đã khóa. Vì vậy, chưa thể quy kết kết quả cho giá, kênh hay thông điệp. Dữ liệu chỉ đến từ một trường, một cửa sổ 48 giờ và do mày tự báo cáo. Mức sẵn sàng trả tiền thực tế: unknown, vì thử nghiệm không thu tiền.",
+    "assumption_updates": [
+      {
+        "id": "A2",
+        "status": "supported",
+        "why": "[declared] Mày báo đã đăng bài ghi giá trong một group cho phép. Điều này ủng hộ giả định rằng có ít nhất một group như vậy, nhưng chưa xác minh nội quy và không suy rộng sang group còn lại."
+      },
+      {
+        "id": "A3",
+        "status": "inconclusive",
+        "why": "0 lượt chọn giờ sau khi thấy giá là tín hiệu âm cho lần thử này. Báo cáo không tách luồng miễn phí khỏi lời mời giữ chỗ ở giá thử, và kết quả ở một trường trong 48 giờ chưa đủ để bác bỏ giả định rộng hơn."
+      }
+    ],
+    "surprises": [
+      "Dù bài giữ chỗ không yêu cầu gửi CV, báo cáo vẫn có 3 lượt gửi đủ thông tin và CV. Những lượt gửi đó không thay thế xác nhận giữ chỗ ở giá thử.",
+      "Tổng thời gian báo cáo là khoảng 6 giờ so với mức tối đa 2 giờ của E1; thời gian riêng cho bài đăng đã khóa là unknown.",
+      "Một bạn nói “để mai gửi” rồi im; đó không phải lượt nộp CV hay xác nhận giữ chỗ."
+    ]
+  },
+  "decision_gate": {
+    "verdict": "REVISE",
+    "conditions": "Nếu mày chọn chạy E2, chỉ dùng một lời mời có giá rõ ràng cho đúng nhóm đang chuẩn bị ứng tuyển, không kèm lời mời sửa miễn phí. Nếu không đủ 8 lời mời đúng đối tượng, ghi nhận thiếu mẫu thay vì kết luận về nhu cầu. Chưa dùng lượt giữ chỗ để kết luận có người đã trả tiền.",
+    "evidence": "Trong báo cáo E1, 5 người đồng ý nhận bản sửa miễn phí, 3 người gửi đủ thông tin và CV, 1 người hỏi giá, nhưng 0 người chọn giờ sau khi thấy giá. Có lý do để thử lại cách đo, chưa có lý do để mở bán hay kết luận rằng phải hạ giá."
+  },
+  "next_experiment": {
+    "hypothesis": "Trong 48 giờ, ít nhất 2 trong 8 sinh viên đang chuẩn bị ứng tuyển được mời riêng sẽ xác nhận muốn một khung giờ cụ thể ở giá 99.000 VND.",
+    "action": "E2 (đề xuất, chưa khóa): dành tối đa 2 giờ làm việc trong cửa sổ 48 giờ để mời riêng qua kênh sẵn có 8 sinh viên cùng trường đang chuẩn bị ứng tuyển và đồng ý nhận lời mời. Gửi cùng một nội dung: sửa một CV tiếng Việt và góp ý phần giới thiệu LinkedIn, giá thử 99.000 VND, 3 khung giờ dự kiến. Nói rõ đây là giữ chỗ thử, không thu tiền, không cần gửi CV hay link LinkedIn; không mời sửa miễn phí song song. Chỉ ghi số lời mời đúng đối tượng và số người xác nhận cả giá lẫn khung giờ, không lưu tên vào bảng đo.",
+    "window_hours": 48,
+    "cost_cap": {
+      "amount": 0,
+      "currency": "VND"
+    },
+    "success_signal": "Trong 48 giờ, ít nhất 2 trong 8 sinh viên khác nhau xác nhận cả giá 99.000 VND lẫn một khung giờ cụ thể.",
+    "failure_signal": "Nếu đã gửi đủ 8 lời mời đúng đối tượng mà hết 48 giờ chỉ có 0–1 xác nhận đủ điều kiện, E2 không đạt. Nếu không gửi đủ 8 lời mời đúng đối tượng, kết quả chưa đủ để đánh giá theo ngưỡng đã đặt.",
+    "linked_assumptions": ["A1", "A3"],
+    "why_this_now": "E1 báo 5 người nhận lời sửa miễn phí, 3 người gửi đủ thông tin và CV nhưng 0 người giữ chỗ sau khi thấy giá. E2 giữ nguyên gói và giá, bỏ lời mời miễn phí và đo xác nhận ở nhóm đang có nhu cầu ứng tuyển. Trần 0 VND khớp ngân sách còn lại; giới hạn thời gian nhằm tránh lặp lại mức khoảng 6 giờ đã báo."
+  },
+  "next_actions": [
+    "Nếu mày chọn E2, chốt nội dung lời mời, 3 khung giờ và tiêu chí tính xác nhận trước khi gửi.",
+    "Khi hết 48 giờ, ghi riêng số lời mời đúng đối tượng, số xác nhận cả giá lẫn giờ, thời gian thực tế và chi phí; giữ nguyên E1 trong sổ thử nghiệm."
+  ],
+  "legal_issue_spotting": [
+    {
+      "issue": "Nội quy group và quy tắc của nền tảng về liên hệ riêng để giới thiệu dịch vụ.",
+      "linked_action": "E2: mời riêng sinh viên qua kênh sẵn có.",
+      "why_now": "Một group cho đăng bài ghi giá không có nghĩa là được nhắn riêng cho thành viên để giới thiệu dịch vụ. Cần làm rõ trước khi liên hệ và tránh nhắn người chưa đồng ý nhận lời mời.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    },
+    {
+      "issue": "Minh bạch về giá, phạm vi gói và ý nghĩa của việc chọn giờ.",
+      "linked_action": "E2: nêu giá 99.000 VND và mời chọn khung giờ.",
+      "why_now": "Người nhận cần phân biệt giữ chỗ thử với đặt dịch vụ, nghĩa vụ thanh toán hoặc cam kết chắc chắn được sửa CV.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    },
+    {
+      "issue": "Quyền riêng tư và cách xử lý CV, thông tin LinkedIn hoặc dữ liệu cá nhân gửi ngoài yêu cầu.",
+      "linked_action": "E2: nhận xác nhận qua tin nhắn và ghi số liệu.",
+      "why_now": "E1 đã có 3 người gửi đủ thông tin và CV dù phép đo không cần chúng. Với E2, không yêu cầu tài liệu; nếu có người tự gửi, cần làm rõ cách xử lý và thời gian lưu trước khi giữ hoặc dùng lại.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    }
+  ],
+  "open_questions": [
+    "Trong báo cáo E1, người hỏi giá đến từ bài ghi 99.000 VND hay từ lời mời sửa miễn phí?",
+    "Trong 48 giờ tới, mày có thể tiếp cận đủ 8 sinh viên cùng trường đang chuẩn bị ứng tuyển và đồng ý nhận lời mời qua kênh nào?"
+  ]
+}

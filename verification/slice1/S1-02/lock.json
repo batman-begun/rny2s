@@ -1,0 +1,28 @@
+{
+  "experiment": {
+    "id": "E2",
+    "hypothesis": "Một bài quảng cáo trả phí quanh xưởng sẽ tạo ít nhất 3 khoản giữ chỗ 100.000 VND từ khách mới trong 72 giờ.",
+    "action": "Chạy một bài quảng cáo trả phí nhắm quanh xưởng, dẫn khách mới về Zalo bằng một từ khóa riêng. Dành tối đa 4 giờ soạn bài và trả lời; nêu rõ điều khoản trước khi thu và tắt quảng cáo khi hết chỗ.",
+    "window_hours": 72,
+    "cost_cap": {
+      "amount": 850000,
+      "currency": "VND"
+    },
+    "success_signal": "Nhận ít nhất 3 khoản giữ chỗ, mỗi khoản 100.000 VND, từ 3 khách mới đến qua bài quảng cáo.",
+    "failure_signal": "Quảng cáo đã phân phối và có phát sinh chi phí nhưng nhận dưới 3 khoản; nếu quảng cáo không chạy thì chưa kết luận.",
+    "linked_assumptions": [
+      "A3"
+    ],
+    "tradeoffs": "Đo được khách mới có xuống tiền qua kênh này không; đạt ngưỡng chưa có nghĩa chi phí kiếm khách có lãi."
+  },
+  "decision": {
+    "id": "D1",
+    "type": "experiment_lock",
+    "date": "2026-11-24T17:23:10Z",
+    "owner": "founder",
+    "experiment_id": "E2",
+    "decision": "Lock E2: Chạy một bài quảng cáo trả phí nhắm quanh xưởng, dẫn khách mới về Zalo bằng một từ khóa riêng. Dành tối đa 4 giờ soạn bài và trả lời; nêu rõ điều khoản trước khi thu và tắt quảng cáo khi hết chỗ.",
+    "rationale": "Tao chọn phương án có chi tiền thật nhưng vẫn trong 1,5 triệu, vì cần biết khách có chịu đặt cọc trước hay chỉ thích miễn phí.",
+    "status": "approved"
+  }
+}

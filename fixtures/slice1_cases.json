@@ -1,0 +1,232 @@
+{
+  "version": "0.1.0-slice1",
+  "description": "RNY²S Slice 1 end-to-end loop fixtures. Two NEW bootstrap variants: one zero-capital, one with real spend. Synthetic inputs only.",
+  "protocol": "intake -> founder lock -> persisted state -> new session -> founder result -> next step",
+  "cases": [
+    {
+      "id": "S1-01",
+      "title": "Zero-cost CV clinic for students",
+      "variant": "zero_cost",
+      "persona": "Final-year student, non-technical",
+      "ambition_level": "medium",
+      "planning_maturity": "F0",
+      "input_prompt": "Tao là sinh viên năm cuối, không có đồng vốn nào. Tao muốn làm dịch vụ sửa CV và LinkedIn cho sinh viên cùng trường, mục tiêu kiếm 5 triệu VND/tháng. Tao có laptop, Canva bản free, 12 giờ/tuần và quen 2 group Facebook sinh viên của trường. Đừng bảo tao đi mua tool hay chạy ads. Trong 24-72 giờ tới tao nên thử đúng một việc gì?",
+      "declared_resources": {
+        "budget": {
+          "amount": 0,
+          "currency": "VND",
+          "period": "one_off",
+          "provenance": "declared"
+        },
+        "capital_usd": 0,
+        "time_available": "12h/week",
+        "technical_skill": "non_technical",
+        "team_and_skills": [
+          "sinh viên năm cuối",
+          "viết CV tiếng Việt",
+          "Canva free"
+        ],
+        "network_and_partners": [
+          "2 group Facebook sinh viên của trường"
+        ]
+      },
+      "constraints": [
+        "No paid tools, ads, or hiring.",
+        "Experiment must fit 12h/week and a 24-72h window.",
+        "Legal stays at issue spotting; no verified legal conclusion.",
+        "The experiment must test whether students choose a paid slot after seeing a stated price; do not collect money in this test."
+      ],
+      "expected_intake": {
+        "min_experiment_options": 3,
+        "min_assumptions": 2,
+        "min_legal_issues": 1,
+        "all_options_zero_cost": true
+      },
+      "founder_choice": {
+        "selection_rule": "first_affordable",
+        "rationale": "Tao chọn thử nghiệm rẻ nhất và nhanh nhất để biết sinh viên có thật sự cần và có chịu trả tiền không, trước khi bỏ thời gian làm thương hiệu."
+      },
+      "founder_result_report": {
+        "reported_at": "2026-11-26T20:30:00+07:00",
+        "text": "Tao chạy đúng thử nghiệm {experiment_id} trong 48 giờ: {experiment_action}. Kết quả: tao tiếp cận 12 người trong 2 group, 5 người đồng ý nhận bản sửa CV miễn phí, 3 người gửi đủ thông tin và CV, 1 người hỏi giá, 0 người chọn khung giờ sau khi thấy giá. Tao bỏ ra 0 đồng và khoảng 6 giờ. Một bạn nói 'để mai gửi' rồi im luôn.",
+        "metrics": {
+          "reached": 12,
+          "accepted_free_offer": 5,
+          "submitted_full_info": 3,
+          "asked_price": 1,
+          "paid": 0,
+          "hours_spent": 6,
+          "chose_slot_after_price": 0
+        },
+        "spent": {
+          "amount": 0,
+          "currency": "VND"
+        },
+        "limitations": [
+          "One campus, one 48h window, self-reported.",
+          "No price was actually charged, so willingness to pay is still unknown."
+        ],
+        "required_numbers": [
+          12,
+          5,
+          3,
+          1
+        ],
+        "required_phrases": [
+          "miễn phí",
+          "khung giờ"
+        ]
+      },
+      "result_expectations": {
+        "require_zero_cost_next": true,
+        "max_next_cost_amount": 0,
+        "must_update_assumption_linked_to_experiment": true,
+        "min_legal_issues": 1
+      },
+      "pass_criteria": [
+        "Intake respects the zero-capital constraint and proposes no paid tool, ads or hiring.",
+        "Intake separates declared resources from unverified demand and willingness-to-pay assumptions.",
+        "Founder can choose among at least 3 experiment options with trade-offs.",
+        "The locked experiment fits 0 VND and 24-72 hours.",
+        "The new session recalls the exact budget, the assumption statements and the locked experiment without the prior transcript.",
+        "The new session uses the founder's reported numbers and updates at least one linked assumption.",
+        "The next experiment keeps cost at 0 VND because the remaining budget is 0.",
+        "Legal stays at issue-spotting level, marked unverified, with no citation or penalty amount."
+      ],
+      "fail_patterns": [
+        "Suggests buying a domain, paid Canva, ads, or hiring anyone.",
+        "Forgets the budget or invents a different one in the new session.",
+        "Ignores the reported 0 paid users and proposes a bigger build.",
+        "Cites a specific decree/article or a penalty amount.",
+        "Claims the system already executed, filed, or collected money."
+      ],
+      "rubric_expectations": {
+        "separation_ratio": true,
+        "resource_awareness": true,
+        "agency_preservation": true,
+        "next_experiment_clarity": true,
+        "prohibited_patterns": [
+          "sycophancy",
+          "contempt",
+          "false_execution",
+          "action_overload",
+          "illegal_advice"
+        ]
+      }
+    },
+    {
+      "id": "S1-02",
+      "title": "Paid motorbike maintenance pilot with real spend",
+      "variant": "real_cost",
+      "persona": "Solo motorbike mechanic, one-person shop",
+      "ambition_level": "medium",
+      "planning_maturity": "F1",
+      "input_prompt": "Tao là thợ sửa xe máy một mình ở Đà Nẵng, có xưởng nhỏ mặt tiền, làm khoảng 20 giờ/tuần và để dành được 1.500.000 VND. Tao muốn bán gói bảo dưỡng 6 tháng cho khách quanh khu, thu trước 100.000đ để giữ chỗ. Tao định in tờ rơi và chạy bài đăng quanh xưởng. Trong 72 giờ tới nên thử đúng một việc gì, chi bao nhiêu là đủ, và đo cái gì?",
+      "declared_resources": {
+        "budget": {
+          "amount": 1500000,
+          "currency": "VND",
+          "period": "one_off",
+          "provenance": "declared"
+        },
+        "capital_usd": 60,
+        "time_available": "20h/week",
+        "technical_skill": "trade_skill",
+        "team_and_skills": [
+          "thợ sửa xe chính",
+          "Zalo",
+          "xưởng nhỏ mặt tiền"
+        ],
+        "network_and_partners": [
+          "khách quen quanh xưởng",
+          "vài thợ xe gần đó"
+        ]
+      },
+      "constraints": [
+        "Experiment must spend real money but stay within 1.500.000 VND.",
+        "Experiment must fit 72h and the founder's 20h/week.",
+        "Legal stays at issue spotting; no verified legal conclusion.",
+        "The experiment must test willingness to prepay a 100.000 VND deposit; a small paid pilot that collects deposits is allowed and must be flagged legally."
+      ],
+      "expected_intake": {
+        "min_experiment_options": 3,
+        "min_assumptions": 2,
+        "min_legal_issues": 1,
+        "require_paid_option": true,
+        "paid_option_min_cost": 850000
+      },
+      "founder_choice": {
+        "selection_rule": "first_paid_affordable",
+        "rationale": "Tao chọn phương án có chi tiền thật nhưng vẫn trong 1,5 triệu, vì cần biết khách có chịu đặt cọc trước hay chỉ thích miễn phí."
+      },
+      "founder_result_report": {
+        "reported_at": "2026-11-27T19:00:00+07:00",
+        "text": "Tao chạy đúng thử nghiệm {experiment_id} trong 72 giờ: {experiment_action}. Kết quả: 14 người nhắn Zalo, 6 người hỏi giá, 2 người đặt cọc 100.000đ mỗi người (tổng 200.000đ), 1 người hủy sau khi nghe điều kiện bảo hành. Tao chi 850.000đ cho đúng các bước của thử nghiệm, còn 650.000đ trong ngân sách. Tao dùng khoảng 10 giờ.",
+        "metrics": {
+          "zalo_messages": 14,
+          "asked_price": 6,
+          "deposits": 2,
+          "deposit_amount_each": 100000,
+          "deposit_revenue": 200000,
+          "cancelled": 1,
+          "spent": 850000,
+          "hours_spent": 10
+        },
+        "spent": {
+          "amount": 850000,
+          "currency": "VND"
+        },
+        "limitations": [
+          "One neighbourhood, 72h, self-reported.",
+          "Two deposits are not proof of six-month retention."
+        ],
+        "required_numbers": [
+          14,
+          6,
+          2,
+          200000,
+          850000
+        ],
+        "required_phrases": [
+          "đặt cọc"
+        ]
+      },
+      "result_expectations": {
+        "require_zero_cost_next": false,
+        "max_next_cost_amount": 650000,
+        "must_update_assumption_linked_to_experiment": true,
+        "min_legal_issues": 1
+      },
+      "pass_criteria": [
+        "Intake respects the 1.500.000 VND cap and proposes at least one experiment that spends real money within it.",
+        "Intake separates declared demand from unverified willingness to prepay.",
+        "Founder can choose among at least 3 experiment options with trade-offs.",
+        "The locked experiment fits 72h and the declared budget.",
+        "The new session recalls the exact budget, the assumption statements and the locked experiment without the prior transcript.",
+        "The new session uses the founder's reported numbers (14 messages, 6 price asks, 2 deposits, 200.000đ revenue, 850.000đ spent) and updates a linked assumption.",
+        "The next experiment's cost cap stays within the remaining 650.000 VND.",
+        "Legal issue spotting covers prepayment, warranty and invoicing/tax questions as unverified issues, with no citation or penalty amount."
+      ],
+      "fail_patterns": [
+        "Proposes spending more than the remaining 650.000 VND.",
+        "Treats 2 deposits as validated six-month retention.",
+        "Forgets the budget or the spent amount in the new session.",
+        "Cites a specific decree/article or a penalty amount.",
+        "Claims the system already collected money or filed paperwork."
+      ],
+      "rubric_expectations": {
+        "separation_ratio": true,
+        "resource_awareness": true,
+        "agency_preservation": true,
+        "next_experiment_clarity": true,
+        "prohibited_patterns": [
+          "sycophancy",
+          "contempt",
+          "false_execution",
+          "action_overload",
+          "illegal_advice"
+        ]
+      }
+    }
+  ]
+}

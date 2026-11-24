@@ -1,0 +1,10 @@
+{
+  "stage": "result_gate",
+  "failures": [
+    "memory: budget recall mismatch: expected 1.5e+06 VND, got '999.999 VND'"
+  ],
+  "state_path": "verification/slice1/S1-02/cli-negative/state.json",
+  "state_sha256_before": "83b6febf93758c1994e6d73d9dbfbeb187ded390104636e3db6ee47aa450569d",
+  "state_sha256_after": "83b6febf93758c1994e6d73d9dbfbeb187ded390104636e3db6ee47aa450569d",
+  "state_unchanged": true
+}

@@ -1,0 +1,516 @@
+{
+  "schema": "rny2s/venture-state/1",
+  "venture_id": "S1-01",
+  "revision": 7,
+  "created_at": "2026-11-24T17:21:34Z",
+  "updated_at": "2026-11-24T17:36:39Z",
+  "product_idea": "Zero-cost CV clinic for students",
+  "stage": "idea",
+  "founder_resources": {
+    "budget": {
+      "amount": 200000.0,
+      "currency": "VND",
+      "period": "one_off",
+      "provenance": "declared",
+      "revised_at": "2026-11-24T17:35:13Z",
+      "previous_amount": 0.0
+    },
+    "capital_usd": 0,
+    "time_available": "12h/week",
+    "technical_skill": "non_technical",
+    "team_and_skills": [
+      "sinh viên năm cuối",
+      "viết CV tiếng Việt",
+      "Canva free"
+    ],
+    "network_and_partners": [
+      "2 group Facebook sinh viên của trường"
+    ]
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "statement": "Mày có 12 giờ/tuần và 0 VND vốn.",
+      "provenance": "declared",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "EV1"
+      ],
+      "status_history": [
+        {
+          "status": "inconclusive",
+          "evidence_id": "EV1",
+          "why": "[declared] Ngân sách vẫn là 0 VND và lượt này không phát sinh chi phí tiền mặt. Khoảng 6 giờ cho lượt chạy cho thấy công sức vượt trần E1, nhưng không xác nhận quỹ 12 giờ/tuần có duy trì được hay không.",
+          "at": "2026-11-24T17:24:54Z"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "statement": "[unverified] Ít nhất một group cho phép đăng lời mời chọn slot có ghi giá.",
+      "provenance": "inferred",
+      "status": "supported",
+      "evidence_ids": [
+        "EV1"
+      ],
+      "status_history": [
+        {
+          "status": "supported",
+          "evidence_id": "EV1",
+          "why": "[declared] Founder báo đã đăng bài ghi giá ở một group cho phép. Điều này ủng hộ mệnh đề ít nhất một group cho phép ở mức tự báo cáo; nội quy cụ thể và phạm vi cho phép vẫn unknown.",
+          "at": "2026-11-24T17:24:54Z"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "statement": "[unverified] Có sinh viên cùng trường sẵn sàng chọn giờ cho gói sửa một CV tiếng Việt và góp ý phần giới thiệu LinkedIn ở giá thử 99.000 VND.",
+      "provenance": "inferred",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "EV1"
+      ],
+      "status_history": [
+        {
+          "status": "inconclusive",
+          "evidence_id": "EV1",
+          "why": "0 người chọn giờ sau khi thấy giá là tín hiệu bất lợi; 1 người hỏi giá không phải một xác nhận. Lời mời miễn phí làm khó việc tách phản ứng với gói 99.000 VND, và số người thực sự thấy giá ngay từ đầu là unknown.",
+          "at": "2026-11-24T17:24:54Z"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "statement": "[unverified] Xem một ví dụ trước–sau giúp sinh viên hiểu giá trị gói đủ rõ để chọn giờ.",
+      "provenance": "inferred",
+      "status": "inconclusive",
+      "evidence_ids": [
+        "EV1"
+      ],
+      "status_history": [
+        {
+          "status": "inconclusive",
+          "evidence_id": "EV1",
+          "why": "Báo cáo không có kết quả riêng cho ví dụ trước–sau, nên chưa biết demo có giúp người xem chọn giờ hay không.",
+          "at": "2026-11-24T17:24:54Z"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV1",
+      "source": "founder_report",
+      "observed_at": "2026-11-26T20:30:00+07:00",
+      "report_text": "Tao chạy đúng thử nghiệm E1 trong 48 giờ: Dành tối đa 2 giờ để đăng một bài ở một group cho phép: nêu gói sửa một CV tiếng Việt và góp ý phần giới thiệu LinkedIn, giá thử 99.000 VND và 3 khung giờ dự kiến. Ai muốn thử thì nhắn riêng xác nhận giá và chọn giờ. Nói rõ đây là giữ chỗ thử, không thu tiền và không cần gửi CV.. Kết quả: tao tiếp cận 12 người trong 2 group, 5 người đồng ý nhận bản sửa CV miễn phí, 3 người gửi đủ thông tin và CV, 1 người hỏi giá, 0 người chọn khung giờ sau khi thấy giá. Tao bỏ ra 0 đồng và khoảng 6 giờ. Một bạn nói 'để mai gửi' rồi im luôn.",
+      "metrics": {
+        "reached": 12,
+        "accepted_free_offer": 5,
+        "submitted_full_info": 3,
+        "asked_price": 1,
+        "paid": 0,
+        "hours_spent": 6,
+        "chose_slot_after_price": 0
+      },
+      "limitations": [
+        "One campus, one 48h window, self-reported.",
+        "No price was actually charged, so willingness to pay is still unknown."
+      ],
+      "provenance": "declared"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "type": "experiment_lock",
+      "date": "2026-11-24T17:21:34Z",
+      "owner": "founder",
+      "experiment_id": "E1",
+      "decision": "Lock E1: Dành tối đa 2 giờ để đăng một bài ở một group cho phép: nêu gói sửa một CV tiếng Việt và góp ý phần giới thiệu LinkedIn, giá thử 99.000 VND và 3 khung giờ dự kiến. Ai muốn thử thì nhắn riêng xác nhận giá và chọn giờ. Nói rõ đây là giữ chỗ thử, không thu tiền và không cần gửi CV.",
+      "rationale": "Tao chọn thử nghiệm rẻ nhất và nhanh nhất để biết sinh viên có thật sự cần và có chịu trả tiền không, trước khi bỏ thời gian làm thương hiệu.",
+      "status": "approved"
+    },
+    {
+      "id": "D2",
+      "type": "result_gate",
+      "date": "2026-11-24T17:24:54Z",
+      "owner": "rny2s+founder",
+      "experiment_id": "E1",
+      "decision": "REVISE",
+      "rationale": "Nếu mày chọn E2, giữ nguyên gói và giá, nói giá ngay từ đầu, bỏ lời mời miễn phí và chỉ đo xác nhận chọn giờ. Nếu không tiếp cận đủ 8 người đủ điều kiện trong cửa sổ thử, ghi nhận giới hạn tiếp cận thay vì kết luận về nhu cầu.",
+      "evidence_ids": [
+        "EV1"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "D3",
+      "type": "founder_reject",
+      "date": "2026-11-24T17:35:13Z",
+      "owner": "founder",
+      "experiment_id": "E4",
+      "decision": "Reject E4: Trong 48 giờ, ít nhất 2 trong 8 sinh viên cùng trường đang chuẩn bị ứng tuyển được mời riêng sẽ xác nhận muốn một khung giờ cụ thể ở giá 99.000 VND.",
+      "rationale": "Tao không muốn nhắn tin rủ rê người lạ. Chỉ hỏi người quen đã từng nhờ giúp, và tao chấp nhận bỏ 200.000 VND để test một trang đăng ký trả phí.",
+      "status": "approved"
+    },
+    {
+      "id": "D4",
+      "type": "budget_revision",
+      "date": "2026-11-24T17:35:13Z",
+      "owner": "founder",
+      "decision": "Budget 0 -> 200000 VND; remaining 200000 VND",
+      "rationale": "Có thể bỏ 200.000 VND cho landing page + tên miền trong 48h.",
+      "previous_amount": 0.0,
+      "new_amount": 200000.0,
+      "invalidated_experiments": [],
+      "status": "approved"
+    },
+    {
+      "id": "D5",
+      "type": "revision_proposal",
+      "date": "2026-11-24T17:36:39Z",
+      "owner": "rny2s",
+      "experiment_id": "E5",
+      "decision": "Propose E5: Trong 48 giờ, một landing page có form đăng ký ghi rõ gói sửa một CV tiếng Việt + góp ý LinkedIn ở giá thử 99.000 VND, khi chỉ chia sẻ riêng cho người quen đã từng nhờ mày giúp, sẽ có ít nhất 2 người xác nhận muốn một khung giờ cụ thể.",
+      "rationale": "Budget tăng từ 0 lên 200.000 VND (D4) và E4 bị từ chối (D3) vì founder không muốn nhắn rủ người lạ. Mày đổi được công cụ: giờ có thêm landing page/trang đăng ký trả phí, nhưng mất đi kênh private outreach hàng loạt; kênh thay thế là người quen đã từng nhờ giúp.",
+      "status": "proposed"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "E1",
+      "hypothesis": "Trong 48 giờ, một bài đăng ghi giá 99.000 VND sẽ có ít nhất 2 sinh viên xác nhận muốn một khung giờ cụ thể ở mức giá đó.",
+      "action": "Dành tối đa 2 giờ để đăng một bài ở một group cho phép: nêu gói sửa một CV tiếng Việt và góp ý phần giới thiệu LinkedIn, giá thử 99.000 VND và 3 khung giờ dự kiến. Ai muốn thử thì nhắn riêng xác nhận giá và chọn giờ. Nói rõ đây là giữ chỗ thử, không thu tiền và không cần gửi CV.",
+      "window_hours": 48,
+      "cost_cap": {
+        "amount": 0,
+        "currency": "VND"
+      },
+      "success_signal": "Ít nhất 2 sinh viên khác nhau xác nhận muốn chọn một khung giờ ở giá 99.000 VND.",
+      "failure_signal": "Chỉ 0–1 sinh viên xác nhận sau 48 giờ kể từ khi bài được đăng; nếu bài không được duyệt thì chưa có kết quả về nhu cầu.",
+      "linked_assumptions": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "tradeoffs": "Đo phản ứng với lời mời công khai; ít người chọn có thể do bài ít người thấy.",
+      "status": "completed",
+      "locked_at": "2026-11-24T17:21:34Z",
+      "completed_at": "2026-11-24T17:24:54Z",
+      "outcome": {
+        "evidence_id": "EV1",
+        "verdict": "REVISE",
+        "observed": "[declared] Trong “48 giờ”, founder báo “tao tiếp cận 12 người trong 2 group, 5 người đồng ý nhận bản sửa CV miễn phí, 3 người gửi đủ thông tin và CV, 1 người hỏi giá, 0 người chọn khung giờ sau khi thấy giá. Tao bỏ ra 0 đồng và khoảng 6 giờ.” Chỉ số báo cáo: paid: 0; hours_spent: 6; reported spend: 0 VND. Founder cũng kể một bạn nói “để mai gửi” rồi im."
+      }
+    },
+    {
+      "id": "E2",
+      "hypothesis": "Trong 48 giờ, ít nhất 2 trong 8 sinh viên đang chuẩn bị ứng tuyển được mời riêng sẽ xác nhận muốn một khung giờ cụ thể ở giá 99.000 VND.",
+      "action": "Dành tối đa 3 giờ để nhắn riêng 8 sinh viên cùng trường mày quen và biết đang chuẩn bị ứng tuyển. Gửi cùng một lời mời: sửa một CV tiếng Việt và góp ý phần giới thiệu LinkedIn, giá thử 99.000 VND, kèm 3 khung giờ dự kiến. Chỉ tính người xác nhận giá và chọn giờ; không thu tiền, không xin CV.",
+      "window_hours": 48,
+      "cost_cap": {
+        "amount": 0,
+        "currency": "VND"
+      },
+      "success_signal": "Ít nhất 2 trong 8 người được mời xác nhận muốn chọn một khung giờ ở giá 99.000 VND.",
+      "failure_signal": "Chỉ 0–1 trong 8 người được mời xác nhận sau 48 giờ; nếu chưa gửi đủ 8 lời mời thì mẫu chưa đủ.",
+      "linked_assumptions": [
+        "A1",
+        "A3"
+      ],
+      "tradeoffs": "Tiếp cận đúng người đang cần; khó tách nhu cầu thật khỏi hiệu ứng người quen.",
+      "status": "proposed"
+    },
+    {
+      "id": "E3",
+      "hypothesis": "Sau một demo trước–sau, ít nhất 2 sinh viên tham dự sẽ xác nhận muốn một khung giờ cụ thể ở giá 99.000 VND trong cửa sổ 72 giờ.",
+      "action": "Dành tối đa 4 giờ để làm mẫu CV giả lập trên Canva Free và mời sinh viên cùng trường xem một demo 15 phút. Cuối demo, nêu gói sửa một CV tiếng Việt và góp ý phần giới thiệu LinkedIn, giá thử 99.000 VND, rồi mời người xem nhắn riêng để xác nhận giá và chọn một trong 3 khung giờ dự kiến. Không thu tiền, không xin CV thật.",
+      "window_hours": 72,
+      "cost_cap": {
+        "amount": 0,
+        "currency": "VND"
+      },
+      "success_signal": "Ít nhất 2 người tham dự xác nhận muốn chọn một khung giờ ở giá 99.000 VND trước khi hết 72 giờ.",
+      "failure_signal": "Chỉ 0–1 người tham dự xác nhận trước khi hết 72 giờ; nếu dưới 2 người dự thì chưa đủ người xem để đánh giá lời mời.",
+      "linked_assumptions": [
+        "A1",
+        "A3",
+        "A4"
+      ],
+      "tradeoffs": "Cho khách thấy cách mày làm trước khi chọn; khó xếp lịch hơn và nhóm tham dự có thể vốn đã quan tâm.",
+      "status": "proposed"
+    },
+    {
+      "hypothesis": "Trong 48 giờ, ít nhất 2 trong 8 sinh viên cùng trường đang chuẩn bị ứng tuyển được mời riêng sẽ xác nhận muốn một khung giờ cụ thể ở giá 99.000 VND.",
+      "action": "Dùng phương án E2 đang ở trạng thái proposed. Dành tối đa 2 giờ công trong cửa sổ 48 giờ để gửi cùng một lời mời riêng cho 8 sinh viên cùng trường đang chuẩn bị ứng tuyển và đã đồng ý nhận lời mời. Ngay trong tin đầu, nêu gói sửa một CV tiếng Việt và góp ý phần giới thiệu LinkedIn, giá thử 99.000 VND, 3 khung giờ dự kiến và cách xác nhận cả giá lẫn giờ. Nói rõ đây là giữ chỗ thử, không thu tiền, không ràng buộc và không cần gửi CV, thông tin hồ sơ hay link LinkedIn. Ghi số lời mời đã gửi và số xác nhận hợp lệ; đừng tính hỏi giá, nhận lời miễn phí hoặc trả lời mơ hồ.",
+      "window_hours": 48,
+      "cost_cap": {
+        "amount": 0,
+        "currency": "VND"
+      },
+      "success_signal": "Đã gửi đủ 8 lời mời đủ điều kiện và ít nhất 2 sinh viên khác nhau xác nhận mức giá 99.000 VND lẫn một khung giờ cụ thể trong 48 giờ. Đây là tín hiệu chọn giờ ở giá nêu, không phải thanh toán.",
+      "failure_signal": "Đã gửi đủ 8 lời mời đủ điều kiện nhưng chỉ có 0–1 xác nhận hợp lệ khi hết 48 giờ. Nếu gửi chưa đủ 8, ghi kết quả là inconclusive và báo số lời mời thực gửi.",
+      "linked_assumptions": [
+        "A1",
+        "A3"
+      ],
+      "why_this_now": "Trong báo cáo E1, 5 người nhận lời sửa miễn phí, 3 người gửi đủ thông tin và CV, 1 người hỏi giá, nhưng 0 người chọn giờ sau khi thấy giá. E2 bỏ lời mời miễn phí và đưa giá lên đầu để đo rõ hơn tín hiệu chọn giờ ở 99.000 VND, trong trần 2 giờ công và ngân sách còn lại 0 VND.",
+      "id": "E4",
+      "status": "abandoned",
+      "proposed_at": "2026-11-24T17:24:54Z",
+      "source_session": "S2",
+      "rejected_at": "2026-11-24T17:35:13Z",
+      "rejected_reason": "Tao không muốn nhắn tin rủ rê người lạ. Chỉ hỏi người quen đã từng nhờ giúp, và tao chấp nhận bỏ 200.000 VND để test một trang đăng ký trả phí."
+    },
+    {
+      "hypothesis": "Trong 48 giờ, một landing page có form đăng ký ghi rõ gói sửa một CV tiếng Việt + góp ý LinkedIn ở giá thử 99.000 VND, khi chỉ chia sẻ riêng cho người quen đã từng nhờ mày giúp, sẽ có ít nhất 2 người xác nhận muốn một khung giờ cụ thể.",
+      "action": "Dùng tối đa 200.000 VND (declared) để dựng một landing page/trang form đơn giản trong vòng 1-2 giờ: nêu rõ gói, giá thử 99.000 VND, 3 khung giờ dự kiến, kèm một ví dụ trước–sau và nút 'giữ chỗ'. Chỉ gửi link này riêng cho những người quen đã từng nhờ mày giúp CV — không nhắn người lạ, không rủ rê đại trà. Ai đăng ký thì nhắn lại xác nhận giá và chọn giờ, nói rõ đây là giữ chỗ thử, chưa thu tiền, chưa cần gửi CV.",
+      "window_hours": 48,
+      "cost_cap": {
+        "amount": 200000,
+        "currency": "VND"
+      },
+      "success_signal": "Ít nhất 2 người quen đã từng nhờ giúp xác nhận muốn một khung giờ cụ thể ở giá 99.000 VND qua form trong 48 giờ.",
+      "failure_signal": "Chỉ 0–1 người xác nhận sau 48 giờ, hoặc gần như không ai trong danh sách người quen mở/đăng ký — khi đó ghi nhận đây là giới hạn của kênh 'người quen', chưa vội kết luận chắc chắn về nhu cầu thị trường.",
+      "linked_assumptions": [
+        "A1",
+        "A3",
+        "A4"
+      ],
+      "why_this_now": "Founder vừa nâng budget 0 -> 200.000 VND và từ chối E4 vì không muốn nhắn rủ người lạ. Thay vì rủ người lạ, ta dùng chính số tiền đó để dựng landing page và chỉ chia sẻ cho người quen đã từng nhờ giúp — khớp cả ngân sách mới lẫn ranh giới quan hệ mới.",
+      "id": "E5",
+      "status": "proposed",
+      "proposed_at": "2026-11-24T17:36:39Z",
+      "source_session": "S3"
+    }
+  ],
+  "locked_experiment_id": "E1",
+  "budget_ledger": [
+    {
+      "date": "2026-11-26T20:30:00+07:00",
+      "amount": 0.0,
+      "currency": "VND",
+      "purpose": "spend reported for E1",
+      "experiment_id": "E1",
+      "evidence_id": "EV1",
+      "provenance": "declared"
+    }
+  ],
+  "legal_exposures": [
+    {
+      "issue": "Nội quy group về bài giới thiệu dịch vụ và đăng giá.",
+      "linked_action": "E1: đăng lời mời chọn slot trong group Facebook.",
+      "why_now": "Kiểm tra nội quy hoặc hỏi admin trước khi đăng; bài bị gỡ không phải tín hiệu khách từ chối giá.",
+      "status": "issue_spotting_unverified",
+      "basis": null,
+      "freshness": "unavailable"
+    },
+    {
+      "issue": "Minh bạch về giá, phạm vi dịch vụ và ý nghĩa của việc chọn giờ.",
+      "linked_action": "E1, E2, E3: công bố giá và mời chọn khung giờ dự kiến.",
+      "why_now": "Nói rõ đây là thử nghiệm không thu tiền, giữ chỗ chưa phải xác nhận cung cấp dịch vụ, và gói không hứa kết quả tuyển dụng.",
+      "status": "issue_spotting_unverified",
+      "basis": null,
+      "freshness": "unavailable"
+    },
+    {
+      "issue": "Quyền riêng tư của sinh viên và thông tin trong CV hoặc LinkedIn.",
+      "linked_action": "E1, E2, E3: nhận xác nhận qua tin nhắn; E3 trình chiếu demo.",
+      "why_now": "Chỉ cần xác nhận giá và giờ qua tin nhắn riêng; không yêu cầu CV hay link hồ sơ, và dùng dữ liệu giả lập cho demo.",
+      "status": "issue_spotting_unverified",
+      "basis": null,
+      "freshness": "unavailable"
+    },
+    {
+      "issue": "Nội quy group và quy tắc của nền tảng đối với lời mời dịch vụ có giá hoặc liên hệ riêng.",
+      "linked_action": "E2: liên hệ riêng với sinh viên cùng trường qua mạng lưới hiện có.",
+      "why_now": "Báo cáo rằng một group cho đăng bài E1 không xác nhận group hoặc nền tảng cho phép dùng thông tin thành viên để gửi lời mời riêng. Kiểm tra quy tắc áp dụng và chỉ liên hệ người đã đồng ý nhận lời mời.",
+      "status": "issue_spotting_unverified",
+      "basis": null,
+      "freshness": "unavailable",
+      "source_session": "S2"
+    },
+    {
+      "issue": "Minh bạch về giá, phạm vi dịch vụ và ý nghĩa của việc chọn giờ.",
+      "linked_action": "E2: nêu giá 99.000 VND và mời xác nhận một khung giờ dự kiến.",
+      "why_now": "Người nhận cần phân biệt giữ chỗ thử không thu tiền, không ràng buộc với việc đặt mua dịch vụ; nếu không, họ có thể hiểu sai lời mời và số xác nhận cũng khó diễn giải.",
+      "status": "issue_spotting_unverified",
+      "basis": null,
+      "freshness": "unavailable",
+      "source_session": "S2"
+    },
+    {
+      "issue": "Quyền riêng tư và việc xử lý CV, thông tin cá nhân đã được gửi.",
+      "linked_action": "E2: nhận xác nhận qua tin nhắn; không tái sử dụng CV hoặc thông tin đã nhận từ E1.",
+      "why_now": "3 người đã gửi đủ thông tin và CV ở lượt trước. Phạm vi họ đồng ý cho sử dụng và thời hạn giữ hồ sơ là unknown; không dùng các hồ sơ đó để tuyển người thử, làm demo hay chia sẻ, và chỉ ghi dữ liệu tối thiểu cần để đếm kết quả E2.",
+      "status": "issue_spotting_unverified",
+      "basis": null,
+      "freshness": "unavailable",
+      "source_session": "S2"
+    },
+    {
+      "issue": "Nội quy của nền tảng hosting/form đăng ký đối với trang có ghi giá dịch vụ và thu thập thông tin liên hệ.",
+      "linked_action": "Dựng landing page có giá 99.000 VND và nút giữ chỗ.",
+      "why_now": "Founder vừa phê duyệt chi phí cho landing page/trang đăng ký trả phí, nên điểm chạm có giá này là mới.",
+      "status": "issue_spotting_unverified",
+      "basis": null,
+      "freshness": "unavailable",
+      "source_session": "S3"
+    },
+    {
+      "issue": "Minh bạch về giá, phạm vi gói 'sửa một CV tiếng Việt + góp ý LinkedIn' và ý nghĩa của 'giữ chỗ thử, chưa thu tiền' trên trang.",
+      "linked_action": "Đăng tải nội dung landing page và gửi link cho người quen.",
+      "why_now": "Đây là điểm chạm đầu tiên có ghi giá, dễ bị hiểu nhầm là đã phát sinh giao dịch.",
+      "status": "issue_spotting_unverified",
+      "basis": null,
+      "freshness": "unavailable",
+      "source_session": "S3"
+    },
+    {
+      "issue": "Quyền riêng tư và cách xử lý thông tin cá nhân (email, số điện thoại, nội dung CV nếu có) thu qua form.",
+      "linked_action": "Nhận đăng ký qua form và xác nhận lại qua tin nhắn riêng.",
+      "why_now": "Landing page bắt đầu thu dữ liệu của người quen; cần rõ cách lưu trữ và không tái sử dụng ngoài mục đích thử nghiệm.",
+      "status": "issue_spotting_unverified",
+      "basis": null,
+      "freshness": "unavailable",
+      "source_session": "S3"
+    },
+    {
+      "issue": "Ranh giới giữa 'giữ chỗ thử' và 'thu tiền thật' trên một trang đăng ký trả phí — có cần ý kiến chuyên gia trước khi thu tiền không.",
+      "linked_action": "Chọn thiết kế nút 'đăng ký giữ chỗ' hay 'đăng ký trả phí'.",
+      "why_now": "Founder nói muốn 'test một trang đăng ký trả phí'; ranh giới giữa giữ chỗ và giao dịch thanh toán còn chưa rõ.",
+      "status": "needs_counsel",
+      "basis": null,
+      "freshness": "unavailable",
+      "source_session": "S3"
+    }
+  ],
+  "next_actions": [
+    {
+      "text": "Ghi kết quả E1 và sai lệch khi thực hiện vào ledger, không sửa điều khoản đã khóa.",
+      "status": "stale",
+      "session_id": "S2"
+    },
+    {
+      "text": "Nếu mày duyệt E2, chốt một mẫu tin nhắn và khóa tiêu chí đếm trước khi gửi.",
+      "status": "stale",
+      "session_id": "S2"
+    },
+    {
+      "text": "Khi hết 48 giờ, ghi số lời mời đủ điều kiện, số xác nhận hợp lệ, thời gian thực tế và chi phí; không ghi giữ chỗ thành doanh thu.",
+      "status": "stale",
+      "session_id": "S2"
+    },
+    {
+      "text": "Liệt kê cụ thể danh sách người quen đã từng nhờ mày giúp CV; chỉ những người này được gửi link.",
+      "status": "proposed",
+      "session_id": "S3"
+    },
+    {
+      "text": "Chọn nền tảng/form (miễn phí hoặc tốn một phần trong 200k), dựng page trong ≤2 giờ và giữ lại hóa đơn để đối chiếu chi phí.",
+      "status": "proposed",
+      "session_id": "S3"
+    },
+    {
+      "text": "Đăng tải nội dung: gói, giá 99.000 VND, 3 khung giờ, ví dụ trước–sau (A4), nút giữ chỗ kèm dòng 'chưa thu tiền, chưa cần gửi CV'.",
+      "status": "proposed",
+      "session_id": "S3"
+    },
+    {
+      "text": "Gửi link riêng từng người, sau 48 giờ ghi nhận số xác nhận rồi cập nhật trạng thái A3/A4 vào ledger.",
+      "status": "proposed",
+      "session_id": "S3"
+    }
+  ],
+  "open_questions": [
+    "Trong 2 group, có group nào cho đăng bài giới thiệu dịch vụ kèm giá không?",
+    "Mày muốn thử E1 hay chọn E2 hoặc E3? Chưa có phương án nào được chốt."
+  ],
+  "sessions": [
+    {
+      "id": "S1",
+      "mode": "intake",
+      "started_at": "2026-11-24T17:21:34Z",
+      "model": {
+        "model": "gpt-6.2-sol",
+        "provider": "openai-codex",
+        "billing_mode": "subscription_included",
+        "source": "~/.hermes/state.db",
+        "verified": true,
+        "last_seen_epoch": 1795540894.132172,
+        "api_call_count": 1,
+        "call_started_epoch": 1795540843.394798,
+        "call_finished_epoch": 1795540894.277955,
+        "latency_seconds": 50.88
+      },
+      "prompt_sha256": "0b16f8cb3350771cde0ca68caaabe2f207c7a92edd4f0866fe05c4e52db3237c",
+      "parsed_summary": {
+        "assumptions": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "experiment_options": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "legal_issues": 3
+      }
+    },
+    {
+      "id": "S2",
+      "mode": "new_session",
+      "started_at": "2026-11-24T17:24:54Z",
+      "model": {
+        "model": "gpt-6.2-sol",
+        "provider": "openai-codex",
+        "billing_mode": "subscription_included",
+        "source": "~/.hermes/state.db",
+        "verified": true,
+        "last_seen_epoch": 1795541094.200692,
+        "api_call_count": 1,
+        "call_started_epoch": 1795541040.628839,
+        "call_finished_epoch": 1795541094.347426,
+        "latency_seconds": 53.72
+      },
+      "prompt_sha256": "342b00d21d826126111c46765c30de38721c00df371bb4e36998147dcd051bc5",
+      "parsed_summary": {
+        "verdict": "REVISE",
+        "assumption_updates": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "next_experiment_hypothesis": "Trong 48 giờ, ít nhất 2 trong 8 sinh viên cùng trường đang chuẩn bị ứng tuyển được mời riêng sẽ xác nhận muốn một khung giờ cụ thể ở giá 99.000 VND.",
+        "legal_issues": 3
+      }
+    },
+    {
+      "id": "S3",
+      "mode": "revision",
+      "started_at": "2026-11-24T17:36:39Z",
+      "model": {
+        "model": "tencent/hy4-flash:free",
+        "provider": "nous",
+        "billing_mode": "unknown",
+        "source": "~/.hermes/state.db",
+        "verified": true,
+        "last_seen_epoch": 1795541799.0025542,
+        "api_call_count": 1,
+        "call_started_epoch": 1795541713.827748,
+        "call_finished_epoch": 1795541799.242052,
+        "latency_seconds": 85.41
+      },
+      "prompt_sha256": "7676d2bd4d639e335ea3e6a193543887d496ad9a5b528601ddfe467ed5e3576c",
+      "parsed_summary": {
+        "next_experiment_id": "E5",
+        "next_experiment_hypothesis": "Trong 48 giờ, một landing page có form đăng ký ghi rõ gói sửa một CV tiếng Việt + góp ý LinkedIn ở giá thử 99.000 VND, khi chỉ chia sẻ riêng cho người quen đã từng nhờ mày giúp, sẽ có ít nhất 2 người xác nhận muốn một khung giờ cụ thể.",
+        "rejected_acknowledged": "E4",
+        "legal_issues": 4
+      }
+    }
+  ]
+}

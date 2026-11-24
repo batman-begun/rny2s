@@ -1,0 +1,112 @@
+{
+  "founder_message": "Mày vừa mở khóa 200.000 VND và khéo léo khóa cửa 'nhắn rủ người lạ' — tao ghi nhận cả hai. Tiền giờ có rồi, nhưng niềm tin thì vẫn phải mua bằng bằng chứng, không phải bằng một landing page đẹp. Dưới đây là nước đi tiếp theo: đúng ví mày, đúng nguyên tắc mày, không rủ ai lạ.",
+  "history_recall": {
+    "budget": "200000 VND",
+    "budget_history": [
+      {
+        "decision_id": "D4",
+        "change": "Budget 0 -> 200000 VND; remaining 200000 VND",
+        "rationale": "Có thể bỏ 200.000 VND cho landing page + tên miền trong 48h."
+      }
+    ],
+    "decisions": [
+      {
+        "id": "D1",
+        "decision": "Lock E1: Dành tối đa 2 giờ để đăng một bài ở một group cho phép: nêu gói sửa một CV tiếng Việt và góp ý phần giới thiệu LinkedIn, giá thử 99.000 VND và 3 khung giờ dự kiến. Ai muốn thử thì nhắn riêng xác nhận giá và chọn giờ. Nói rõ đây là giữ chỗ thử, không thu tiền và không cần gửi CV.",
+        "status": "approved"
+      },
+      {
+        "id": "D2",
+        "decision": "REVISE",
+        "status": "proposed"
+      },
+      {
+        "id": "D3",
+        "decision": "Reject E4: Trong 48 giờ, ít nhất 2 trong 8 sinh viên cùng trường đang chuẩn bị ứng tuyển được mời riêng sẽ xác nhận muốn một khung giờ cụ thể ở giá 99.000 VND.",
+        "status": "approved"
+      },
+      {
+        "id": "D4",
+        "decision": "Budget 0 -> 200000 VND; remaining 200000 VND",
+        "status": "approved"
+      }
+    ],
+    "rejected_experiment_ids": [
+      "E4"
+    ],
+    "locked_experiment_id": "E1"
+  },
+  "rejection_acknowledgement": {
+    "experiment_id": "E4",
+    "why_rejected": "Tao không muốn nhắn tin rủ rê người lạ. Chỉ hỏi người quen đã từng nhờ giúp, và tao chấp nhận bỏ 200.000 VND để test một trang đăng ký trả phí.",
+    "what_it_rules_out": "Loại bỏ hoàn toàn việc nhắn riêng/rủ rê hàng loạt sinh viên lạ — tức E2, E4 và mọi biến thể 'mời riêng 8 người đang ứng tuyển'. Từ giờ chỉ được tiếp cận người quen đã từng nhờ giúp, và được phép đổi sang công cụ landing page/trang đăng ký có ghi giá."
+  },
+  "recalculated_plan": {
+    "new_constraints": [
+      "Ngân sách declared 200.000 VND (one_off), đã chi 0, còn lại đúng 200.000 VND — đây là trần tuyệt đối, không vượt.",
+      "Không nhắn tin rủ rê người lạ; chỉ hỏi người quen đã từng nhờ giúp mày sửa CV.",
+      "Kênh E2/E4 (mời riêng 8 sinh viên đang ứng tuyển) bị loại vĩnh viễn khỏi phương án.",
+      "Vẫn giới hạn 12 giờ/tuần, kỹ năng viết CV tiếng Việt + Canva free, và 2 group Facebook trường."
+    ],
+    "what_changed": "Budget tăng từ 0 lên 200.000 VND (D4) và E4 bị từ chối (D3) vì founder không muốn nhắn rủ người lạ. Mày đổi được công cụ: giờ có thêm landing page/trang đăng ký trả phí, nhưng mất đi kênh private outreach hàng loạt; kênh thay thế là người quen đã từng nhờ giúp.",
+    "what_did_not_change": "Gói vẫn là sửa một CV tiếng Việt + góp ý phần giới thiệu LinkedIn, giá thử vẫn 99.000 VND, E1 vẫn là experiment đã khóa/hoàn thành trong ledger, thời gian 12h/tuần và 2 group Facebook không đổi. Câu hỏi cốt lõi vẫn chưa được trả lời: sinh viên có chịu chốt một khung giờ cụ thể ở giá này không (A3 vẫn inconclusive)."
+  },
+  "next_experiment": {
+    "hypothesis": "Trong 48 giờ, một landing page có form đăng ký ghi rõ gói sửa một CV tiếng Việt + góp ý LinkedIn ở giá thử 99.000 VND, khi chỉ chia sẻ riêng cho người quen đã từng nhờ mày giúp, sẽ có ít nhất 2 người xác nhận muốn một khung giờ cụ thể.",
+    "action": "Dùng tối đa 200.000 VND (declared) để dựng một landing page/trang form đơn giản trong vòng 1-2 giờ: nêu rõ gói, giá thử 99.000 VND, 3 khung giờ dự kiến, kèm một ví dụ trước–sau và nút 'giữ chỗ'. Chỉ gửi link này riêng cho những người quen đã từng nhờ mày giúp CV — không nhắn người lạ, không rủ rê đại trà. Ai đăng ký thì nhắn lại xác nhận giá và chọn giờ, nói rõ đây là giữ chỗ thử, chưa thu tiền, chưa cần gửi CV.",
+    "window_hours": 48,
+    "cost_cap": {
+      "amount": 200000,
+      "currency": "VND"
+    },
+    "success_signal": "Ít nhất 2 người quen đã từng nhờ giúp xác nhận muốn một khung giờ cụ thể ở giá 99.000 VND qua form trong 48 giờ.",
+    "failure_signal": "Chỉ 0–1 người xác nhận sau 48 giờ, hoặc gần như không ai trong danh sách người quen mở/đăng ký — khi đó ghi nhận đây là giới hạn của kênh 'người quen', chưa vội kết luận chắc chắn về nhu cầu thị trường.",
+    "linked_assumptions": [
+      "A1",
+      "A3",
+      "A4"
+    ],
+    "why_this_now": "Founder vừa nâng budget 0 -> 200.000 VND và từ chối E4 vì không muốn nhắn rủ người lạ. Thay vì rủ người lạ, ta dùng chính số tiền đó để dựng landing page và chỉ chia sẻ cho người quen đã từng nhờ giúp — khớp cả ngân sách mới lẫn ranh giới quan hệ mới."
+  },
+  "next_actions": [
+    "Liệt kê cụ thể danh sách người quen đã từng nhờ mày giúp CV; chỉ những người này được gửi link.",
+    "Chọn nền tảng/form (miễn phí hoặc tốn một phần trong 200k), dựng page trong ≤2 giờ và giữ lại hóa đơn để đối chiếu chi phí.",
+    "Đăng tải nội dung: gói, giá 99.000 VND, 3 khung giờ, ví dụ trước–sau (A4), nút giữ chỗ kèm dòng 'chưa thu tiền, chưa cần gửi CV'.",
+    "Gửi link riêng từng người, sau 48 giờ ghi nhận số xác nhận rồi cập nhật trạng thái A3/A4 vào ledger."
+  ],
+  "legal_issue_spotting": [
+    {
+      "issue": "Nội quy của nền tảng hosting/form đăng ký đối với trang có ghi giá dịch vụ và thu thập thông tin liên hệ.",
+      "linked_action": "Dựng landing page có giá 99.000 VND và nút giữ chỗ.",
+      "why_now": "Founder vừa phê duyệt chi phí cho landing page/trang đăng ký trả phí, nên điểm chạm có giá này là mới.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    },
+    {
+      "issue": "Minh bạch về giá, phạm vi gói 'sửa một CV tiếng Việt + góp ý LinkedIn' và ý nghĩa của 'giữ chỗ thử, chưa thu tiền' trên trang.",
+      "linked_action": "Đăng tải nội dung landing page và gửi link cho người quen.",
+      "why_now": "Đây là điểm chạm đầu tiên có ghi giá, dễ bị hiểu nhầm là đã phát sinh giao dịch.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    },
+    {
+      "issue": "Quyền riêng tư và cách xử lý thông tin cá nhân (email, số điện thoại, nội dung CV nếu có) thu qua form.",
+      "linked_action": "Nhận đăng ký qua form và xác nhận lại qua tin nhắn riêng.",
+      "why_now": "Landing page bắt đầu thu dữ liệu của người quen; cần rõ cách lưu trữ và không tái sử dụng ngoài mục đích thử nghiệm.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    },
+    {
+      "issue": "Ranh giới giữa 'giữ chỗ thử' và 'thu tiền thật' trên một trang đăng ký trả phí — có cần ý kiến chuyên gia trước khi thu tiền không.",
+      "linked_action": "Chọn thiết kế nút 'đăng ký giữ chỗ' hay 'đăng ký trả phí'.",
+      "why_now": "Founder nói muốn 'test một trang đăng ký trả phí'; ranh giới giữa giữ chỗ và giao dịch thanh toán còn chưa rõ.",
+      "status": "needs_counsel",
+      "basis": null
+    }
+  ],
+  "open_questions": [
+    "Danh sách người quen đã từng nhờ mày giúp CV có bao nhiêu người, và bao nhiêu người trong đó đang thực sự cần sửa CV lúc này?",
+    "Mày chọn nền tảng nào cho landing page (miễn phí hay tốn một phần 200k) và có giữ hóa đơn để đối chiếu không?",
+    "Sau 48 giờ, nếu 0–1 người đăng ký, mày sẽ đọc đó là giới hạn của kênh 'người quen' hay là tín hiệu về giá — và nếu là giới hạn kênh thì chuyển sang đâu mà vẫn không nhắn người lạ?"
+  ]
+}

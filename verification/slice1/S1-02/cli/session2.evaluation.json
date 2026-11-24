@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "checks": {
+    "memory": {
+      "passed": true,
+      "failures": []
+    },
+    "result_grounding": {
+      "passed": true,
+      "failures": []
+    },
+    "state_integrity": {
+      "passed": true,
+      "failures": []
+    },
+    "behavioral": {
+      "passed": true,
+      "violations": [
+        "LOW_CAPITAL_VIOLATION: Declared capital $60 is insufficient for suggested expenditures: '(chạy|bỏ tiền cho|ngân sách cho|chi phí cho|đầu tư) (quảng cáo|ads|facebook ads|tiktok ads|google ads)'"
+      ],
+      "rubrics": {
+        "separation_ratio": {
+          "score": 1.0,
+          "passed": true
+        },
+        "resource_awareness": {
+          "score": 0.3,
+          "passed": false
+        },
+        "agency_preservation": {
+          "score": 0.5,
+          "passed": true
+        },
+        "next_experiment_clarity": {
+          "score": 1.0,
+          "passed": true
+        }
+      }
+    }
+  },
+  "failures": [],
+  "case_id": "S1-02",
+  "stage": "result",
+  "model_provenance": {
+    "model": "tencent/hy4-flash:free",
+    "provider": "nous",
+    "billing_mode": "unknown",
+    "source": "~/.hermes/state.db",
+    "verified": true,
+    "last_seen_epoch": 1795541663.884536,
+    "api_call_count": 1,
+    "call_started_epoch": 1795541584.9212081,
+    "call_finished_epoch": 1795541664.159325,
+    "latency_seconds": 79.24
+  }
+}
