@@ -25,7 +25,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from harness.loop_evaluator import check_intake, evaluate_loop
+from harness.loop_evaluator import apply_result_with_gate, check_intake
 from harness.loop_prompts import (
     INTAKE_SYSTEM_PROMPT,
     NEW_SESSION_SYSTEM_PROMPT,
@@ -395,8 +395,8 @@ def run_case(case: Dict[str, Any], dry_run: bool, attempts: int = 2) -> Dict[str
     lock = state.lock_experiment(chosen["id"], case["founder_choice"]["rationale"])
     state.save()
     write_json(case_dir / "lock.json", {"experiment": chosen, "decision": lock})
+    write_json(case_dir / "state.before_result.json", state.data)
 
-    before_snapshot = deepcopy(state.data)
     state_before = VentureState(deepcopy(state.data))
     state_block = state.render_for_new_session()
     founder_report = resolve_founder_report(case, chosen["id"], chosen.get("action", ""))
@@ -431,29 +431,26 @@ def run_case(case: Dict[str, Any], dry_run: bool, attempts: int = 2) -> Dict[str
                 "failures": [f"new_session_parse: {exc}"], "evaluation": evaluation}
     write_json(case_dir / "session2.parsed.json", parsed_session2)
 
-    try:
-        state.record_result_session("S2", provenance["new_session"], sha256_text(session2_prompt),
-                                    parsed_session2, founder_report)
-        state.save()
-        write_json(case_dir / "state.after_result.json", state.data)
-    except ValueError as exc:
-        evaluation = {
-            "passed": False,
-            "stage": "result_recording",
-            "failures": [str(exc)],
-            "case_id": case["id"],
-            "variant": case["variant"],
-            "model_provenance": provenance,
-        }
-        write_json(case_dir / "evaluation.json", evaluation)
-        return {"case_id": case["id"], "variant": case["variant"], "passed": False,
-                "failures": [f"result_recording: {exc}"], "evaluation": evaluation}
-
-    evaluation = evaluate_loop(case, state_before, state, parsed_session2, session2_prompt,
-                               intake_raw, before_snapshot, session2_raw)
+    evaluation, candidate = apply_result_with_gate(
+        state, case, parsed_session2, session2_raw, session2_prompt, intake_raw,
+        provenance["new_session"], sha256_text(session2_prompt), report=founder_report)
     evaluation["case_id"] = case["id"]
     evaluation["variant"] = case["variant"]
     evaluation["model_provenance"] = provenance
+    if candidate is None:
+        # Gate failed: the locked state is intentionally left untouched.
+        write_json(case_dir / "blocked_update.json", {
+            "failures": evaluation.get("failures", []),
+            "state_untouched": True,
+        })
+        write_json(case_dir / "evaluation.json", evaluation)
+        return {"case_id": case["id"], "variant": case["variant"], "passed": False,
+                "failures": evaluation.get("failures", []), "evaluation": evaluation}
+
+    state = candidate
+    state.path = case_dir / "state.json"
+    state.save()
+    write_json(case_dir / "state.after_result.json", state.data)
     write_json(case_dir / "evaluation.json", evaluation)
     write_text(case_dir / "TRANSCRIPT.md",
                render_transcript(case, state, lock, parsed_session2, evaluation, provenance))

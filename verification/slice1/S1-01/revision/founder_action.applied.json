@@ -1,0 +1,30 @@
+{
+  "input_state": "verification/slice1/S1-01/revision/state.result.retry.json",
+  "input_state_sha256": "5e14ac3398bba65f6dd258e2e902e5ae4abb6d49a33fb9d43efe1d0e072f03d8",
+  "reject_decision": {
+    "id": "D3",
+    "type": "founder_reject",
+    "date": "2026-11-24T17:35:13Z",
+    "owner": "founder",
+    "experiment_id": "E4",
+    "decision": "Reject E4: Trong 48 giờ, ít nhất 2 trong 8 sinh viên cùng trường đang chuẩn bị ứng tuyển được mời riêng sẽ xác nhận muốn một khung giờ cụ thể ở giá 99.000 VND.",
+    "rationale": "Tao không muốn nhắn tin rủ rê người lạ. Chỉ hỏi người quen đã từng nhờ giúp, và tao chấp nhận bỏ 200.000 VND để test một trang đăng ký trả phí.",
+    "status": "approved"
+  },
+  "budget_decision": {
+    "id": "D4",
+    "type": "budget_revision",
+    "date": "2026-11-24T17:35:13Z",
+    "owner": "founder",
+    "decision": "Budget 0 -> 200000 VND; remaining 200000 VND",
+    "rationale": "Có thể bỏ 200.000 VND cho landing page + tên miền trong 48h.",
+    "previous_amount": 0.0,
+    "new_amount": 200000.0,
+    "invalidated_experiments": [],
+    "status": "approved"
+  },
+  "rejected_experiment_id": "E4",
+  "budget_before": 0.0,
+  "budget_after": 200000.0,
+  "remaining_after": 200000.0
+}

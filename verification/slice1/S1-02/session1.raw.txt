@@ -1,145 +1,142 @@
 {
-  "founder_message": "Mày muốn biến khách sửa xe quanh xưởng ở Đà Nẵng thành khách bảo dưỡng định kỳ bằng gói 6 tháng, với 100.000 VND trả trước để giữ chỗ. Tao nghiêng về E1: thử với khách quen trên Zalo trong 48 giờ, trần chi 50.000 VND, chưa cần in tờ rơi hay chạy quảng cáo. Đo số người thực sự chuyển đủ 100.000 VND sau khi biết giá gói và điều kiện hoàn tiền; lời hứa chưa tính. Mày chưa chốt phương án nào.",
+  "founder_message": "Mày muốn biến khách quanh xưởng thành khách bảo dưỡng định kỳ bằng gói 6 tháng, giữ chỗ bằng 100.000 VND trả trước. Tao nghiêng về E1: mời khách quen qua Zalo trong 48 giờ, trần chi 50.000 VND, đo số người thực trả chứ không đếm lời hứa. E2 và E3 là hai lựa chọn khác, không phải việc làm thêm; mày chưa chốt phương án nào.",
   "venture_summary": {
-    "idea": "Gói bảo dưỡng xe máy 6 tháng cho khách quanh xưởng, thu trước 100.000 VND để giữ chỗ.",
-    "ambition": "Tạo doanh thu lặp lại từ khách địa phương mà một thợ có thể phục vụ.",
+    "idea": "Bán gói bảo dưỡng xe máy 6 tháng cho khách quanh xưởng ở Đà Nẵng, thu trước 100.000 VND để giữ chỗ.",
+    "ambition": "Tạo lượng khách quay lại đều mà một thợ vẫn phục vụ được.",
     "stage": "idea"
   },
   "resources_readback": {
-    "budget": "[declared] 1.500.000 VND, ngân sách một lần.",
-    "time": "[declared] 20 giờ/tuần; chưa rõ còn trống bao nhiêu trong 72 giờ tới.",
-    "skills": "[declared] Một thợ sửa xe máy, có Zalo, xưởng nhỏ mặt tiền, khách quen và vài thợ xe gần đó."
+    "budget": "[declared] 1.500.000 VND, chi một lần.",
+    "time": "[declared] 20 giờ/tuần, tự làm một mình.",
+    "skills": "[declared] Sửa xe máy, dùng Zalo, có xưởng mặt tiền và khách quen quanh khu."
   },
   "reality_map": {
     "critical_constraints": [
-      "Một mình vừa sửa xe vừa chạy thử; chỉ mở số suất mà lịch xưởng thực sự gánh được.",
-      "Khách cần biết tổng giá, quyền lợi và điều kiện hoàn trước khi trả tiền; nếu không, kết quả khó diễn giải.",
-      "Trong 72 giờ chỉ đo được hành vi trả trước, chưa đo được lợi nhuận hay khả năng giữ khách trong 6 tháng."
+      "Lượt xem, tin nhắn và lời hứa không trả lời câu hỏi khách có chịu trả trước 100.000 VND hay không.",
+      "Chỉ mở số chỗ mày có thể phục vụ; thời gian thử phải nằm trong phần giờ còn trống tuần này."
     ],
     "dependencies": [
-      "Chốt số lượt, hạng mục, phần vật tư tính riêng, tổng giá, cách xử lý khoản giữ chỗ và số suất trước khi mời khách.",
-      "Có cách xác nhận từng khoản đã nhận và hoàn tiền theo điều kiện đã thông báo."
+      "Trước khi mời khách trả tiền, chốt tổng giá, quyền lợi, khung lịch, khoản giữ chỗ được trừ thế nào và điều kiện hoàn."
     ],
     "resource_mismatches": [
-      "In tờ rơi và chạy bài cùng lúc làm khó nhận ra kênh nào đưa khách đến trả tiền.",
-      "Trần chi 850.000 VND cho quảng cáo mua cơ hội tiếp cận khách mới, không bảo đảm có đủ khách đủ điều kiện để đọc kết quả."
+      "In và chạy quảng cáo cùng lúc vừa tốn ngân sách vừa khó biết kênh nào tạo ra khoản trả trước."
     ]
   },
   "assumptions": [
     {
       "id": "A1",
-      "statement": "[declared] Xưởng có khách quen quanh khu và thợ dùng được Zalo.",
+      "statement": "[declared] Mày có khách quen quanh xưởng và dùng Zalo.",
       "provenance": "declared",
-      "why_it_matters": "Có thể thử lời chào bán trực tiếp mà không phải mua lượt tiếp cận."
+      "why_it_matters": "Có thể mời trực tiếp trước khi bỏ tiền tiếp cận khách mới."
     },
     {
       "id": "A2",
-      "statement": "[inferred/unverified] Một số khách quen sẽ trả 100.000 VND sau khi thấy giá đầy đủ và điều kiện giữ chỗ.",
+      "statement": "[inferred, unverified] Khách quen có thể trả trước nếu hiểu rõ giá và quyền lợi.",
       "provenance": "inferred",
-      "why_it_matters": "Đây là tín hiệu nhu cầu ban đầu, nhưng chưa đại diện cho khách lạ."
+      "why_it_matters": "Đây là giả thuyết E1 kiểm tra bằng tiền thực trả."
     },
     {
       "id": "A3",
-      "statement": "[inferred/unverified] Khách ghé xưởng sẵn sàng cân nhắc gói ngay sau một lượt sửa xe.",
+      "statement": "[inferred, unverified] Quảng cáo quanh xưởng có thể đưa khách mới đến bước trả trước.",
       "provenance": "inferred",
-      "why_it_matters": "Có thể kiểm tra khả năng bán tại quầy mà không cần tìm khách ngoài."
+      "why_it_matters": "E2 phân biệt khách chỉ bấm xem với khách chịu xuống tiền."
     },
     {
       "id": "A4",
-      "statement": "[inferred/unverified] Khách mới ở gần xưởng có thể chuyển tiền sau khi xem bài quảng cáo và trao đổi qua Zalo.",
+      "statement": "[inferred, unverified] Khách vãng lai sau khi sửa xe có thể quyết định giữ chỗ ngay tại quầy.",
       "provenance": "inferred",
-      "why_it_matters": "Kiểm tra xem lời chào bán có hiệu quả ngoài nhóm đã tin thợ hay không."
+      "why_it_matters": "E3 thử lời mời ngay sau khi khách đã trải nghiệm tay nghề."
     }
   ],
   "paths": [
     {
       "id": "P1",
       "name": "E1 — Mời khách quen qua Zalo",
-      "tradeoffs": "Chi ít, kiểm tra được hành vi trả tiền sớm; uy tín sẵn có có thể làm kết quả cao hơn ở khách mới.",
+      "tradeoffs": "Ít tốn tiền và dễ hỏi lý do từ chối; kết quả không đại diện cho khách mới.",
       "recommended": true
     },
     {
       "id": "P2",
-      "name": "E2 — Chào gói tại quầy sau lượt sửa",
-      "tradeoffs": "Đo lúc khách đang có nhu cầu thực; phụ thuộc lượng khách ghé xưởng trong cửa sổ thử.",
+      "name": "E2 — Quảng cáo trả phí quanh xưởng",
+      "tradeoffs": "Thử được khả năng kéo khách mới; tốn tiền hơn và khó tách vấn đề của quảng cáo khỏi vấn đề của gói.",
       "recommended": false
     },
     {
       "id": "P3",
-      "name": "E3 — Quảng cáo quanh xưởng cho khách mới",
-      "tradeoffs": "Kiểm tra được khách ngoài mạng lưới; tốn tiền hơn và dễ thiếu mẫu trong 72 giờ.",
+      "name": "E3 — Mời giữ chỗ tại quầy sau khi sửa xe",
+      "tradeoffs": "Hỏi đúng lúc khách vừa thấy tay nghề; phụ thuộc lượng khách vãng lai ghé xưởng.",
       "recommended": false
     }
   ],
   "experiment_options": [
     {
       "id": "E1",
-      "hypothesis": "Ít nhất 3 trong 12 khách quen quanh xưởng sẽ thực trả 100.000 VND giữ chỗ trong 48 giờ sau khi nhận cùng một lời chào có giá và điều kiện rõ ràng.",
-      "action": "In một bản chào gói và phiếu xác nhận để dùng tại xưởng, rồi gửi ảnh bản chào qua Zalo cho 12 khách quen còn dùng xe và ở gần. Chỉ mở thu nếu đã làm rõ cách nhận, xác nhận và hoàn tiền; dừng nhận khi có 3 suất. Ghi số khách đã nhận lời chào và số khoản chuyển đủ từ khách khác nhau. Dành tối đa 3 giờ làm việc.",
+      "hypothesis": "Ít nhất 3 trong 12 khách quen được mời qua Zalo sẽ thực trả 100.000 VND để giữ chỗ trong 48 giờ.",
+      "action": "Chi tiền in một lô nhỏ phiếu xác nhận giữ chỗ. Dành tối đa 3 giờ nhắn riêng 12 khách quen từng giao dịch và đồng ý nhận tin; gửi cùng một đề nghị, ghi nhận khoản thực nhận và dừng thu khi hết chỗ.",
       "window_hours": 48,
       "cost_cap": {
         "amount": 50000,
         "currency": "VND"
       },
-      "success_signal": "Nhận đủ 100.000 VND từ 3 khách khác nhau trong 48 giờ.",
-      "failure_signal": "Đã gửi thành công cho đủ 12 khách mà chỉ nhận được 0–2 khoản đủ tiền; nếu chưa đủ lượt mời và chưa đạt 3 khoản thì chưa kết luận.",
+      "success_signal": "Nhận ít nhất 3 khoản giữ chỗ, mỗi khoản 100.000 VND, từ 3 khách khác nhau.",
+      "failure_signal": "Đã gửi đủ 12 lời mời nhưng nhận dưới 3 khoản; nếu chưa gửi đủ và chưa đạt ngưỡng thì chưa kết luận.",
       "linked_assumptions": ["A1", "A2"],
-      "tradeoffs": "Chỉ chi tiền in tài liệu thử, không in tờ rơi phát đại trà; kết quả chủ yếu phản ánh nhóm đã biết thợ."
+      "tradeoffs": "Rẻ nhất để thử việc trả trước; niềm tin sẵn có có thể làm kết quả cao hơn ở khách mới."
     },
     {
       "id": "E2",
-      "hypothesis": "Ít nhất 2 trong 8 khách được mời sau lượt sửa sẽ thực trả 100.000 VND để giữ chỗ trong 72 giờ.",
-      "action": "In một bảng chào và phiếu xác nhận. Sau khi giao xe, đưa cùng lời chào cho tối đa 8 khách quanh xưởng; nói rõ việc mua gói không ảnh hưởng đến dịch vụ vừa nhận. Chỉ thu nếu đã làm rõ điều kiện và có thể hoàn tiền; xác nhận từng khoản đã nhận và dừng ở 2 suất. Dành tối đa 3 giờ ngoài công sửa.",
-      "window_hours": 72,
-      "cost_cap": {
-        "amount": 100000,
-        "currency": "VND"
-      },
-      "success_signal": "Nhận đủ 100.000 VND từ 2 khách khác nhau trong 72 giờ.",
-      "failure_signal": "Đã mời đủ 8 khách mà chỉ có 0–1 khoản đủ tiền; nếu chưa đủ lượt mời và chưa đạt 2 khoản thì chưa kết luận.",
-      "linked_assumptions": ["A3"],
-      "tradeoffs": "Đo được phản ứng tại quầy, nhưng ca vắng khách có thể khiến thử nghiệm thiếu mẫu."
-    },
-    {
-      "id": "E3",
-      "hypothesis": "Một bài quảng cáo quanh xưởng có thể đưa tới ít nhất 3 khách mới thực trả 100.000 VND giữ chỗ trong 72 giờ.",
-      "action": "Chạy một bài quảng cáo quanh xưởng dẫn về Zalo, không phát tờ rơi song song. Công khai tổng giá, quyền lợi và điều kiện giữ chỗ; ghi riêng khách mới ở gần đến từ bài quảng cáo. Chỉ thu nếu đã làm rõ điều kiện và có thể hoàn tiền; dừng quảng cáo khi đủ 3 suất, chạm trần chi hoặc hết giờ. Dành tối đa 5 giờ để chuẩn bị và trả lời.",
+      "hypothesis": "Một bài quảng cáo trả phí quanh xưởng sẽ tạo ít nhất 3 khoản giữ chỗ 100.000 VND từ khách mới trong 72 giờ.",
+      "action": "Chạy một bài quảng cáo trả phí nhắm quanh xưởng, dẫn khách mới về Zalo bằng một từ khóa riêng. Dành tối đa 4 giờ soạn bài và trả lời; nêu rõ điều khoản trước khi thu và tắt quảng cáo khi hết chỗ.",
       "window_hours": 72,
       "cost_cap": {
         "amount": 850000,
         "currency": "VND"
       },
-      "success_signal": "Nhận đủ 100.000 VND từ 3 khách mới khác nhau đến qua quảng cáo, trong 72 giờ và không vượt trần chi.",
-      "failure_signal": "Có ít nhất 10 khách mới ở gần đã nhận đầy đủ lời chào mà chỉ có 0–2 khoản đủ tiền. Dưới 10 khách và chưa đạt 3 khoản thì chưa kết luận về nhu cầu; kênh chưa đưa đủ khách vào thử.",
+      "success_signal": "Nhận ít nhất 3 khoản giữ chỗ, mỗi khoản 100.000 VND, từ 3 khách mới đến qua bài quảng cáo.",
+      "failure_signal": "Quảng cáo đã phân phối và có phát sinh chi phí nhưng nhận dưới 3 khoản; nếu quảng cáo không chạy thì chưa kết luận.",
+      "linked_assumptions": ["A3"],
+      "tradeoffs": "Đo được khách mới có xuống tiền qua kênh này không; đạt ngưỡng chưa có nghĩa chi phí kiếm khách có lãi."
+    },
+    {
+      "id": "E3",
+      "hypothesis": "Ít nhất 2 trong 8 khách vãng lai được mời sau khi sửa xe sẽ thực trả 100.000 VND tại quầy trong 72 giờ.",
+      "action": "Chi tiền in một bảng nhỏ ghi giá và quyền lợi cùng phiếu xác nhận. Mời 8 khách vãng lai sau khi họ thanh toán tiền sửa, dành tối đa 2 giờ cộng dồn ngoài giờ sửa xe và dừng thu khi hết chỗ.",
+      "window_hours": 72,
+      "cost_cap": {
+        "amount": 100000,
+        "currency": "VND"
+      },
+      "success_signal": "Nhận ít nhất 2 khoản giữ chỗ, mỗi khoản 100.000 VND, từ 2 khách vãng lai khác nhau.",
+      "failure_signal": "Đã mời đủ 8 khách nhưng nhận dưới 2 khoản; nếu chưa mời đủ và chưa đạt ngưỡng thì chưa kết luận.",
       "linked_assumptions": ["A4"],
-      "tradeoffs": "850.000 VND là trần chi quảng cáo, không phải mức phải tiêu hết; một bài không phân biệt được lời chào yếu với quảng cáo phân phối kém."
+      "tradeoffs": "Dễ nghe lý do từ chối ngay tại quầy; lượng khách ghé trong 72 giờ có thể không đủ."
     }
   ],
   "legal_issue_spotting": [
     {
-      "issue": "Khoản 100.000 VND giữ chỗ được xử lý thế nào khi khách đổi ý, xưởng không phục vụ được hoặc gói không mở.",
-      "linked_action": "E1/E2/E3 — nhận tiền giữ chỗ.",
-      "why_now": "Trước khi thu, cần làm rõ khoản này có trừ vào giá gói không, khi nào hoàn, hoàn bằng cách nào và ai xử lý.",
+      "issue": "Điều kiện thu trước, đổi lịch và hoàn tiền.",
+      "linked_action": "E1–E3: nhận khoản giữ chỗ 100.000 VND.",
+      "why_now": "Cần làm rõ trước khi nhận tiền: khoản này được trừ vào giá ra sao, ai hủy thì xử lý thế nào, và khách nhận xác nhận gì.",
       "status": "issue_spotting_unverified",
       "basis": null
     },
     {
-      "issue": "Xác nhận thanh toán, chứng từ và cách ghi nhận khoản thu trước.",
-      "linked_action": "E1/E2/E3 — nhận chuyển khoản hoặc tiền mặt.",
-      "why_now": "Cần kiểm tra chứng từ và cách ghi nhận phù hợp với hình thức kinh doanh của xưởng trước khi nhận tiền.",
+      "issue": "Cách ghi nhận khoản thu trước và chứng từ liên quan.",
+      "linked_action": "E1–E3: ghi nhận giao dịch và xác nhận cho khách.",
+      "why_now": "Phiếu xác nhận giúp đối chiếu tiền đã nhận nhưng không tự trả lời yêu cầu về hóa đơn, chứng từ hay thuế.",
       "status": "issue_spotting_unverified",
       "basis": null
     },
     {
-      "issue": "Nội dung chào bán và thông tin khách hàng.",
-      "linked_action": "E1/E2/E3 — gửi lời chào, in bảng hoặc chạy bài và ghi nhận khách giữ chỗ.",
-      "why_now": "Tránh để khách hiểu nhầm 100.000 VND là giá cả gói; làm rõ hạng mục tính riêng và chỉ ghi thông tin cần để xác nhận hoặc hoàn tiền.",
+      "issue": "Thông tin chào bán và việc dùng thông tin liên hệ của khách.",
+      "linked_action": "E1–E3: nhắn Zalo, chạy quảng cáo hoặc in bảng chào gói.",
+      "why_now": "Cần rà việc dùng số liên hệ để chào bán và tránh để giá 100.000 VND bị hiểu nhầm là giá trọn gói.",
       "status": "issue_spotting_unverified",
       "basis": null
     }
   ],
   "open_questions": [
-    "Tổng giá gói, số lượt và quyền lợi cụ thể là gì? Khoản 100.000 VND được trừ vào giá gói và hoàn trong trường hợp nào?",
-    "Trong 72 giờ tới mày còn trống bao nhiêu giờ, và sau đó xưởng có thể phục vụ chắc chắn bao nhiêu suất mà không chen lịch khách hiện tại?"
+    "Giá trọn gói là bao nhiêu, gồm mấy lượt và khoản 100.000 VND được trừ hay hoàn trong trường hợp nào?",
+    "Trong 6 tháng tới, mày có thể giữ chắc bao nhiêu chỗ mà không chen lịch sửa xe hiện tại?"
   ]
 }

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sqlite3
 import subprocess
@@ -71,10 +72,23 @@ def read_model_provenance(since_epoch: float, timeout_seconds: float = 5.0) -> D
 
 
 def call_model(prompt: str, timeout: int = 300) -> Tuple[str, Dict[str, Any]]:
-    """One-shot inference. Returns (raw_text, verified provenance)."""
+    """One-shot inference. Returns (raw_text, verified provenance).
+
+    `RNY2S_HERMES_MODEL` / `RNY2S_HERMES_PROVIDER` optionally pin the route
+    (e.g. a free Nous model when the primary subscription is rate limited).
+    Provenance is still read back from `session_model_usage`, never assumed.
+    """
+    command = [HERMES_BIN]
+    model = os.environ.get("RNY2S_HERMES_MODEL")
+    provider = os.environ.get("RNY2S_HERMES_PROVIDER")
+    if model:
+        command += ["-m", model]
+    if provider:
+        command += ["--provider", provider]
+    command += ["-z", prompt]
     started = time.time()
     result = subprocess.run(
-        [HERMES_BIN, "-z", prompt],
+        command,
         capture_output=True,
         text=True,
         timeout=timeout,

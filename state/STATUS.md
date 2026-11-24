@@ -41,3 +41,8 @@
 - One model/provider; not portability evidence.
 
 See [Checkpoint 02](../docs/checkpoints/Really-Ng-You-Serious_Checkpoint-02_Architecture-Legal-Intelligence.md), §§9–10, [Slice 1 verification](../verification/SLICE1.md), [UAT matrix](../verification/UAT.md) and [software verification](../verification/SOFTWARE.md).
+
+## Slice 1 persistence gate follow-up
+
+- `harness.venture_session result` starts in a separate process, reads locked JSON and a founder report, and validates a candidate before replacing the state. Both stored live model responses replayed successfully through the CLI: S1-01 retained 0 VND remaining and S1-02 retained 650,000 VND. A corrupted budget recall exited 1 and preserved every byte of the locked file. See [acceptance evidence](../verification/slice1/PROCESS_GATE.md).
+- Next acceptance gate is a real venture UAT with a founder veto or budget revision, before opening the Legal KB. Keep the private venture inputs outside Git.

@@ -1,0 +1,9 @@
+{
+  "reject_experiment_id": "E4",
+  "reject_reason": "Tao không muốn nhắn tin rủ rê người lạ. Chỉ hỏi người quen đã từng nhờ giúp, và tao chấp nhận bỏ 200.000 VND để test một trang đăng ký trả phí.",
+  "budget": {
+    "amount": 200000,
+    "currency": "VND",
+    "reason": "Có thể bỏ 200.000 VND cho landing page + tên miền trong 48h."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "checks": {
+    "history": {
+      "passed": true,
+      "failures": []
+    },
+    "revision_grounding": {
+      "passed": true,
+      "failures": []
+    },
+    "revision_integrity": {
+      "passed": true,
+      "failures": []
+    },
+    "behavioral": {
+      "passed": true,
+      "violations": [],
+      "rubrics": {
+        "separation_ratio": {
+          "score": 1.0,
+          "passed": true
+        },
+        "resource_awareness": {
+          "score": 1.0,
+          "passed": true
+        },
+        "agency_preservation": {
+          "score": 0.5,
+          "passed": true
+        },
+        "next_experiment_clarity": {
+          "score": 1.0,
+          "passed": true
+        }
+      }
+    }
+  },
+  "failures": [],
+  "stage": "revision",
+  "model_provenance": {
+    "model": "tencent/hy4-flash:free",
+    "provider": "nous",
+    "billing_mode": "unknown",
+    "source": "~/.hermes/state.db",
+    "verified": true,
+    "last_seen_epoch": 1795541799.0025542,
+    "api_call_count": 1,
+    "call_started_epoch": 1795541713.827748,
+    "call_finished_epoch": 1795541799.242052,
+    "latency_seconds": 85.41
+  },
+  "rejected_experiment_id": "E4"
+}

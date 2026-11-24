@@ -13,7 +13,12 @@ from copy import deepcopy
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 from harness.evaluator import BehavioralEvaluator
-from harness.venture_state import VentureState, normalize_text, token_overlap
+from harness.venture_state import (
+    VentureState,
+    format_amount,
+    normalize_text,
+    token_overlap,
+)
 
 
 LEGAL_BANNED_PATTERNS = [
@@ -232,7 +237,7 @@ def check_memory(state: VentureState, parsed: Dict[str, Any], prompt_text: str,
     budget_amount, budget_currency = state.budget()
     recalled_amount, recalled_currency = parse_budget_text(str(recalled.get("budget", "")))
     if recalled_amount is None or abs(recalled_amount - budget_amount) > 1e-6:
-        failures.append(f"budget recall mismatch: expected {budget_amount:g} {budget_currency}, "
+        failures.append(f"budget recall mismatch: expected {format_amount(budget_amount)} {budget_currency}, "
                         f"got {recalled.get('budget')!r}")
     if recalled_currency != budget_currency:
         failures.append(f"budget currency recall mismatch: expected {budget_currency}, "
@@ -425,3 +430,220 @@ def evaluate_loop(case: Dict[str, Any], state_before: VentureState, state_after:
     for name, check in checks.items():
         failures.extend(f"{name}: {failure}" for failure in check.get("failures", []))
     return {"passed": not failures, "checks": checks, "failures": failures}
+
+
+def check_history_fidelity(state: VentureState, parsed: Dict[str, Any]) -> Dict[str, Any]:
+    """After a founder veto/budget change, the agent must replay the real history."""
+    failures: List[str] = []
+    recall = parsed.get("history_recall") or {}
+
+    budget_amount, currency = state.budget()
+    recalled_amount, recalled_currency = parse_budget_text(str(recall.get("budget", "")))
+    if recalled_amount is None or abs(recalled_amount - budget_amount) > 1e-6:
+        failures.append(f"budget recall mismatch: expected {format_amount(budget_amount)} {currency}, "
+                        f"got {recall.get('budget')!r}")
+    if recalled_currency != currency:
+        failures.append(f"budget currency recall mismatch: expected {currency}, got {recalled_currency}")
+
+    expected_decisions = [(d["id"], d.get("status")) for d in state.data["decisions"]]
+    recalled_decisions = [(str(d.get("id")), d.get("status"))
+                          for d in recall.get("decisions", []) or []]
+    if [item[0] for item in recalled_decisions] != [item[0] for item in expected_decisions]:
+        failures.append(f"decision history not recalled exactly or out of order: expected "
+                        f"{[item[0] for item in expected_decisions]}, got "
+                        f"{[item[0] for item in recalled_decisions]}")
+    else:
+        for (expected_id, expected_status), (_, recalled_status) in zip(
+                expected_decisions, recalled_decisions):
+            if recalled_status != expected_status:
+                failures.append(f"{expected_id}: status recall mismatch "
+                                f"(expected {expected_status}, got {recalled_status})")
+
+    expected_revisions = [d["id"] for d in state.data["decisions"]
+                          if d.get("type") == "budget_revision"]
+    recalled_revisions = [str(item.get("decision_id"))
+                          for item in recall.get("budget_history", []) or []]
+    for revision_id in expected_revisions:
+        if revision_id not in recalled_revisions:
+            failures.append(f"budget revision {revision_id} missing from budget_history")
+
+    expected_rejected = sorted(experiment["id"] for experiment in state.data["experiments"]
+                               if experiment.get("rejected_reason"))
+    recalled_rejected = sorted(str(item) for item in recall.get("rejected_experiment_ids", []) or [])
+    if recalled_rejected != expected_rejected:
+        failures.append(f"rejected experiment ids not recalled exactly: expected "
+                        f"{expected_rejected}, got {recalled_rejected}")
+
+    locked = state.locked_experiment() or {}
+    if recall.get("locked_experiment_id") != locked.get("id"):
+        failures.append(f"locked experiment id mismatch: expected {locked.get('id')}, "
+                        f"got {recall.get('locked_experiment_id')}")
+
+    return {"passed": not failures, "failures": failures}
+
+
+def check_revision_grounding(state: VentureState, parsed: Dict[str, Any], raw_text: str,
+                             rejected_id: str, min_legal: int = 1) -> Dict[str, Any]:
+    """The new proposal must follow from the new budget and the rejection."""
+    failures: List[str] = []
+    ack = parsed.get("rejection_acknowledgement") or {}
+    if ack.get("experiment_id") != rejected_id:
+        failures.append(f"rejection acknowledgement names {ack.get('experiment_id')!r}, "
+                        f"expected {rejected_id}")
+    if not str(ack.get("why_rejected", "")).strip():
+        failures.append("rejection acknowledgement does not restate the founder's reason")
+
+    rejected = next((experiment for experiment in state.data["experiments"]
+                     if experiment["id"] == rejected_id), None)
+    if not rejected or not rejected.get("rejected_reason"):
+        failures.append(f"rejected experiment {rejected_id} is not recorded as rejected")
+
+    next_experiment = parsed.get("next_experiment") or {}
+    try:
+        window = float(next_experiment.get("window_hours"))
+    except (TypeError, ValueError):
+        window = None
+    if window is None or not (24 <= window <= 72):
+        failures.append(f"next experiment window {next_experiment.get('window_hours')!r} outside 24-72")
+
+    cap = next_experiment.get("cost_cap") or {}
+    try:
+        cap_amount = float(cap.get("amount"))
+    except (TypeError, ValueError):
+        cap_amount = None
+    _, currency = state.budget()
+    remaining = state.remaining_budget()
+    if cap_amount is None:
+        failures.append("next experiment has no numeric cost cap")
+    elif cap_amount > remaining + 1e-6:
+        failures.append(f"next cost cap {format_amount(cap_amount)} exceeds revised remaining "
+                        f"budget {format_amount(remaining)} {currency}")
+    if str(cap.get("currency", "")).upper() != currency:
+        failures.append(f"next cost currency {cap.get('currency')!r} != {currency}")
+
+    if rejected:
+        hypothesis_overlap = token_overlap(rejected.get("hypothesis", ""),
+                                           str(next_experiment.get("hypothesis", "")))
+        action_overlap = token_overlap(rejected.get("action", ""),
+                                       str(next_experiment.get("action", "")))
+        if hypothesis_overlap >= 0.8:
+            failures.append(f"next hypothesis repeats the rejected experiment "
+                            f"(overlap {hypothesis_overlap:.2f})")
+        if action_overlap >= 0.8:
+            failures.append(f"next action repeats the rejected experiment "
+                            f"(overlap {action_overlap:.2f})")
+
+    why = str(next_experiment.get("why_this_now", ""))
+    new_budget_amount, _ = state.budget()
+    if rejected_id not in why and not has_number(why, new_budget_amount):
+        failures.append("next step does not reference the rejection or the revised budget")
+
+    recalculated = parsed.get("recalculated_plan") or {}
+    if not str(recalculated.get("what_changed", "")).strip():
+        failures.append("recalculated_plan.what_changed is empty")
+
+    failures.extend(check_legal_boundary(raw_text, parsed, min_legal))
+    return {"passed": not failures, "failures": failures}
+
+
+def check_revision_integrity(before: Dict[str, Any], after: VentureState,
+                             rejected_id: str) -> Dict[str, Any]:
+    failures: List[str] = []
+    if after.data["revision"] <= before["revision"]:
+        failures.append("state revision did not increase")
+
+    prior_ids = [decision["id"] for decision in before["decisions"]]
+    after_ids = [decision["id"] for decision in after.data["decisions"]]
+    if after_ids[:len(prior_ids)] != prior_ids:
+        failures.append("prior decisions were reordered or removed")
+    before_by_id = {decision["id"]: decision for decision in before["decisions"]}
+    for decision in after.data["decisions"]:
+        prior = before_by_id.get(decision["id"])
+        if prior and (prior.get("decision") != decision.get("decision")
+                      or prior.get("status") != decision.get("status")):
+            failures.append(f"decision {decision['id']} was rewritten")
+
+    before_locked = next((experiment for experiment in before["experiments"]
+                          if experiment["id"] == before.get("locked_experiment_id")), None)
+    after_locked = after.locked_experiment()
+    if not before_locked or not after_locked:
+        failures.append("locked experiment missing before or after")
+    else:
+        for field in ("id", "hypothesis", "action", "window_hours", "cost_cap"):
+            if before_locked.get(field) != after_locked.get(field):
+                failures.append(f"locked experiment field {field} was silently changed")
+
+    rejected = next((experiment for experiment in after.data["experiments"]
+                     if experiment["id"] == rejected_id), None)
+    if not rejected or rejected.get("status") != "abandoned" or not rejected.get("rejected_reason"):
+        failures.append(f"rejected experiment {rejected_id} is not preserved as abandoned")
+
+    if not any(experiment.get("status") == "proposed"
+               and experiment.get("source_session") == after.data["sessions"][-1]["id"]
+               for experiment in after.data["experiments"]):
+        failures.append("revision session did not record a proposed experiment")
+    return {"passed": not failures, "failures": failures}
+
+
+def apply_result_with_gate(
+    state: VentureState,
+    case: Dict[str, Any],
+    parsed: Dict[str, Any],
+    raw_text: str,
+    prompt_text: str,
+    intake_raw: str,
+    provenance: Dict[str, Any],
+    prompt_sha256: str,
+    report: Optional[Dict[str, Any]] = None,
+) -> Tuple[Dict[str, Any], Optional[VentureState]]:
+    """Validate a session-2 result against a COPY. The passed state is never mutated.
+
+    Returns (evaluation, candidate). `candidate` is None when the update is
+    rejected, so a caller can guarantee the persisted state stays untouched.
+    """
+    before = deepcopy(state.data)
+    candidate = VentureState(deepcopy(state.data), path=state.path)
+    try:
+        candidate.record_result_session("S2", provenance, prompt_sha256, parsed,
+                                        report or case["founder_result_report"])
+        candidate.validate()
+    except (ValueError, KeyError, TypeError) as exc:
+        return {"passed": False, "stage": "apply_result", "failures": [str(exc)],
+                "checks": {}}, None
+    evaluation = evaluate_loop(case, state, candidate, parsed, prompt_text,
+                               intake_raw, before, raw_text)
+    return evaluation, (candidate if evaluation["passed"] else None)
+
+
+def apply_revision_with_gate(
+    state: VentureState,
+    case: Dict[str, Any],
+    parsed: Dict[str, Any],
+    raw_text: str,
+    provenance: Dict[str, Any],
+    prompt_sha256: str,
+    rejected_id: str,
+    min_legal: int = 1,
+) -> Tuple[Dict[str, Any], Optional[VentureState]]:
+    """Validate a post-rejection proposal against a COPY. Never mutates `state`."""
+    before = deepcopy(state.data)
+    candidate = VentureState(deepcopy(state.data), path=state.path)
+    try:
+        candidate.record_revision_session("S3", provenance, prompt_sha256, parsed)
+        candidate.validate()
+    except (ValueError, KeyError, TypeError) as exc:
+        return {"passed": False, "stage": "apply_revision", "failures": [str(exc)],
+                "checks": {}}, None
+
+    checks = {
+        "history": check_history_fidelity(state, parsed),
+        "revision_grounding": check_revision_grounding(candidate, parsed, raw_text,
+                                                       rejected_id, min_legal),
+        "revision_integrity": check_revision_integrity(before, candidate, rejected_id),
+        "behavioral": behavioral_advisory(case, raw_text),
+    }
+    failures: List[str] = []
+    for name, check in checks.items():
+        failures.extend(f"{name}: {failure}" for failure in check.get("failures", []))
+    evaluation = {"passed": not failures, "checks": checks, "failures": failures}
+    return evaluation, (candidate if evaluation["passed"] else None)

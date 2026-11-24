@@ -55,11 +55,11 @@
             "billing_mode": "subscription_included",
             "source": "~/.hermes/state.db",
             "verified": true,
-            "last_seen_epoch": 1795537811.790685,
-            "api_call_count": 2,
-            "call_started_epoch": 1795537753.688471,
-            "call_finished_epoch": 1795537811.939714,
-            "latency_seconds": 58.25
+            "last_seen_epoch": 1795540894.132172,
+            "api_call_count": 1,
+            "call_started_epoch": 1795540843.394798,
+            "call_finished_epoch": 1795540894.277955,
+            "latency_seconds": 50.88
           },
           "new_session": {
             "model": "gpt-6.2-sol",
@@ -67,11 +67,11 @@
             "billing_mode": "subscription_included",
             "source": "~/.hermes/state.db",
             "verified": true,
-            "last_seen_epoch": 1795537858.8756568,
+            "last_seen_epoch": 1795540943.198931,
             "api_call_count": 1,
-            "call_started_epoch": 1795537811.959969,
-            "call_finished_epoch": 1795537859.079919,
-            "latency_seconds": 47.12
+            "call_started_epoch": 1795540894.298833,
+            "call_finished_epoch": 1795540943.395711,
+            "latency_seconds": 49.1
           }
         }
       }
@@ -109,7 +109,7 @@
                 "passed": true
               },
               "agency_preservation": {
-                "score": 1.0,
+                "score": 0.5,
                 "passed": true
               },
               "next_experiment_clarity": {
@@ -129,11 +129,11 @@
             "billing_mode": "subscription_included",
             "source": "~/.hermes/state.db",
             "verified": true,
-            "last_seen_epoch": 1795537913.398261,
+            "last_seen_epoch": 1795540990.363775,
             "api_call_count": 1,
-            "call_started_epoch": 1795537859.094465,
-            "call_finished_epoch": 1795537913.545561,
-            "latency_seconds": 54.45
+            "call_started_epoch": 1795540943.412009,
+            "call_finished_epoch": 1795540990.52001,
+            "latency_seconds": 47.11
           },
           "new_session": {
             "model": "gpt-6.2-sol",
@@ -141,11 +141,11 @@
             "billing_mode": "subscription_included",
             "source": "~/.hermes/state.db",
             "verified": true,
-            "last_seen_epoch": 1795537969.9128058,
-            "api_call_count": 2,
-            "call_started_epoch": 1795537913.558742,
-            "call_finished_epoch": 1795537970.056795,
-            "latency_seconds": 56.5
+            "last_seen_epoch": 1795541035.1111639,
+            "api_call_count": 1,
+            "call_started_epoch": 1795540990.532216,
+            "call_finished_epoch": 1795541035.3628259,
+            "latency_seconds": 44.83
           }
         }
       }

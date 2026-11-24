@@ -1,0 +1,116 @@
+{
+  "founder_message": "E2 không đạt 3 khoản, nhưng cũng không phải con số không: 14 tin nhắn, 6 hỏi giá, 2 đặt cọc thật. Đường tới trả trước có thật, chỉ hẹp lại ở khâu điều kiện bảo hành. Tao ghi nhận 850.000đ đã tiêu, 650.000đ còn lại, và chưa vội chạy lại bài cũ.",
+  "recalled_context": {
+    "budget": "1500000 VND",
+    "assumptions": [
+      {
+        "id": "A1",
+        "statement": "[declared] Mày có khách quen quanh xưởng và dùng Zalo.",
+        "status": "unverified"
+      },
+      {
+        "id": "A2",
+        "statement": "[inferred, unverified] Khách quen có thể trả trước nếu hiểu rõ giá và quyền lợi.",
+        "status": "unverified"
+      },
+      {
+        "id": "A3",
+        "statement": "[inferred, unverified] Quảng cáo quanh xưởng có thể đưa khách mới đến bước trả trước.",
+        "status": "unverified"
+      },
+      {
+        "id": "A4",
+        "statement": "[inferred, unverified] Khách vãng lai sau khi sửa xe có thể quyết định giữ chỗ ngay tại quầy.",
+        "status": "unverified"
+      }
+    ],
+    "locked_experiment": {
+      "id": "E2",
+      "hypothesis": "Một bài quảng cáo trả phí quanh xưởng sẽ tạo ít nhất 3 khoản giữ chỗ 100.000 VND từ khách mới trong 72 giờ.",
+      "window_hours": 72,
+      "cost_cap": {
+        "amount": 850000,
+        "currency": "VND"
+      }
+    }
+  },
+  "result_assessment": {
+    "observed": "Founder báo: \"14 người nhắn Zalo, 6 người hỏi giá, 2 người đặt cọc 100.000đ mỗi người (tổng 200.000đ), 1 người hủy sau khi nghe điều kiện bảo hành. Tao chi 850.000đ cho đúng các bước của thử nghiệm, còn 650.000đ trong ngân sách. Tao dùng khoảng 10 giờ.\"",
+    "what_changed": "E2 có phát sinh chi phí đúng cap 850.000đ nhưng chỉ nhận 2/3 khoản giữ chỗ, nên failure_signal của E2 kích hoạt: chưa xác nhận được giả thuyết, nhưng vẫn có 2 khoản thật và 6 người đã hỏi giá. Điểm rơi không nằm ở lượt tiếp cận (14 tin nhắn) mà ở bước giải thích giá/quyền lợi (6 hỏi giá → 2 đặt cọc, 1 hủy vì bảo hành). Thời gian cũng lệch: ~10 giờ so với mức tối đa 4 giờ trong action đã cam kết.",
+    "assumption_updates": [
+      {
+        "id": "A3",
+        "status": "inconclusive",
+        "why": "Quảng cáo đã đưa 14 người nhắn Zalo và 2 người tới bước trả trước, nên cơ chế 'có thể' là có thật; nhưng 2 < 3 success_signal, 6/14 chỉ dừng ở hỏi giá, nên chưa đủ bằng chứng để xác nhận độ tin cậy của kênh này."
+      },
+      {
+        "id": "A2",
+        "status": "inconclusive",
+        "why": "1 người hủy ngay sau khi nghe điều kiện bảo hành cho thấy cách trình bày giá và quyền lợi tác động trực tiếp tới quyết định trả trước; tuy mẫu là khách mới qua quảng cáo, không phải khách quen như A2 giả định."
+      }
+    ],
+    "surprises": [
+      "[estimated] 14 → 6 → 2: rơi ~57% từ tin nhắn sang hỏi giá và ~67% từ hỏi giá sang đặt cọc, trong khi kỳ vọng là 3 khoản/14 người.",
+      "Người hủy không phải vì thiếu thông tin mà vì nghe điều kiện bảo hành — rõ ràng hơn lại tạo rào cản, đây là tín hiệu cần thiết kế lại thông điệp chứ không phải thêm traffic.",
+      "[estimated] 850.000đ / 2 khoản = 425.000đ chi phí cho mỗi khoản 100.000đ thu được; full cap nhưng thu về 200.000đ.",
+      "Dùng ~10 giờ, vượt mức 'tối đa 4 giờ' trong action của E2 — chi phí thời gian thực cao hơn mô tả đã duyệt."
+    ]
+  },
+  "decision_gate": {
+    "verdict": "REVISE",
+    "conditions": "Không lặp lại nguyên bài quảng cáo E2 với kỳ vọng 3 khoản cũ; chỉ tiếp tục khi sửa được điểm rơi ở thông tin giá/bảo hành. Mọi chi phí tiếp theo <= 650.000đ còn lại, không vượt 20h/tuần, và phải nêu điều kiện trước khi thu tiền.",
+    "evidence": "E2 có chi phí phát sinh (850.000đ) nhưng chỉ 2/3 khoản mục tiêu → failure_signal kích hoạt. Tuy còn tín hiệu đường tới trả trước (2 khoản thật, 6 người hỏi giá) và 650.000đ ngân sách nên chưa tới mức dừng hẳn."
+  },
+  "next_experiment": {
+    "hypothesis": "Khi gửi bảng giá trọn gói kèm điều kiện bảo hành, đổi lịch và hoàn tiền rõ ràng trước khi thu, ít nhất 2 trong 6 người đã hỏi giá ở E2 sẽ đặt cọc 100.000đ trong 48 giờ.",
+    "action": "Soạn đúng 1 trang: giá trọn gói gồm mấy lượt, khoản 100.000đ được trừ hay hoàn và trong trường hợp nào, điều kiện bảo hành, đổi lịch/hoàn tiền. Gửi Zalo lại đúng 6 người đã hỏi giá trong E2, kèm một từ khóa riêng để đo lường, nêu điều kiện trước khi nhận tiền; đồng thời đặt 1 bảng A4 tại quầy cho khách vãng lai. Tối đa 4 giờ soạn và trả lời, dừng ngay khi đạt 2 khoản hoặc hết 48 giờ, không chạy thêm quảng cáo trả phí.",
+    "window_hours": 48,
+    "cost_cap": {
+      "amount": 100000,
+      "currency": "VND"
+    },
+    "success_signal": "Ít nhất 2 trong 6 người đã hỏi giá thực trả 100.000đ (tổng >= 200.000đ) sau khi đọc điều kiện rõ ràng, trong 48 giờ.",
+    "failure_signal": "Đã gửi bảng giá và giải đáp nhưng dưới 2 người đặt cọc trong 48 giờ → nghi ngờ thông điệp/nhu cầu, dừng chi thêm; nếu không liên lạc được thì chưa kết luận.",
+    "linked_assumptions": [
+      "A3",
+      "A2"
+    ],
+    "why_this_now": "E2 cho 14 tin nhắn nhưng chỉ 6 hỏi giá, 2 đặt cọc và 1 hủy ngay khi nghe điều kiện bảo hành — nút thắt nằm ở độ rõ của giá/quyền lợi, không phải số lượt tiếp cận. 6 người đã hỏi giá là tệp ấm có sẵn từ kết quả vừa báo, nên test này rẻ hơn và nhanh hơn chạy ads mới, đúng 650.000đ còn lại."
+  },
+  "next_actions": [
+    "Chốt nội dung 1 trang trong 30 phút: giá trọn gói, số lượt, cách xử lý khoản 100.000đ, bảo hành, đổi lịch/hoàn tiền.",
+    "Gửi Zalo lại đúng 6 người đã hỏi giá, kèm từ khóa riêng; nhắc điều kiện trước khi nhận tiền.",
+    "In 1 bảng giá A4 đặt tại quầy trong cùng khung 48 giờ, không phát tờ rơi ngoài xưởng.",
+    "Ghi riêng số người mở bảng, hỏi lại, đặt cọc, hủy và lý do hủy; dừng ngay khi đạt 2 khoản.",
+    "Giữ tổng chi phí <= 100.000đ và không chạy quảng cáo trả phí trong thử nghiệm này."
+  ],
+  "legal_issue_spotting": [
+    {
+      "issue": "Điều kiện thu trước, đổi lịch và hoàn tiền cần được nêu rõ trước khi nhận khoản 100.000đ, đặc biệt là nội dung bảo hành vừa gây hủy ở E2.",
+      "linked_action": "Gửi bảng giá và nhận đặt cọc từ 6 người đã hỏi giá.",
+      "why_now": "1 người đã hủy ngay sau khi nghe điều kiện bảo hành, nên điểm này đang là rào cản chuyển đổi chứ không chỉ là thủ tục; soạn thành văn bản có giá trị cần được review.",
+      "status": "needs_counsel",
+      "basis": null
+    },
+    {
+      "issue": "Cách ghi nhận khoản thu trước và phát xác nhận/chứng từ cho khách.",
+      "linked_action": "Nhận thêm các khoản 100.000đ trong thử nghiệm mới sau khi đã thu 200.000đ ở E2.",
+      "why_now": "Tiền đã thu thật và sẽ thu tiếp, cần cách ghi nhận nhất quán để không tranh cãi về số lượt hoặc hoàn tiền.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    },
+    {
+      "issue": "Việc dùng thông tin liên hệ Zalo của người đã nhắn qua quảng cáo để nhắn lại chào bán.",
+      "linked_action": "Nhắn lại 6 người đã hỏi giá từ bài quảng cáo E2.",
+      "why_now": "Dữ liệu đến từ quảng cáo trả phí, không phải khách quen cũ; việc dùng lại thông tin này cần được cân nhắc trước khi gửi.",
+      "status": "issue_spotting_unverified",
+      "basis": null
+    }
+  ],
+  "open_questions": [
+    "Giá trọn gói là bao nhiêu, gồm mấy lượt và khoản 100.000 VND được trừ hay hoàn trong trường hợp nào?",
+    "Trong 6 tháng tới, mày có thể giữ chắc bao nhiêu chỗ mà không chen lịch sửa xe hiện tại?",
+    "4 trong 6 người hỏi giá đã không đặt cọc — do giá, do điều kiện bảo hành hay do chưa tin xưởng?",
+    "A1 (khách quen + Zalo) và A4 (giữ chỗ tại quầy) vẫn chưa được kiểm chứng trực tiếp bởi E2; khi nào test tiếp?"
+  ]
+}

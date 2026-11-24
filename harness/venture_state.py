@@ -407,6 +407,144 @@ class VentureState:
         })
         self.data["revision"] += 1
 
+    # ------------------------------------------------------------------ founder revision
+    def reject_proposal(self, experiment_id: str, rationale: str, owner: str = "founder") -> Dict[str, Any]:
+        """Founder rejects a proposed next experiment. Append-only; never deletes history."""
+        _require(bool(rationale and rationale.strip()), "a rejection requires the founder's rationale")
+        experiment = self._experiment(experiment_id)
+        _require(experiment["status"] == "proposed",
+                 f"experiment {experiment_id} is {experiment['status']}, only proposed experiments can be rejected")
+        experiment["status"] = "abandoned"
+        experiment["rejected_at"] = now_iso()
+        experiment["rejected_reason"] = rationale.strip()
+        decision = {
+            "id": self._next_id("decisions", "D"),
+            "type": "founder_reject",
+            "date": now_iso(),
+            "owner": owner,
+            "experiment_id": experiment_id,
+            "decision": f"Reject {experiment_id}: {experiment.get('hypothesis', '')}",
+            "rationale": rationale.strip(),
+            "status": "approved",
+        }
+        self.data["decisions"].append(decision)
+        self.data["revision"] += 1
+        return decision
+
+    def revise_budget(self, amount: Any, currency: Any, rationale: str,
+                      owner: str = "founder") -> Dict[str, Any]:
+        """Founder changes the declared budget. Over-budget proposals go stale, not silently kept."""
+        _require(bool(rationale and rationale.strip()), "a budget revision requires the founder's rationale")
+        new_amount, new_currency = _money(amount, currency, "revised budget")
+        old_amount, declared_currency = self.budget()
+        _require(new_currency == declared_currency,
+                 f"revised budget currency {new_currency} does not match declared {declared_currency}")
+        _require(new_amount >= self.spent(),
+                 f"revised budget {format_amount(new_amount)} is below spend {format_amount(self.spent())}")
+        remaining = new_amount - self.spent()
+        budget = self.data["founder_resources"]["budget"]
+        budget.update({
+            "amount": new_amount,
+            "currency": new_currency,
+            "provenance": "declared",
+            "revised_at": now_iso(),
+            "previous_amount": old_amount,
+        })
+        invalidated: List[str] = []
+        for experiment in self.data["experiments"]:
+            if experiment["status"] != "proposed":
+                continue
+            if float(experiment["cost_cap"]["amount"]) > remaining + 1e-6:
+                experiment["status"] = "abandoned"
+                experiment["invalidated_reason"] = (
+                    f"budget revised to {format_amount(new_amount)} {new_currency}; "
+                    f"remaining {format_amount(remaining)} {new_currency}"
+                )
+                invalidated.append(experiment["id"])
+        for action in self.data.get("next_actions", []):
+            if action.get("status") == "proposed":
+                action["status"] = "stale"
+        decision = {
+            "id": self._next_id("decisions", "D"),
+            "type": "budget_revision",
+            "date": now_iso(),
+            "owner": owner,
+            "decision": (f"Budget {format_amount(old_amount)} -> {format_amount(new_amount)} "
+                         f"{new_currency}; remaining {format_amount(remaining)} {new_currency}"),
+            "rationale": rationale.strip(),
+            "previous_amount": old_amount,
+            "new_amount": new_amount,
+            "invalidated_experiments": invalidated,
+            "status": "approved",
+        }
+        self.data["decisions"].append(decision)
+        self.data["revision"] += 1
+        return decision
+
+    def record_revision_session(
+        self,
+        session_id: str,
+        model_provenance: Dict[str, Any],
+        prompt_sha256: str,
+        parsed: Dict[str, Any],
+    ) -> Dict[str, Any]:
+        """Apply a post-rejection proposal. Prior decisions and completed work are untouched."""
+        _require(self.data.get("locked_experiment_id") is not None,
+                 "cannot revise before an experiment has been locked")
+        _require(parsed.get("history_recall") is not None,
+                 "revision session must return history_recall")
+        _require(parsed.get("next_experiment") is not None,
+                 "revision session must return a next_experiment")
+
+        next_experiment = deepcopy(parsed["next_experiment"])
+        next_experiment["id"] = self._next_id("experiments", "E")
+        next_experiment["status"] = "proposed"
+        next_experiment["proposed_at"] = now_iso()
+        next_experiment["source_session"] = session_id
+        next_experiment.setdefault("linked_assumptions", [])
+        self.data["experiments"].append(next_experiment)
+
+        for issue in parsed.get("legal_issue_spotting", []) or []:
+            issue = deepcopy(issue)
+            issue["status"] = issue.get("status") or "issue_spotting_unverified"
+            _require(issue["status"] in LEGAL_STATUSES, f"invalid legal status {issue['status']!r}")
+            issue["basis"] = None
+            issue["freshness"] = "unavailable"
+            issue["source_session"] = session_id
+            self.data["legal_exposures"].append(issue)
+
+        for action in parsed.get("next_actions", []) or []:
+            self.data["next_actions"].append(
+                {"text": action, "status": "proposed", "session_id": session_id})
+
+        decision = {
+            "id": self._next_id("decisions", "D"),
+            "type": "revision_proposal",
+            "date": now_iso(),
+            "owner": "rny2s",
+            "experiment_id": next_experiment["id"],
+            "decision": f"Propose {next_experiment['id']}: {next_experiment.get('hypothesis', '')}",
+            "rationale": parsed.get("recalculated_plan", {}).get("what_changed", ""),
+            "status": "proposed",
+        }
+        self.data["decisions"].append(decision)
+
+        self.data["sessions"].append({
+            "id": session_id,
+            "mode": "revision",
+            "started_at": now_iso(),
+            "model": model_provenance,
+            "prompt_sha256": prompt_sha256,
+            "parsed_summary": {
+                "next_experiment_id": next_experiment["id"],
+                "next_experiment_hypothesis": next_experiment.get("hypothesis"),
+                "rejected_acknowledged": (parsed.get("rejection_acknowledgement") or {}).get("experiment_id"),
+                "legal_issues": len(parsed.get("legal_issue_spotting", []) or []),
+            },
+        })
+        self.data["revision"] += 1
+        return decision
+
     def _next_id(self, collection: str, prefix: str) -> str:
         used = []
         for item in self.data.get(collection, []):
@@ -460,8 +598,27 @@ class VentureState:
         lines.append(f"- failure_signal: {locked.get('failure_signal', 'unknown')}")
         lines.append(f"- linked_assumptions: {', '.join(locked.get('linked_assumptions', [])) or 'none'}")
         lines.append("")
+        lines.append("EXPERIMENT LEDGER (append-only; rejected/invalidated entries stay visible):")
+        for experiment in self.data.get("experiments", []):
+            marker = ""
+            if experiment.get("rejected_reason"):
+                marker = f" | rejected: {experiment['rejected_reason']}"
+            elif experiment.get("invalidated_reason"):
+                marker = f" | invalidated: {experiment['invalidated_reason']}"
+            lines.append(f"- {experiment['id']} [{experiment['status']}] cap "
+                         f"{format_amount(experiment['cost_cap']['amount'])} "
+                         f"{experiment['cost_cap']['currency']}: {experiment.get('hypothesis', '')}{marker}")
+        lines.append("")
         decisions = self.data.get("decisions", [])
-        lines.append("DECISION LOG:")
+        lines.append("BUDGET HISTORY:")
+        revisions = [d for d in decisions if d.get("type") == "budget_revision"]
+        if not revisions:
+            lines.append("- none (the declared budget has not changed)")
+        for revision in revisions:
+            lines.append(f"- {revision['id']}: {revision['decision']} "
+                         f"(rationale: {revision.get('rationale', '')})")
+        lines.append("")
+        lines.append("DECISION LOG (chronological, append-only):")
         if not decisions:
             lines.append("- none")
         for decision in decisions:
