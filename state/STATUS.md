@@ -1,35 +1,43 @@
 # Current state
 
-**Current Milestone:** Slice 0 — Evaluation Baseline & Behavioral Contract Fixtures (COMPLETED & VERIFIED).
-**Branch:** `feature/slice-0-behavioral-baseline`
+**Current milestone:** Slice 1 — stateful two-session venture loop (EXECUTED & VERIFIED, 2/2 cases PASS).
+**Branch:** `feature/slice-1-venture-loop`
 **Date:** 2026-11-24
 
-## Progress by Category
+## Progress by category
 
-### Implemented & Verified
-- **Behavioral Evaluation Fixtures (`fixtures/uat_cases.json`):** 16 structured UAT scenarios covering all core personas, including 5 bootstrap / from-zero founders (exceeding the >=4 requirement).
-- **Behavioral Evaluator Engine (`harness/evaluator.py`):** Deterministic rubric scoring for the 4 core dimensions (Separation Ratio, Resource Awareness, Agency Preservation, Next Feasible Experiment Clarity) and zero-tolerance detectors for Sycophancy, Contempt, False Execution, Action Overload, and Illegal Advice.
-- **Blind Baseline Comparison Runner (`harness/eval_runner.py`):** Executes comparative scoring between RNY²S Behavioral Kernel and generic chatbot prompts, with `--benchmark` (live), `--dry-run` (mock) and `--score-only` (offline rescore of cached raw samples).
-- **Blind A/B Benchmark (executed 2026-11-24):** 16 cases x 2 arms = **32 real inference samples** on `gpt-6.2-sol (openai-codex)` — model verified from `~/.hermes/state.db session_model_usage`; the earlier `google/gemini-3.8-flash` label was an unverified assumption and is corrected. Same model/input/config for both arms, deterministic blind labels; raw outputs cached at `verification/results/raw_outputs_32_samples.json`. Calibrated result: **RNY²S 16/16 wins**, Advisor 0, 0 ties; bootstrap ($0-$200) pass 5/5 vs 0/5. Pre-calibration reconstruction over the same raw: 15/16 (see `pre_calibration_scores.json`).
-- **Independent LLM-as-Judge (`harness/judge_runner.py`):** Re-scored the same 32 cached responses under blind labels against each case's own criteria. Judge: RNY²S **16/16**, winner agreement with the calibrated scorer **16/16**, bootstrap mean composite 3.66 vs 2.96. Artifacts: `llm_judge_raw.jsonl`, `llm_judge_evaluations.json`.
-- **Automated Test Suite (`tests/`):** **15/15 PASS**, including regression guards for the scorer blind spots found during calibration.
-- **UAT Tracking Matrix (`verification/UAT.md` & `docs/UAT.md`):** Complete traceability from Checkpoint 01 & 02 to executable fixtures.
-- **Documentation & Spec Links:** Created `docs/spec/` references to `CHECKPOINT-01.md` and `CHECKPOINT-02.md`, synchronized `docs/STATUS.md` and `docs/DECISIONS.md`.
+### Implemented & verified
 
-### Next Action
-- **Slice 1 — Skill Prototype + Persistent Venture State:**
-  - Implement `VentureState` data models (declared, sourced, estimated, unverified).
-  - Build lightweight Venture Orchestrator and 3 foundational playbooks (Idea Intake, Constraint & Resource Audit, Next Step Experiment).
-  - Legal Master integration in Issue Spotting Mode (flagging legal gates without definitive statutory rulings).
-- **Open kernel refinements (do NOT block Slice 1):** UAT-13 — state a founder revenue/referral-fee model explicitly; UAT-16 — state the upfront budget cap and the harvest-to-delivery freshness window. Evidence in PR #1.
+- **Persistent Venture State (`harness/venture_state.py`):** portable JSON with atomic writes, revision counter, budget ledger, assumption status history, decision log, evidence and session records. A locked experiment's hypothesis, window and cost cap are immutable; results append evidence and a new decision instead of overwriting.
+- **Two-session loop (`harness/loop_runner.py`):** intake → founder locks exactly one 24-72h experiment → state saved → new session receives only the persisted state plus the founder's result report → next step proposed inside the remaining budget. CLI: `python3 -m harness.loop_runner --run-all`.
+- **Acceptance checks (`harness/loop_evaluator.py`):** deterministic memory check (exact budget, every assumption statement/status, locked experiment terms), result grounding (founder numbers used, linked assumption updated, next cost ≤ remaining), state integrity (locked terms unchanged, decisions/evidence appended), legal boundary (issue spotting only, no citations/penalties), and zero-tolerance behavioral checks.
+- **Two NEW bootstrap fixtures (`fixtures/slice1_cases.json`):** `S1-01` zero-capital CV clinic (0 VND) and `S1-02` paid motorbike-maintenance pilot (1,500,000 VND budget, 850,000 VND spent). Both use synthetic founder reports bound to the locked experiment.
+- **Executed live loop (2026-11-24):** 2 cases × 2 sessions = 4 inference calls on verified `gpt-6.2-sol (openai-codex)`. **S1-01 PASS, S1-02 PASS.** The new session recalled the exact budget, all assumption statements and the locked experiment, then used the founder's reported numbers to propose a next step within the remaining budget. Legal stayed at issue-spotting level. Evidence: [Slice 1 verification](../verification/SLICE1.md), [run report](../verification/slice1/RUN_REPORT.md), per-case `TRANSCRIPT.md` / `evaluation.json`.
+- **Automated tests:** **36/36 PASS** (15 Slice 0 + 21 Slice 1), including regression guards for wrong-budget recall, wrong assumption statements, wrong locked experiment, leaked intake context, over-budget next steps, fabricated legal citations/penalties, and silent mutation of locked terms.
+- **Slice 0 baseline retained:** 16 behavioral fixtures, blind A/B benchmark (32 real samples), independent LLM-as-judge cross-check, dual-scorer protocol and model provenance. See [UAT matrix](../verification/UAT.md) and [benchmark report](../verification/results/BENCHMARK_REPORT.md).
 
-### Planned (Future Slices)
-- **Slice 2:** Legal Knowledge Base v0.1 + Verification Gate (Vietnam jurisdiction focus, Decree 13, E-commerce decree).
-- **Slice 3:** Financial Modeling & Runway Simulator (deterministic unit economics engine).
-- **Slice 4:** Closed Alpha with 5–10 solo founders / indie makers.
+### Next action
 
-### Open Dependencies & Decisions
-- Final selection of sandbox jurisdiction and vertical (VN e-commerce / digital products proposed in Checkpoint 02).
-- Legal source text curation and license clearance for Track B.
+- **Slice 2 — Legal foundation pilot:** pick one very narrow launch-stage action from the Slice 1 transcripts (prepayment + warranty + invoicing/tax, or personal data in CVs), define source policy and 10–30 rule-card scenarios, then build snapshot/provenance/freshness-gate failure states. No verified-current legal answer until that exists.
+- **Loop hardening (does not block Slice 2):** add a third loop where the founder rejects the proposed next step, to test recalibration; add a re-entry loop that edits the budget and checks that dependent recommendations are flagged stale.
 
-See [Checkpoint 02](../docs/checkpoints/Really-Ng-You-Serious_Checkpoint-02_Architecture-Legal-Intelligence.md), §§9–10, [UAT Tracking Matrix](../verification/UAT.md) and [Software Verification](../verification/SOFTWARE.md).
+### Planned (future slices)
+
+- **Slice 2:** Legal Knowledge Base v0.1 + query-time freshness gate (Vietnam pilot, narrow coverage).
+- **Slice 3:** deterministic financial modelling and runway simulator.
+- **Slice 4:** closed alpha with 5–10 solo founders / indie makers.
+
+### Open dependencies & decisions
+
+- Final sandbox vertical and jurisdiction (VN digital products proposed in Checkpoint 02).
+- Legal source licensing, coverage and human review.
+- Provider economics and distribution/pricing remain unproven.
+
+### Limits of current evidence
+
+- n = 2 cases, one live run each; directional acceptance, not statistical significance.
+- Founder result reports are scripted synthetic fixtures.
+- Legal is issue spotting only, not verified legal guidance.
+- One model/provider; not portability evidence.
+
+See [Checkpoint 02](../docs/checkpoints/Really-Ng-You-Serious_Checkpoint-02_Architecture-Legal-Intelligence.md), §§9–10, [Slice 1 verification](../verification/SLICE1.md), [UAT matrix](../verification/UAT.md) and [software verification](../verification/SOFTWARE.md).
