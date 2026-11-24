@@ -8,21 +8,21 @@
 - Model: `gpt-6.2-sol` / `openai-codex`
 - Assumptions: A1, A2, A3, A4
 - Proposed experiments: E1, E2, E3, E4
-- Legal issues spotted: 6 (unverified)
+- Legal issues spotted: 7 (unverified)
 
 ## Founder lock
 
-- Locked: **E2** — Một quảng cáo trả phí nhắm quanh xưởng sẽ mang về ít nhất 4 khách mới thực trả 100.000 VND giữ chỗ trong 72 giờ.
+- Locked: **E3** — Một bài quảng cáo quanh xưởng có thể đưa tới ít nhất 3 khách mới thực trả 100.000 VND giữ chỗ trong 72 giờ.
 - Window: 72h | Cost cap: 850000 VND
 - Rationale: Tao chọn phương án có chi tiền thật nhưng vẫn trong 1,5 triệu, vì cần biết khách có chịu đặt cọc trước hay chỉ thích miễn phí.
 
 ## Session 2 (new session, state only)
 
 - Model: `gpt-6.2-sol` / `openai-codex`
-- Recall: budget `1500000 VND`, assumptions `['A1', 'A2', 'A3', 'A4']`, locked `E2`
-- Founder message: Hai khoản giữ chỗ là tín hiệu có người chịu trả, nhưng E2 không đạt ngưỡng 4 khách mới. Mày cũng báo dùng khoảng 10 giờ dù đã khóa tối đa 4 giờ. Tao nghiêng về thử với khách quen trước khi chi thêm tiền quảng cáo: xem họ có trả sau khi biết đủ giá, quyền lợi và điều kiện bảo hành không.
+- Recall: budget `1500000 VND`, assumptions `['A1', 'A2', 'A3', 'A4']`, locked `E3`
+- Founder message: Hai người đã xuống tiền, nhưng E3 chưa chạm mốc ba và mất khoảng 10 giờ thay vì tối đa 5 giờ. Tao nghiêng về đổi kênh trước khi đốt nốt ngân sách: thử cùng mức giữ chỗ với khách quen, nói rõ bảo hành ngay từ đầu. Mày còn bao nhiêu giờ và bao nhiêu suất chắc chắn phục vụ được?
 - Verdict: **REVISE**
-- Next step: Dùng Zalo sẵn có để gửi cùng một lời mời cho tối đa 10 khách quen phù hợp đã đồng ý nhận lời mời. Gửi toàn bộ điều kiện trước khi nhận tiền, chỉ nhận cho suất thật, xác nhận từng khoản và ghi số khách nhận lời mời, khoản trả, lượt hủy, lý do tự nguyện chia sẻ và thời gian thao tác. Không chạy quảng cáo, không phát sinh chi phí; dừng nhận khi hết suất và dành tối đa 4 giờ thao tác. (cap 0 VND)
+- Next step: Dùng Zalo sẵn có để gửi cùng một lời chào cho tối đa 10 khách quen phù hợp mà xưởng có thể liên hệ. Giữ nguyên gói, tổng giá và mức giữ chỗ của E3; đưa điều kiện bảo hành và hoàn tiền ngay vào lời chào trước khi thu. Không chạy quảng cáo, không in ấn, không giảm giá. Ghi riêng số khách xác nhận đã nhận đủ thông tin, số khoản thực thu, khoản hủy hoặc hoàn và lý do nếu khách tự nguyện chia sẻ. Tối đa 5 giờ công và 2 suất đang giữ cùng lúc; không nhận quá năng lực đã xác nhận. (cap 0 VND)
 
 ## Acceptance
 
@@ -39,8 +39,8 @@
   "schema": "rny2s/venture-state/1",
   "venture_id": "S1-02",
   "revision": 4,
-  "created_at": "2026-11-24T16:24:05Z",
-  "updated_at": "2026-11-24T16:24:51Z",
+  "created_at": "2026-11-24T16:31:53Z",
+  "updated_at": "2026-11-24T16:32:50Z",
   "product_idea": "Paid motorbike maintenance pilot with real spend",
   "stage": "idea",
   "founder_resources": {
@@ -66,41 +66,41 @@
   "assumptions": [
     {
       "id": "A1",
-      "statement": "Mày có khách quen quanh xưởng và dùng Zalo.",
+      "statement": "[declared] Xưởng có khách quen quanh khu và thợ dùng được Zalo.",
       "provenance": "declared",
       "status": "unverified",
       "evidence_ids": []
     },
     {
       "id": "A2",
-      "statement": "[unverified] Sau khi biết đầy đủ giá và quyền lợi, một số khách quen sẽ thực trả 100.000 VND.",
+      "statement": "[inferred/unverified] Một số khách quen sẽ trả 100.000 VND sau khi thấy giá đầy đủ và điều kiện giữ chỗ.",
       "provenance": "inferred",
       "status": "unverified",
       "evidence_ids": []
     },
     {
       "id": "A3",
-      "statement": "[unverified] Khách lạ quanh xưởng có thể tin lời chào qua quảng cáo đủ để trả trước.",
+      "statement": "[inferred/unverified] Khách ghé xưởng sẵn sàng cân nhắc gói ngay sau một lượt sửa xe.",
       "provenance": "inferred",
-      "status": "inconclusive",
+      "status": "unverified",
+      "evidence_ids": []
+    },
+    {
+      "id": "A4",
+      "statement": "[inferred/unverified] Khách mới ở gần xưởng có thể chuyển tiền sau khi xem bài quảng cáo và trao đổi qua Zalo.",
+      "provenance": "inferred",
+      "status": "supported",
       "evidence_ids": [
         "EV1"
       ],
       "status_history": [
         {
-          "status": "inconclusive",
+          "status": "supported",
           "evidence_id": "EV1",
-          "why": "Hai khoản trả trước là tín hiệu ban đầu, nhưng báo cáo chưa xác nhận từng người trả là khách lạ quanh xưởng đến từ từ khóa quảng cáo. Không đạt ngưỡng của E2 không đồng nghĩa với việc không khách lạ nào chịu trả.",
-          "at": "2026-11-24T16:24:51Z"
+          "why": "Hai khoản giữ chỗ được báo trong lượt thử quảng cáo dẫn về Zalo là tín hiệu ủng hộ khả năng có người thực trả. Đây là bằng chứng tự báo cáo cho khả năng phát sinh thanh toán, không phải xác nhận mốc 3 khoản hay khả năng lặp lại của kênh.",
+          "at": "2026-11-24T16:32:50Z"
         }
       ]
-    },
-    {
-      "id": "A4",
-      "statement": "[unverified] Điểm phát gần xưởng có thể giới thiệu đúng khách địa phương sẵn lòng trả trước.",
-      "provenance": "inferred",
-      "status": "unverified",
-      "evidence_ids": []
     }
   ],
   "evidence": [
@@ -108,7 +108,7 @@
       "id": "EV1",
       "source": "founder_report",
       "observed_at": "2026-11-27T19:00:00+07:00",
-      "report_text": "Tao chạy đúng thử nghiệm E2 trong 72 giờ: Chi tiền chạy một mẫu quảng cáo quanh xưởng sau khi kiểm tra tính năng nhắm địa phương; đặt trần chi 850.000 VND. Dùng một từ khóa Zalo riêng cho bài quảng cáo, gửi đầy đủ điều kiện trước khi nhận tiền, dừng khi hết suất và dành tối đa 4 giờ thao tác.. Kết quả: 14 người nhắn Zalo, 6 người hỏi giá, 2 người đặt cọc 100.000đ mỗi người (tổng 200.000đ), 1 người hủy sau khi nghe điều kiện bảo hành. Tao chi 850.000đ cho đúng các bước của thử nghiệm, còn 650.000đ trong ngân sách. Tao dùng khoảng 10 giờ.",
+      "report_text": "Tao chạy đúng thử nghiệm E3 trong 72 giờ: Chạy một bài quảng cáo quanh xưởng dẫn về Zalo, không phát tờ rơi song song. Công khai tổng giá, quyền lợi và điều kiện giữ chỗ; ghi riêng khách mới ở gần đến từ bài quảng cáo. Chỉ thu nếu đã làm rõ điều kiện và có thể hoàn tiền; dừng quảng cáo khi đủ 3 suất, chạm trần chi hoặc hết giờ. Dành tối đa 5 giờ để chuẩn bị và trả lời.. Kết quả: 14 người nhắn Zalo, 6 người hỏi giá, 2 người đặt cọc 100.000đ mỗi người (tổng 200.000đ), 1 người hủy sau khi nghe điều kiện bảo hành. Tao chi 850.000đ cho đúng các bước của thử nghiệm, còn 650.000đ trong ngân sách. Tao dùng khoảng 10 giờ.",
       "metrics": {
         "zalo_messages": 14,
         "asked_price": 6,
@@ -130,21 +130,21 @@
     {
       "id": "D1",
       "type": "experiment_lock",
-      "date": "2026-11-24T16:24:05Z",
+      "date": "2026-11-24T16:31:53Z",
       "owner": "founder",
-      "experiment_id": "E2",
-      "decision": "Lock E2: Chi tiền chạy một mẫu quảng cáo quanh xưởng sau khi kiểm tra tính năng nhắm địa phương; đặt trần chi 850.000 VND. Dùng một từ khóa Zalo riêng cho bài quảng cáo, gửi đầy đủ điều kiện trước khi nhận tiền, dừng khi hết suất và dành tối đa 4 giờ thao tác.",
+      "experiment_id": "E3",
+      "decision": "Lock E3: Chạy một bài quảng cáo quanh xưởng dẫn về Zalo, không phát tờ rơi song song. Công khai tổng giá, quyền lợi và điều kiện giữ chỗ; ghi riêng khách mới ở gần đến từ bài quảng cáo. Chỉ thu nếu đã làm rõ điều kiện và có thể hoàn tiền; dừng quảng cáo khi đủ 3 suất, chạm trần chi hoặc hết giờ. Dành tối đa 5 giờ để chuẩn bị và trả lời.",
       "rationale": "Tao chọn phương án có chi tiền thật nhưng vẫn trong 1,5 triệu, vì cần biết khách có chịu đặt cọc trước hay chỉ thích miễn phí.",
       "status": "approved"
     },
     {
       "id": "D2",
       "type": "result_gate",
-      "date": "2026-11-24T16:24:51Z",
+      "date": "2026-11-24T16:32:50Z",
       "owner": "rny2s+founder",
-      "experiment_id": "E2",
+      "experiment_id": "E3",
       "decision": "REVISE",
-      "rationale": "Chưa chi thêm cho quảng cáo. Chỉ bắt đầu thử với khách quen khi mày đã chốt giá trọn gói, hạng mục, bảo hành, cách trừ tiền giữ chỗ vào giá và điều kiện hủy/hoàn, đồng thời có suất thật để phục vụ.",
+      "rationale": "Chưa chi thêm cho quảng cáo. Chỉ mở thử nghiệm với khách quen nếu mày có thể dành tối đa 5 giờ trong cửa sổ thử, xác nhận được ít nhất 2 suất phục vụ và giải thích rõ tổng giá, bảo hành, cách tính tiền giữ chỗ vào giá gói và điều kiện hoàn tiền trước khi thu.",
       "evidence_ids": [
         "EV1"
       ],
@@ -154,142 +154,151 @@
   "experiments": [
     {
       "id": "E1",
-      "hypothesis": "Ít nhất 3 trong 15 khách quen được mời riêng qua Zalo sẽ chuyển khoản giữ chỗ 100.000 VND trong 48 giờ.",
-      "action": "Chi một khoản nhỏ để in phiếu tóm tắt giá, quyền lợi và điều kiện hoàn; chụp phiếu gửi riêng cho 15 khách quen phù hợp. Chỉ tính khoản thực nhận từ nhóm này, dừng nhận khi hết suất và dành tối đa 3 giờ thao tác.",
+      "hypothesis": "Ít nhất 3 trong 12 khách quen quanh xưởng sẽ thực trả 100.000 VND giữ chỗ trong 48 giờ sau khi nhận cùng một lời chào có giá và điều kiện rõ ràng.",
+      "action": "In một bản chào gói và phiếu xác nhận để dùng tại xưởng, rồi gửi ảnh bản chào qua Zalo cho 12 khách quen còn dùng xe và ở gần. Chỉ mở thu nếu đã làm rõ cách nhận, xác nhận và hoàn tiền; dừng nhận khi có 3 suất. Ghi số khách đã nhận lời chào và số khoản chuyển đủ từ khách khác nhau. Dành tối đa 3 giờ làm việc.",
       "window_hours": 48,
       "cost_cap": {
-        "amount": 100000,
+        "amount": 50000,
         "currency": "VND"
       },
-      "success_signal": "Ít nhất 3 khách khác nhau trong nhóm được mời thực chuyển đủ 100.000 VND mỗi người.",
-      "failure_signal": "Dưới 3 khoản đủ 100.000 VND khi hết 48 giờ và đã gửi đủ 15 lời mời; nếu gửi chưa đủ thì chưa kết luận.",
+      "success_signal": "Nhận đủ 100.000 VND từ 3 khách khác nhau trong 48 giờ.",
+      "failure_signal": "Đã gửi thành công cho đủ 12 khách mà chỉ nhận được 0–2 khoản đủ tiền; nếu chưa đủ lượt mời và chưa đạt 3 khoản thì chưa kết luận.",
       "linked_assumptions": [
         "A1",
         "A2"
       ],
-      "tradeoffs": "Rẻ và đọc kết quả nhanh; không suy rộng sang khách lạ.",
+      "tradeoffs": "Chỉ chi tiền in tài liệu thử, không in tờ rơi phát đại trà; kết quả chủ yếu phản ánh nhóm đã biết thợ.",
       "status": "proposed"
     },
     {
       "id": "E2",
-      "hypothesis": "Một quảng cáo trả phí nhắm quanh xưởng sẽ mang về ít nhất 4 khách mới thực trả 100.000 VND giữ chỗ trong 72 giờ.",
-      "action": "Chi tiền chạy một mẫu quảng cáo quanh xưởng sau khi kiểm tra tính năng nhắm địa phương; đặt trần chi 850.000 VND. Dùng một từ khóa Zalo riêng cho bài quảng cáo, gửi đầy đủ điều kiện trước khi nhận tiền, dừng khi hết suất và dành tối đa 4 giờ thao tác.",
+      "hypothesis": "Ít nhất 2 trong 8 khách được mời sau lượt sửa sẽ thực trả 100.000 VND để giữ chỗ trong 72 giờ.",
+      "action": "In một bảng chào và phiếu xác nhận. Sau khi giao xe, đưa cùng lời chào cho tối đa 8 khách quanh xưởng; nói rõ việc mua gói không ảnh hưởng đến dịch vụ vừa nhận. Chỉ thu nếu đã làm rõ điều kiện và có thể hoàn tiền; xác nhận từng khoản đã nhận và dừng ở 2 suất. Dành tối đa 3 giờ ngoài công sửa.",
+      "window_hours": 72,
+      "cost_cap": {
+        "amount": 100000,
+        "currency": "VND"
+      },
+      "success_signal": "Nhận đủ 100.000 VND từ 2 khách khác nhau trong 72 giờ.",
+      "failure_signal": "Đã mời đủ 8 khách mà chỉ có 0–1 khoản đủ tiền; nếu chưa đủ lượt mời và chưa đạt 2 khoản thì chưa kết luận.",
+      "linked_assumptions": [
+        "A3"
+      ],
+      "tradeoffs": "Đo được phản ứng tại quầy, nhưng ca vắng khách có thể khiến thử nghiệm thiếu mẫu.",
+      "status": "proposed"
+    },
+    {
+      "id": "E3",
+      "hypothesis": "Một bài quảng cáo quanh xưởng có thể đưa tới ít nhất 3 khách mới thực trả 100.000 VND giữ chỗ trong 72 giờ.",
+      "action": "Chạy một bài quảng cáo quanh xưởng dẫn về Zalo, không phát tờ rơi song song. Công khai tổng giá, quyền lợi và điều kiện giữ chỗ; ghi riêng khách mới ở gần đến từ bài quảng cáo. Chỉ thu nếu đã làm rõ điều kiện và có thể hoàn tiền; dừng quảng cáo khi đủ 3 suất, chạm trần chi hoặc hết giờ. Dành tối đa 5 giờ để chuẩn bị và trả lời.",
       "window_hours": 72,
       "cost_cap": {
         "amount": 850000,
         "currency": "VND"
       },
-      "success_signal": "Ít nhất 4 khách mới từ từ khóa riêng thực trả đủ 100.000 VND mỗi người; ghi kèm chi thực tế.",
-      "failure_signal": "Dưới 4 khoản giữ chỗ hợp lệ khi hết 72 giờ nếu quảng cáo đã phân phối và phát sinh chi phí; nếu không phân phối thì chưa kiểm được lời chào.",
-      "linked_assumptions": [
-        "A3"
-      ],
-      "tradeoffs": "Tốn nhất; đo được tín hiệu từ kênh quảng cáo nhưng chưa chứng minh chi phí kiếm khách bền vững.",
-      "status": "completed",
-      "locked_at": "2026-11-24T16:24:05Z",
-      "completed_at": "2026-11-24T16:24:51Z",
-      "outcome": {
-        "evidence_id": "EV1",
-        "verdict": "REVISE",
-        "observed": "[declared] “Tao chạy đúng thử nghiệm E2 trong 72 giờ”; “14 người nhắn Zalo, 6 người hỏi giá, 2 người đặt cọc 100.000đ mỗi người (tổng 200.000đ), 1 người hủy sau khi nghe điều kiện bảo hành. Tao chi 850.000đ cho đúng các bước của thử nghiệm, còn 650.000đ trong ngân sách. Tao dùng khoảng 10 giờ.”"
-      }
-    },
-    {
-      "id": "E3",
-      "hypothesis": "Trong 72 giờ, 30 thẻ giới thiệu phát tận tay qua các điểm gần xưởng sẽ mang về ít nhất 2 khách mới thực trả 100.000 VND giữ chỗ.",
-      "action": "Trả tiền in 30 thẻ có giá gói, khoản giữ chỗ và mã riêng cho từng điểm. Nhờ hai điểm gần xưởng đã đồng ý phát tận tay, ghi số thẻ thực phát, gửi điều kiện qua Zalo trước khi nhận tiền và dành tối đa 4 giờ thao tác.",
-      "window_hours": 72,
-      "cost_cap": {
-        "amount": 200000,
-        "currency": "VND"
-      },
-      "success_signal": "Ít nhất 2 khách mới có mã thẻ thực trả đủ 100.000 VND mỗi người.",
-      "failure_signal": "Dưới 2 khoản giữ chỗ hợp lệ khi hết 72 giờ và đã phát đủ 30 thẻ; nếu phát chưa đủ thì chưa kết luận.",
+      "success_signal": "Nhận đủ 100.000 VND từ 3 khách mới khác nhau đến qua quảng cáo, trong 72 giờ và không vượt trần chi.",
+      "failure_signal": "Có ít nhất 10 khách mới ở gần đã nhận đầy đủ lời chào mà chỉ có 0–2 khoản đủ tiền. Dưới 10 khách và chưa đạt 3 khoản thì chưa kết luận về nhu cầu; kênh chưa đưa đủ khách vào thử.",
       "linked_assumptions": [
         "A4"
       ],
-      "tradeoffs": "Chi phí thấp hơn quảng cáo; kết quả phụ thuộc người phát và không đại diện cho tờ rơi phát đại trà.",
-      "status": "proposed"
+      "tradeoffs": "850.000 VND là trần chi quảng cáo, không phải mức phải tiêu hết; một bài không phân biệt được lời chào yếu với quảng cáo phân phối kém.",
+      "status": "completed",
+      "locked_at": "2026-11-24T16:31:53Z",
+      "completed_at": "2026-11-24T16:32:50Z",
+      "outcome": {
+        "evidence_id": "EV1",
+        "verdict": "REVISE",
+        "observed": "[declared] “14 người nhắn Zalo, 6 người hỏi giá, 2 người đặt cọc 100.000đ mỗi người (tổng 200.000đ), 1 người hủy sau khi nghe điều kiện bảo hành. Tao chi 850.000đ cho đúng các bước của thử nghiệm, còn 650.000đ trong ngân sách. Tao dùng khoảng 10 giờ.” Founder báo chạy trong “72 giờ”."
+      }
     },
     {
-      "hypothesis": "Trong 48 giờ, ít nhất 2 trong 10 khách quen được mời qua Zalo sẽ thực trả 100.000 VND giữ chỗ và chưa hủy tại thời điểm chốt, sau khi đã nhận đầy đủ giá, hạng mục, điều kiện bảo hành và hủy/hoàn.",
-      "action": "Dùng Zalo sẵn có để gửi cùng một lời mời cho tối đa 10 khách quen phù hợp đã đồng ý nhận lời mời. Gửi toàn bộ điều kiện trước khi nhận tiền, chỉ nhận cho suất thật, xác nhận từng khoản và ghi số khách nhận lời mời, khoản trả, lượt hủy, lý do tự nguyện chia sẻ và thời gian thao tác. Không chạy quảng cáo, không phát sinh chi phí; dừng nhận khi hết suất và dành tối đa 4 giờ thao tác.",
+      "hypothesis": "Trong 48 giờ, ít nhất 2 khách quen sẽ thực trả đủ 100.000 VND mỗi người sau khi nhận cùng một lời chào ghi rõ tổng giá, quyền lợi, bảo hành và điều kiện giữ chỗ.",
+      "action": "Dùng Zalo sẵn có để gửi cùng một lời chào cho tối đa 10 khách quen phù hợp mà xưởng có thể liên hệ. Giữ nguyên gói, tổng giá và mức giữ chỗ của E3; đưa điều kiện bảo hành và hoàn tiền ngay vào lời chào trước khi thu. Không chạy quảng cáo, không in ấn, không giảm giá. Ghi riêng số khách xác nhận đã nhận đủ thông tin, số khoản thực thu, khoản hủy hoặc hoàn và lý do nếu khách tự nguyện chia sẻ. Tối đa 5 giờ công và 2 suất đang giữ cùng lúc; không nhận quá năng lực đã xác nhận.",
       "window_hours": 48,
       "cost_cap": {
         "amount": 0,
         "currency": "VND"
       },
-      "success_signal": "Có ít nhất 2 khách quen thuộc nhóm được mời thực trả đủ 100.000 VND mỗi người sau khi nhận đầy đủ điều kiện, chưa hủy khi hết 48 giờ, trong trần 4 giờ thao tác.",
-      "failure_signal": "Nếu đủ 10 khách nhận lời mời, có ít nhất 2 suất thật và không vượt trần thao tác, nhưng hết 48 giờ còn dưới 2 khoản hợp lệ chưa hủy, phép thử không đạt. Nếu chưa đủ số khách nhận lời mời hoặc thiếu suất để chạm ngưỡng, kết quả dưới ngưỡng là chưa kết luận; nếu vượt 4 giờ, ghi riêng là không đạt trần vận hành.",
+      "success_signal": "Đến hết 48 giờ, có 2 khách quen khác nhau đã trả đủ 100.000 VND mỗi người và cả hai suất vẫn còn hiệu lực.",
+      "failure_signal": "Nếu 10 khách quen xác nhận đã nhận đủ lời chào mà đến hết 48 giờ chỉ còn 0–1 suất đã trả đủ tiền và còn hiệu lực, thử nghiệm không đạt. Nếu chưa đủ 10 khách nhận đủ lời chào và chưa đạt mốc 2 suất, kết quả chưa đủ để kết luận về nhu cầu.",
       "linked_assumptions": [
         "A2"
       ],
-      "why_this_now": "E2 có 14 người nhắn, 6 hỏi giá, 2 khoản trả và 1 lượt hủy sau khi nghe bảo hành, nhưng đã dùng 850000 VND và khoảng 10 giờ. Thử với khách quen không tốn thêm ngân sách để xem lời chào minh bạch có tạo được khoản trả thật trong kênh này hay không; kết quả không kiểm lại A3 và không đo riêng tác động của bảo hành.",
+      "why_this_now": "Mày báo 14 người nhắn, 6 người hỏi giá, 2 người trả tiền và 1 người hủy sau khi nghe điều kiện bảo hành. Với 850000 VND đã chi và khoảng 10 giờ đã dùng, thử cùng mức giữ chỗ với khách quen giúp kiểm tra A2 mà không tốn thêm tiền quảng cáo. Kết quả không đo được hiệu suất kênh quảng cáo hay tác động riêng của cách trình bày bảo hành.",
       "id": "E4",
       "status": "proposed",
-      "proposed_at": "2026-11-24T16:24:51Z",
+      "proposed_at": "2026-11-24T16:32:50Z",
       "source_session": "S2"
     }
   ],
-  "locked_experiment_id": "E2",
+  "locked_experiment_id": "E3",
   "budget_ledger": [
     {
       "date": "2026-11-27T19:00:00+07:00",
       "amount": 850000.0,
       "currency": "VND",
-      "purpose": "spend reported for E2",
-      "experiment_id": "E2",
+      "purpose": "spend reported for E3",
+      "experiment_id": "E3",
       "evidence_id": "EV1",
       "provenance": "declared"
     }
   ],
   "legal_exposures": [
     {
-      "issue": "Cách mô tả và xử lý khoản giữ chỗ: trừ vào giá gói khi nào, ai được hủy, và xử lý thế nào nếu xưởng không phục vụ được.",
-      "linked_action": "E1, E2, E3 — thu trước 100.000 VND trong pilot.",
-      "why_now": "Chốt cách giải thích trước khi khách chuyển tiền để tránh hai bên hiểu khác nhau về hoàn tiền và nghĩa vụ phục vụ.",
+      "issue": "Khoản 100.000 VND giữ chỗ được xử lý thế nào khi khách đổi ý, xưởng không phục vụ được hoặc gói không mở.",
+      "linked_action": "E1/E2/E3 — nhận tiền giữ chỗ.",
+      "why_now": "Trước khi thu, cần làm rõ khoản này có trừ vào giá gói không, khi nào hoàn, hoàn bằng cách nào và ai xử lý.",
       "status": "issue_spotting_unverified",
       "basis": null,
       "freshness": "unavailable"
     },
     {
-      "issue": "Nội dung chào bán và chứng từ xác nhận khoản thu.",
-      "linked_action": "E1, E2, E3 — gửi lời mời, đăng quảng cáo hoặc phát thẻ, rồi xác nhận tiền nhận.",
-      "why_now": "Cần rà cách thể hiện giá trọn gói, phạm vi, thời hạn và cách xác nhận thanh toán trước giao dịch đầu tiên.",
+      "issue": "Xác nhận thanh toán, chứng từ và cách ghi nhận khoản thu trước.",
+      "linked_action": "E1/E2/E3 — nhận chuyển khoản hoặc tiền mặt.",
+      "why_now": "Cần kiểm tra chứng từ và cách ghi nhận phù hợp với hình thức kinh doanh của xưởng trước khi nhận tiền.",
       "status": "issue_spotting_unverified",
       "basis": null,
       "freshness": "unavailable"
     },
     {
-      "issue": "Quyền liên hệ khách quen và cách xử lý thông tin liên hệ, thanh toán.",
-      "linked_action": "E1, E2, E3 — nhắn qua Zalo và ghi nhận khách đã trả tiền.",
-      "why_now": "Cần xem xét trước khi dùng danh sách khách hoặc chia sẻ thông tin với điểm phát thẻ.",
+      "issue": "Nội dung chào bán và thông tin khách hàng.",
+      "linked_action": "E1/E2/E3 — gửi lời chào, in bảng hoặc chạy bài và ghi nhận khách giữ chỗ.",
+      "why_now": "Tránh để khách hiểu nhầm 100.000 VND là giá cả gói; làm rõ hạng mục tính riêng và chỉ ghi thông tin cần để xác nhận hoặc hoàn tiền.",
       "status": "issue_spotting_unverified",
       "basis": null,
       "freshness": "unavailable"
     },
     {
-      "issue": "Điều kiện thu, cấn trừ và hoàn khoản giữ chỗ, gồm trường hợp khách hủy hoặc xưởng không phục vụ được.",
-      "linked_action": "Gửi điều kiện và nhận 100.000 VND giữ chỗ qua pilot.",
-      "why_now": "Đã có một lượt hủy được báo cáo; cách xử lý khoản thu và việc đã hoàn hay chưa chưa rõ.",
+      "issue": "Cách mô tả khoản giữ chỗ, việc trừ vào tổng giá và cách xử lý nếu khách đổi ý, xưởng không phục vụ được hoặc gói không mở.",
+      "linked_action": "Gửi điều kiện giữ chỗ qua Zalo trước khi nhận tiền.",
+      "why_now": "Thử nghiệm có thu tiền trước; hai bên cần hiểu cùng một cách về trường hợp giữ hoặc hoàn khoản tiền đó.",
       "status": "issue_spotting_unverified",
       "basis": null,
       "freshness": "unavailable",
       "source_session": "S2"
     },
     {
-      "issue": "Nội dung chào bán và xác nhận khoản thu: giá trọn gói, hạng mục, giới hạn bảo hành, số tiền nhận và suất đã giữ.",
-      "linked_action": "Gửi lời mời Zalo và xác nhận từng khoản thanh toán.",
-      "why_now": "Một người hủy sau khi nghe điều kiện bảo hành; điều kiện cần được trình bày rõ ngay trong lời mời, trước khi khách chuyển tiền.",
+      "issue": "Phạm vi bảo hành, ngoại lệ và cách diễn đạt để khách không hiểu khác với khả năng phục vụ của xưởng.",
+      "linked_action": "Đưa điều kiện bảo hành vào lời chào ban đầu.",
+      "why_now": "Founder báo một khách hủy sau khi nghe điều kiện bảo hành, nhưng điều khoản vướng cụ thể là unknown.",
       "status": "issue_spotting_unverified",
       "basis": null,
       "freshness": "unavailable",
       "source_session": "S2"
     },
     {
-      "issue": "Quyền dùng thông tin liên hệ để gửi lời mời và phạm vi lưu thông tin liên hệ, thanh toán.",
-      "linked_action": "Nhắn khách quen qua Zalo và ghi nhận các khoản giữ chỗ.",
-      "why_now": "Có quan hệ khách quen không tự xác nhận quyền gửi lời mời; phép thử cũng tạo thêm dữ liệu thanh toán cần xử lý.",
+      "issue": "Xác nhận thanh toán, chứng từ có thể cần và cách ghi nhận khoản thu hoặc hoàn.",
+      "linked_action": "Nhận và đối soát khoản giữ chỗ.",
+      "why_now": "Cần phân biệt tiền đã nhận, tiền đã hoàn và suất còn hiệu lực, tránh nhầm cho cả khách lẫn xưởng.",
+      "status": "issue_spotting_unverified",
+      "basis": null,
+      "freshness": "unavailable",
+      "source_session": "S2"
+    },
+    {
+      "issue": "Việc dùng thông tin liên hệ của khách quen để chào gói và lưu dữ liệu giao dịch trên Zalo.",
+      "linked_action": "Nhắn khách quen và ghi nhận phản hồi, thanh toán.",
+      "why_now": "Đổi sang nhắn trực tiếp làm phát sinh câu hỏi về phạm vi liên hệ phù hợp và dữ liệu tối thiểu cần giữ.",
       "status": "issue_spotting_unverified",
       "basis": null,
       "freshness": "unavailable",
@@ -298,36 +307,41 @@
   ],
   "next_actions": [
     {
-      "text": "Đối chiếu từng khoản E2 với từ khóa Zalo, tình trạng khách mới và trạng thái hủy/hoàn; dữ liệu nào thiếu thì ghi unknown.",
+      "text": "Đối soát 2 khoản của E3: lượt hủy có thuộc nhóm đã trả không và khoản nào đã hoàn.",
       "status": "proposed",
       "session_id": "S2"
     },
     {
-      "text": "Chốt lời mời và số suất thật cho phép thử khách quen; cuối 48 giờ đối chiếu các khoản còn hiệu lực với ngưỡng đã đặt.",
+      "text": "Chốt sức chứa, giờ rảnh và lời chào thống nhất trước khi nhắn khách quen.",
+      "status": "proposed",
+      "session_id": "S2"
+    },
+    {
+      "text": "Cuối 48 giờ, đối chiếu số người xác nhận nhận đủ lời chào và số suất đã trả còn hiệu lực với tiêu chí của thử nghiệm.",
       "status": "proposed",
       "session_id": "S2"
     }
   ],
   "open_questions": [
-    "Giá trọn gói và các hạng mục cụ thể là gì; 100.000 VND được trừ hoặc hoàn trong trường hợp nào?",
-    "Trong 6 tháng, mày có thể cam kết bao nhiêu suất mà không làm trễ khách sửa xe thường ngày?"
+    "Tổng giá gói, số lượt và quyền lợi cụ thể là gì? Khoản 100.000 VND được trừ vào giá gói và hoàn trong trường hợp nào?",
+    "Trong 72 giờ tới mày còn trống bao nhiêu giờ, và sau đó xưởng có thể phục vụ chắc chắn bao nhiêu suất mà không chen lịch khách hiện tại?"
   ],
   "sessions": [
     {
       "id": "S1",
       "mode": "intake",
-      "started_at": "2026-11-24T16:24:05Z",
+      "started_at": "2026-11-24T16:31:53Z",
       "model": {
         "model": "gpt-6.2-sol",
         "provider": "openai-codex",
         "billing_mode": "subscription_included",
         "source": "~/.hermes/state.db",
         "verified": true,
-        "last_seen_epoch": 1795537444.9166698,
+        "last_seen_epoch": 1795537913.398261,
         "api_call_count": 1,
-        "call_started_epoch": 1795537389.8311522,
-        "call_finished_epoch": 1795537445.071007,
-        "latency_seconds": 55.24
+        "call_started_epoch": 1795537859.094465,
+        "call_finished_epoch": 1795537913.545561,
+        "latency_seconds": 54.45
       },
       "prompt_sha256": "04b0f1033874bd5cebde1d35decc4f1c28bee580120302a38799a4dbac4914da",
       "parsed_summary": {
@@ -348,27 +362,27 @@
     {
       "id": "S2",
       "mode": "new_session",
-      "started_at": "2026-11-24T16:24:51Z",
+      "started_at": "2026-11-24T16:32:50Z",
       "model": {
         "model": "gpt-6.2-sol",
         "provider": "openai-codex",
         "billing_mode": "subscription_included",
         "source": "~/.hermes/state.db",
         "verified": true,
-        "last_seen_epoch": 1795537490.9058821,
-        "api_call_count": 1,
-        "call_started_epoch": 1795537445.0921931,
-        "call_finished_epoch": 1795537491.048222,
-        "latency_seconds": 45.96
+        "last_seen_epoch": 1795537969.9128058,
+        "api_call_count": 2,
+        "call_started_epoch": 1795537913.558742,
+        "call_finished_epoch": 1795537970.056795,
+        "latency_seconds": 56.5
       },
-      "prompt_sha256": "c016ed72b9bdfe4e1122c310489690b6377a06cb8e6897d2980758b60301c9c2",
+      "prompt_sha256": "39d35944b2e2ae528153a7e8990db57c29a15237f5f2e0221a1b38e7397c7ef6",
       "parsed_summary": {
         "verdict": "REVISE",
         "assumption_updates": [
-          "A3"
+          "A4"
         ],
-        "next_experiment_hypothesis": "Trong 48 giờ, ít nhất 2 trong 10 khách quen được mời qua Zalo sẽ thực trả 100.000 VND giữ chỗ và chưa hủy tại thời điểm chốt, sau khi đã nhận đầy đủ giá, hạng mục, điều kiện bảo hành và hủy/hoàn.",
-        "legal_issues": 3
+        "next_experiment_hypothesis": "Trong 48 giờ, ít nhất 2 khách quen sẽ thực trả đủ 100.000 VND mỗi người sau khi nhận cùng một lời chào ghi rõ tổng giá, quyền lợi, bảo hành và điều kiện giữ chỗ.",
+        "legal_issues": 4
       }
     }
   ]

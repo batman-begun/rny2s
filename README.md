@@ -14,7 +14,7 @@ An AI venture companion for solo founders, indie makers and small teams moving f
 4. See the executed [Slice 1 loop evidence](verification/SLICE1.md) — intake → founder lock → persisted state → new session → result → next step.
 
 ```text
-python3 -m unittest discover tests          # 36/36 pass
+python3 -m unittest discover tests          # 37/37 pass
 python3 -m harness.loop_runner --run-all    # live two-session loop, both cases
 ```
 

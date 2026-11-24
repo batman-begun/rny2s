@@ -6,11 +6,11 @@
 
 ```text
 $ python3 -m unittest discover tests
-Ran 36 tests in 0.04s
+Ran 37 tests in 0.04s
 OK
 ```
 
-36 tests = 15 Slice 0 tests (evaluator + fixtures) + 21 Slice 1 tests (state persistence and lock rules, locked-term immutability, budget ledger, memory fidelity, result grounding, legal boundary, Vietnamese money parsing, offline end-to-end loop).
+37 tests = 15 Slice 0 tests (evaluator + fixtures) + 22 Slice 1 tests (state persistence and lock rules, locked-term immutability, budget ledger, memory fidelity, result grounding, legal boundary, Vietnamese money parsing, offline end-to-end loop).
 
 ```text
 $ python3 -m harness.loop_runner --run-all

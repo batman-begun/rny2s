@@ -1,29 +1,29 @@
 {
   "experiment": {
     "id": "E1",
-    "hypothesis": "Ít nhất 3 trong 10 sinh viên đang ứng tuyển xác nhận đã xem lời chào trong group sẽ chọn một suất ở giá 150.000 VND.",
-    "action": "Dành tối đa 3 giờ: đăng ở một group cho phép, kèm mẫu CV trước–sau tự tạo và lời chào 'chỉnh 1 CV tiếng Việt + phần Giới thiệu LinkedIn, 150.000 VND'. Nêu ba khung giờ thật dự kiến; mời sinh viên đang ứng tuyển nhắn riêng 'chọn khung X với giá 150.000 VND' hoặc 'đã xem giá, không chọn'. Nói rõ đây là ghi nhận ý định, chưa xác nhận lịch, không thu tiền và không cần gửi CV.",
+    "hypothesis": "Trong 48 giờ, ít nhất 2 sinh viên sẽ chọn khung giờ ở giá thử 100.000 VND qua một bài đăng group.",
+    "action": "Xin phép quản trị viên một group rồi đăng một bài nêu rõ suất góp ý CV tiếng Việt và phần giới thiệu LinkedIn trong 30 phút, giá 100.000 VND và 3 khung giờ dự kiến. Ai chấp nhận giá thì nhắn riêng mã khung giờ. Nói rõ đây là đăng ký ý định, chưa xác nhận lịch; không nhận tiền hay hồ sơ. Tối đa 2 giờ công.",
     "window_hours": 48,
     "cost_cap": {
       "amount": 0,
       "currency": "VND"
     },
-    "success_signal": "Ít nhất 3 trong 10 phản hồi hợp lệ đầu tiên chọn một khung giờ và xác nhận giá.",
-    "failure_signal": "Có đủ 10 phản hồi hợp lệ nhưng chỉ 0–1 người chọn; đúng 2 người chọn hoặc chưa đủ 10 phản hồi thì chưa kết luận.",
+    "success_signal": "Ít nhất 2 sinh viên khác nhau nhắn mã khung giờ và xác nhận chấp nhận giá.",
+    "failure_signal": "Dưới 2 người chọn sau khi ít nhất 8 sinh viên đang ứng tuyển xác nhận đã thấy giá; nếu không đạt mức tiếp cận đó hoặc bài không được duyệt, kết quả chưa đủ dữ liệu.",
     "linked_assumptions": [
       "A1",
       "A2",
       "A3"
     ],
-    "tradeoffs": "Kết quả chỉ phản ánh người chịu phản hồi; lượt xem và lượt thích không tính."
+    "tradeoffs": "Gần với bán công khai nhất, nhưng ít phản hồi có thể do ít người thấy bài."
   },
   "decision": {
     "id": "D1",
     "type": "experiment_lock",
-    "date": "2026-11-24T16:22:25Z",
+    "date": "2026-11-24T16:30:11Z",
     "owner": "founder",
     "experiment_id": "E1",
-    "decision": "Lock E1: Dành tối đa 3 giờ: đăng ở một group cho phép, kèm mẫu CV trước–sau tự tạo và lời chào 'chỉnh 1 CV tiếng Việt + phần Giới thiệu LinkedIn, 150.000 VND'. Nêu ba khung giờ thật dự kiến; mời sinh viên đang ứng tuyển nhắn riêng 'chọn khung X với giá 150.000 VND' hoặc 'đã xem giá, không chọn'. Nói rõ đây là ghi nhận ý định, chưa xác nhận lịch, không thu tiền và không cần gửi CV.",
+    "decision": "Lock E1: Xin phép quản trị viên một group rồi đăng một bài nêu rõ suất góp ý CV tiếng Việt và phần giới thiệu LinkedIn trong 30 phút, giá 100.000 VND và 3 khung giờ dự kiến. Ai chấp nhận giá thì nhắn riêng mã khung giờ. Nói rõ đây là đăng ký ý định, chưa xác nhận lịch; không nhận tiền hay hồ sơ. Tối đa 2 giờ công.",
     "rationale": "Tao chọn thử nghiệm rẻ nhất và nhanh nhất để biết sinh viên có thật sự cần và có chịu trả tiền không, trước khi bỏ thời gian làm thương hiệu.",
     "status": "approved"
   }

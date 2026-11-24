@@ -242,7 +242,8 @@ def choose_experiment(case: Dict[str, Any], parsed: Dict[str, Any]) -> Dict[str,
     raise RuntimeError(f"unknown selection rule {rule}")
 
 
-def build_state(case: Dict[str, Any], parsed: Dict[str, Any]) -> VentureState:
+def build_state(case: Dict[str, Any], parsed: Dict[str, Any],
+                path: Optional[Path] = None) -> VentureState:
     assumptions = []
     for item in parsed.get("assumptions", []):
         assumptions.append({
@@ -284,7 +285,7 @@ def build_state(case: Dict[str, Any], parsed: Dict[str, Any]) -> VentureState:
         experiments=experiments,
         legal_exposures=legal,
         open_questions=parsed.get("open_questions", []),
-        path=OUTPUT_DIR / case["id"] / "state.json",
+        path=path or (OUTPUT_DIR / case["id"] / "state.json"),
     )
 
 
@@ -386,7 +387,7 @@ def run_case(case: Dict[str, Any], dry_run: bool, attempts: int = 2) -> Dict[str
         (case_dir / "session1.attempt1.raw.txt").unlink(missing_ok=True)
         (case_dir / "session1.attempt1.parsed.json").unlink(missing_ok=True)
 
-    state = build_state(case, parsed_intake)
+    state = build_state(case, parsed_intake, case_dir / "state.json")
     state.record_intake_session("S1", provenance["intake"], sha256_text(intake_prompt), parsed_intake)
     state.save()
 

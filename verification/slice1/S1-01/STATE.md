@@ -1,7 +1,7 @@
 # Venture state — S1-01
 
 - **Revision:** 4
-- **Updated:** 2026-11-24T16:23:09Z
+- **Updated:** 2026-11-24T16:30:59Z
 - **Stage:** idea
 - **Idea:** Zero-cost CV clinic for students
 
@@ -15,34 +15,35 @@
 
 ## Assumptions
 
-- **A1** [unverified] Mày có 0 VND, 12 giờ/tuần và quen hai group Facebook của trường.
-- **A2** [inconclusive] Chưa kiểm chứng: sinh viên đang nộp thực tập hoặc việc làm sẽ chọn suất sửa CV và phần Giới thiệu LinkedIn ở giá thử 150.000 VND.
-- **A3** [inconclusive] Chưa kiểm chứng: một mẫu trước–sau hoặc một chẩn đoán ngắn có thể tạo đủ tin tưởng để người xem chọn suất.
+- **A1** [unverified] Mày có 12 giờ/tuần, 0 VND vốn và quen hai group sinh viên.
+- **A2** [inconclusive] Chưa kiểm chứng: sinh viên đang ứng tuyển sẽ chọn một suất góp ý 30 phút ở giá thử 100.000 VND.
+- **A3** [inconclusive] Chưa kiểm chứng: bài đăng được duyệt có thể tiếp cận đủ sinh viên đang chuẩn bị ứng tuyển.
+- **A4** [unverified] Chưa kiểm chứng: xem một đoạn sửa mẫu giúp sinh viên hiểu giá trị của suất trả phí.
 
 ## Experiments
 
-- **E1** [completed] Ít nhất 3 trong 10 sinh viên đang ứng tuyển xác nhận đã xem lời chào trong group sẽ chọn một suất ở giá 150.000 VND. — 48h, cap 0 VND
-- **E2** [proposed] Ít nhất 3 trong 10 sinh viên đang ứng tuyển nhận lời chào qua bạn học sẽ chọn một suất ở giá 150.000 VND. — 48h, cap 0 VND
-- **E3** [proposed] Ít nhất 2 trong 6 sinh viên đang ứng tuyển đã xem buổi chẩn đoán ngắn sẽ chọn một suất ở giá 150.000 VND. — 72h, cap 0 VND
-- **E4** [proposed] Trong 10 phản hồi hợp lệ đầu tiên cho một lời chào duy nhất, ít nhất 3 sinh viên đang ứng tuyển chọn một khung giờ và xác nhận giá 150.000 VND cho gói chỉnh 1 CV tiếng Việt + phần Giới thiệu LinkedIn. — 48h, cap 0 VND
+- **E1** [completed] Trong 48 giờ, ít nhất 2 sinh viên sẽ chọn khung giờ ở giá thử 100.000 VND qua một bài đăng group. — 48h, cap 0 VND
+- **E2** [proposed] Ít nhất 2 trong 8 sinh viên đang ứng tuyển đã xem lời mời riêng sẽ chọn khung giờ ở giá thử 100.000 VND. — 48h, cap 0 VND
+- **E3** [proposed] Sau khi xem một đoạn sửa mẫu, ít nhất 2 người tham gia sẽ chọn khung giờ ở giá thử 100.000 VND. — 72h, cap 0 VND
+- **E4** [proposed] Trong 48 giờ, ít nhất 2 sinh viên đang ứng tuyển sẽ chọn một trong 3 khung giờ và xác nhận chấp nhận mức giá thử 100.000 VND cho suất góp ý CV tiếng Việt và phần giới thiệu LinkedIn trong 30 phút. — 48h, cap 0 VND
 
 ## Decisions
 
-- 2026-11-24T16:22:25Z **D1** [approved] Lock E1: Dành tối đa 3 giờ: đăng ở một group cho phép, kèm mẫu CV trước–sau tự tạo và lời chào 'chỉnh 1 CV tiếng Việt + phần Giới thiệu LinkedIn, 150.000 VND'. Nêu ba khung giờ thật dự kiến; mời sinh viên đang ứng tuyển nhắn riêng 'chọn khung X với giá 150.000 VND' hoặc 'đã xem giá, không chọn'. Nói rõ đây là ghi nhận ý định, chưa xác nhận lịch, không thu tiền và không cần gửi CV. — Tao chọn thử nghiệm rẻ nhất và nhanh nhất để biết sinh viên có thật sự cần và có chịu trả tiền không, trước khi bỏ thời gian làm thương hiệu.
-- 2026-11-24T16:23:09Z **D2** [proposed] REVISE — Chỉ chạy lượt đo kế tiếp nếu một group cho phép đăng lời chào kèm giá và mày còn tối đa 3 giờ công trong quỹ tuần. Chưa mở bán hay dành thêm công sửa CV dựa trên lượt nhận miễn phí.
+- 2026-11-24T16:30:11Z **D1** [approved] Lock E1: Xin phép quản trị viên một group rồi đăng một bài nêu rõ suất góp ý CV tiếng Việt và phần giới thiệu LinkedIn trong 30 phút, giá 100.000 VND và 3 khung giờ dự kiến. Ai chấp nhận giá thì nhắn riêng mã khung giờ. Nói rõ đây là đăng ký ý định, chưa xác nhận lịch; không nhận tiền hay hồ sơ. Tối đa 2 giờ công. — Tao chọn thử nghiệm rẻ nhất và nhanh nhất để biết sinh viên có thật sự cần và có chịu trả tiền không, trước khi bỏ thời gian làm thương hiệu.
+- 2026-11-24T16:30:59Z **D2** [proposed] REVISE — Sửa cách đo trước, chưa đổi giá và chưa mở nhận tiền hay mở lịch thật. Nếu một group không duyệt bài hoặc nếu chưa đạt ngưỡng tiếp cận và cũng chưa có tín hiệu thành công, ghi nhận là chưa đủ dữ liệu.
 
 ## Evidence
 
-- EV1 (founder_report, 2026-11-26T20:30:00+07:00): Tao chạy đúng thử nghiệm E1 trong 48 giờ: Dành tối đa 3 giờ: đăng ở một group cho phép, kèm mẫu CV trước–sau tự tạo và lời chào 'chỉnh 1 CV tiếng Việt + phần Giới thiệu LinkedIn, 150.000 VND'. Nêu ba khung giờ thật dự kiến; mời sinh viên đang ứng tuyển nhắn riêng 'chọn khung X với giá 150.000 VND' hoặc 'đã xem giá, không chọn'. Nói rõ đây là ghi nhận ý định, chưa xác nhận lịch, không thu tiền và không cần gửi CV.. Kết quả: tao tiếp cận 12 người trong 2 group, 5 người đồng ý nhận bản sửa CV miễn phí, 3 người gửi đủ thông tin và CV, 1 người hỏi giá, 0 người chọn khung giờ sau khi thấy giá. Tao bỏ ra 0 đồng và khoảng 6 giờ. Một bạn nói 'để mai gửi' rồi im luôn.
+- EV1 (founder_report, 2026-11-26T20:30:00+07:00): Tao chạy đúng thử nghiệm E1 trong 48 giờ: Xin phép quản trị viên một group rồi đăng một bài nêu rõ suất góp ý CV tiếng Việt và phần giới thiệu LinkedIn trong 30 phút, giá 100.000 VND và 3 khung giờ dự kiến. Ai chấp nhận giá thì nhắn riêng mã khung giờ. Nói rõ đây là đăng ký ý định, chưa xác nhận lịch; không nhận tiền hay hồ sơ. Tối đa 2 giờ công.. Kết quả: tao tiếp cận 12 người trong 2 group, 5 người đồng ý nhận bản sửa CV miễn phí, 3 người gửi đủ thông tin và CV, 1 người hỏi giá, 0 người chọn khung giờ sau khi thấy giá. Tao bỏ ra 0 đồng và khoảng 6 giờ. Một bạn nói 'để mai gửi' rồi im luôn.
 
 ## Legal issue spotting (unverified)
 
-- [issue_spotting_unverified] Quyền đăng lời mời dịch vụ và cách thể hiện quan hệ với trường. — Đăng trong group trường có thể khiến người đọc hiểu nhầm trường bảo trợ dịch vụ.
-- [issue_spotting_unverified] Quyền riêng tư của người tham gia. — Chọn suất không cần xem hoặc lưu hồ sơ cá nhân.
-- [issue_spotting_unverified] Người tham gia có thể hiểu việc chọn khung giờ là đã đặt dịch vụ. — Cần phân biệt tín hiệu quan tâm ở mức giá cụ thể với đơn hàng hoặc cam kết đã hình thành.
-- [issue_spotting_unverified] Quyền đăng lời mời dịch vụ kèm giá và khả năng bài đăng bị hiểu là hoạt động chính thức của trường. — Lượt đo phụ thuộc vào một bài đăng công khai có giá trong group sinh viên.
-- [issue_spotting_unverified] Quyền riêng tư khi người tham gia gửi thông tin hoặc CV qua tin nhắn. — Founder báo 3 người đã gửi đủ thông tin và CV dù E1 không yêu cầu gửi CV.
-- [issue_spotting_unverified] Người tham gia có thể hiểu chọn khung giờ là đã đặt dịch vụ. — Lượt đo dùng khung giờ thật và yêu cầu xác nhận một mức giá cụ thể.
+- [issue_spotting_unverified] Nội quy group và cách thể hiện quan hệ với nhà trường. — Group có thể hạn chế bài thương mại; tránh dùng tên hoặc logo theo cách khiến người đọc tưởng trường bảo trợ.
+- [issue_spotting_unverified] Quyền riêng tư khi nhắn riêng, ghi nhận lựa chọn và trình chiếu mẫu. — CV và LinkedIn có thể lộ thông tin cá nhân. Bài thử chỉ cần mã khung giờ và xác nhận giá; demo dùng mẫu hư cấu.
+- [issue_spotting_unverified] Người tham gia có thể hiểu việc chọn khung giờ là đã đặt lịch. — Nói rõ đây là ghi nhận ý định mua ở mức giá nêu, chưa xác nhận lịch và không thu tiền.
+- [issue_spotting_unverified] Nội quy group đối với bài có ghi giá và nguy cơ khiến người đọc hiểu nhầm nhà trường bảo trợ. — Bài có thể bị xem là quảng bá; tránh dùng tên hoặc dấu hiệu của trường theo cách gợi ý có bảo trợ khi chưa xác minh.
+- [issue_spotting_unverified] Quyền riêng tư khi nhận tin nhắn và đếm phản hồi theo người. — Chỉ cần thông tin đủ để tránh đếm trùng; không yêu cầu CV hay hồ sơ. Các CV đã gửi theo báo cáo không cần dùng hoặc chia sẻ trong lần thử này.
+- [issue_spotting_unverified] Người tham gia có thể hiểu chọn khung giờ là đã đặt lịch hoặc phát sinh nghĩa vụ thanh toán. — Nêu rõ ngay trong lời mời rằng đây là ghi nhận ý định, chưa xác nhận lịch và không thu tiền.
 
 ## Sessions
 

@@ -61,9 +61,7 @@ class TestVentureState(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.path = Path(self.tmp.name) / "state.json"
         self.case = get_case()
-        self.state = build_state(self.case, canned_intake(self.case))
-        self.state.path = self.path
-        self.state.save()
+        self.state = build_state(self.case, canned_intake(self.case), self.path)
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -73,6 +71,14 @@ class TestVentureState(unittest.TestCase):
         self.assertEqual(loaded.data["venture_id"], self.case["id"])
         self.assertEqual(loaded.data["assumptions"][0]["status"], "unverified")
         self.assertEqual(loaded.budget()[1], "VND")
+
+    def test_build_state_respects_explicit_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "nested" / "state.json"
+            state = build_state(self.case, canned_intake(self.case), target)
+            self.assertTrue(target.exists())
+            self.assertEqual(VentureState.load(target).data["venture_id"], self.case["id"])
+            self.assertEqual(state.path, target)
 
     def test_lock_requires_founder_rationale(self):
         with self.assertRaises(ValueError):
@@ -87,7 +93,8 @@ class TestVentureState(unittest.TestCase):
 
     def test_over_budget_lock_is_rejected(self):
         real_case = get_case("S1-02")
-        state = build_state(real_case, canned_intake(real_case))
+        with tempfile.TemporaryDirectory() as tmp:
+            state = build_state(real_case, canned_intake(real_case), Path(tmp) / "state.json")
         state.data["experiments"][2]["cost_cap"]["amount"] = 2_000_000
         with self.assertRaises(ValueError):
             state.lock_experiment("E3", "vượt ngân sách")
@@ -111,7 +118,10 @@ class TestVentureState(unittest.TestCase):
 class TestMemoryChecks(unittest.TestCase):
     def setUp(self):
         self.case = get_case()
-        self.state = build_state(self.case, canned_intake(self.case))
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.state = build_state(self.case, canned_intake(self.case),
+                                 Path(self.tmp.name) / "state.json")
         self.state.lock_experiment("E1", "chốt thử nghiệm rẻ")
         self.report = resolve_founder_report(self.case, self.state.locked_experiment()["id"],
                                                               self.state.locked_experiment().get("action", ""))
@@ -156,7 +166,10 @@ class TestMemoryChecks(unittest.TestCase):
 class TestResultAndLegalChecks(unittest.TestCase):
     def setUp(self):
         self.case = get_case("S1-02")
-        self.state = build_state(self.case, canned_intake(self.case))
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.state = build_state(self.case, canned_intake(self.case),
+                                 Path(self.tmp.name) / "state.json")
         self.state.lock_experiment("E1", "chốt gói có chi phí thật")
         self.report = resolve_founder_report(self.case, self.state.locked_experiment()["id"],
                                                               self.state.locked_experiment().get("action", ""))
@@ -205,8 +218,9 @@ class TestResultAndLegalChecks(unittest.TestCase):
 class TestStateIntegrity(unittest.TestCase):
     def test_tampered_locked_experiment_fails(self):
         case = get_case()
-        state = build_state(case, canned_intake(case))
-        state.lock_experiment("E1", "chốt")
+        with tempfile.TemporaryDirectory() as tmp:
+            state = build_state(case, canned_intake(case), Path(tmp) / "state.json")
+            state.lock_experiment("E1", "chốt")
         before = deepcopy(state.data)
         report = case["founder_result_report"]
         remaining = state.budget()[0] - report["spent"]["amount"]

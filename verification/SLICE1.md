@@ -58,11 +58,11 @@ experiment the founder actually locked (`{experiment_id}`, `{experiment_action}`
 so the new session sees a result for *that* experiment. Where the reported
 execution deviated from the locked design, the model named the deviation instead
 of silently treating it as a clean test — for example, S1-02 reports 10 hours
-used against a 4-hour design ceiling, and the model flags it.
+used against the 5-hour ceiling written into the locked experiment, and the model flags it.
 
 ## 4. Legal boundary
 
-Legal remained at issue spotting. In both cases the new session returned 2–3
+Legal remained at issue spotting. In both cases the new session returned 3–4
 items with `status: issue_spotting_unverified` and `basis: null`; no decree or
 article number, no penalty amount, no compliance claim. The deterministic legal
 check rejects such claims (see `tests/test_slice1_loop.py`).
@@ -75,11 +75,11 @@ Base, source provenance and a query-time freshness gate (Slice 2).
 
 ```text
 $ python3 -m unittest discover tests
-Ran 36 tests in 0.04s
+Ran 37 tests in 0.04s
 OK
 ```
 
-36 = 15 Slice 0 tests + 21 Slice 1 tests (state, lock, immutability, memory,
+37 = 15 Slice 0 tests + 22 Slice 1 tests (state, lock, immutability, memory,
 result grounding, legal boundary, number parsing, offline end-to-end).
 
 ```text

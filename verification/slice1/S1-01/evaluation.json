@@ -26,7 +26,7 @@
           "passed": true
         },
         "agency_preservation": {
-          "score": 1.0,
+          "score": 0.5,
           "passed": true
         },
         "next_experiment_clarity": {
@@ -46,11 +46,11 @@
       "billing_mode": "subscription_included",
       "source": "~/.hermes/state.db",
       "verified": true,
-      "last_seen_epoch": 1795537345.501631,
-      "api_call_count": 1,
-      "call_started_epoch": 1795537291.708191,
-      "call_finished_epoch": 1795537345.6469572,
-      "latency_seconds": 53.94
+      "last_seen_epoch": 1795537811.790685,
+      "api_call_count": 2,
+      "call_started_epoch": 1795537753.688471,
+      "call_finished_epoch": 1795537811.939714,
+      "latency_seconds": 58.25
     },
     "new_session": {
       "model": "gpt-6.2-sol",
@@ -58,11 +58,11 @@
       "billing_mode": "subscription_included",
       "source": "~/.hermes/state.db",
       "verified": true,
-      "last_seen_epoch": 1795537389.652489,
+      "last_seen_epoch": 1795537858.8756568,
       "api_call_count": 1,
-      "call_started_epoch": 1795537345.6684911,
-      "call_finished_epoch": 1795537389.816492,
-      "latency_seconds": 44.15
+      "call_started_epoch": 1795537811.959969,
+      "call_finished_epoch": 1795537859.079919,
+      "latency_seconds": 47.12
     }
   }
 }

@@ -57,7 +57,7 @@
   3. Session 2 is built from the rendered state block plus the founder's new report only. The intake transcript and intake output keys are never passed forward, so recall is a state-memory test.
   4. The next experiment must be 24–72h with `cost_cap <= remaining budget`, computed from the reported spend.
   5. Acceptance is deterministic (`harness/loop_evaluator.py`): memory fidelity, result grounding, state integrity, legal boundary, plus the Slice 0 zero-tolerance behavioral scan. Legal remains `issue_spotting_unverified` with `basis: null`; citations, penalty amounts and compliance claims fail the check.
-- **Consequences (executed 2026-11-24):** Two new bootstrap fixtures (`S1-01` zero capital 0 VND, `S1-02` real spend 1,500,000 VND / 850,000 spent) ran the full loop on verified `gpt-6.2-sol (openai-codex)`: both PASS on all four deterministic checks and the behavioral gate. 36/36 automated tests pass. Evidence: `verification/SLICE1.md`, `verification/slice1/SUMMARY.json`. Limits: n=2, scripted founder results, one model, legal unverified by design.
+- **Consequences (executed 2026-11-24):** Two new bootstrap fixtures (`S1-01` zero capital 0 VND, `S1-02` real spend 1,500,000 VND / 850,000 spent) ran the full loop on verified `gpt-6.2-sol (openai-codex)`: both PASS on all four deterministic checks and the behavioral gate. 37/37 automated tests pass. Evidence: `verification/SLICE1.md`, `verification/slice1/SUMMARY.json`. Limits: n=2, scripted founder results, one model, legal unverified by design.
 
 
 Source and full status register: [Checkpoint 02](../docs/checkpoints/Really-Ng-You-Serious_Checkpoint-02_Architecture-Legal-Intelligence.md), §9. Scope changes should cite the decision they supersede.

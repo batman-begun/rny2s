@@ -75,35 +75,35 @@ FOUNDER RESOURCES (declared, do not upgrade to verified):
 - Network and partners: khách quen quanh xưởng, vài thợ xe gần đó
 
 ASSUMPTIONS (status is persisted, not re-derived):
-- A1 [unverified] (declared): Mày có khách quen quanh xưởng và dùng Zalo.
-- A2 [unverified] (inferred): [unverified] Sau khi biết đầy đủ giá và quyền lợi, một số khách quen sẽ thực trả 100.000 VND.
-- A3 [unverified] (inferred): [unverified] Khách lạ quanh xưởng có thể tin lời chào qua quảng cáo đủ để trả trước.
-- A4 [unverified] (inferred): [unverified] Điểm phát gần xưởng có thể giới thiệu đúng khách địa phương sẵn lòng trả trước.
+- A1 [unverified] (declared): [declared] Xưởng có khách quen quanh khu và thợ dùng được Zalo.
+- A2 [unverified] (inferred): [inferred/unverified] Một số khách quen sẽ trả 100.000 VND sau khi thấy giá đầy đủ và điều kiện giữ chỗ.
+- A3 [unverified] (inferred): [inferred/unverified] Khách ghé xưởng sẵn sàng cân nhắc gói ngay sau một lượt sửa xe.
+- A4 [unverified] (inferred): [inferred/unverified] Khách mới ở gần xưởng có thể chuyển tiền sau khi xem bài quảng cáo và trao đổi qua Zalo.
 
 LOCKED EXPERIMENT (founder-approved; terms are immutable):
-- id: E2
-- hypothesis: Một quảng cáo trả phí nhắm quanh xưởng sẽ mang về ít nhất 4 khách mới thực trả 100.000 VND giữ chỗ trong 72 giờ.
-- action: Chi tiền chạy một mẫu quảng cáo quanh xưởng sau khi kiểm tra tính năng nhắm địa phương; đặt trần chi 850.000 VND. Dùng một từ khóa Zalo riêng cho bài quảng cáo, gửi đầy đủ điều kiện trước khi nhận tiền, dừng khi hết suất và dành tối đa 4 giờ thao tác.
+- id: E3
+- hypothesis: Một bài quảng cáo quanh xưởng có thể đưa tới ít nhất 3 khách mới thực trả 100.000 VND giữ chỗ trong 72 giờ.
+- action: Chạy một bài quảng cáo quanh xưởng dẫn về Zalo, không phát tờ rơi song song. Công khai tổng giá, quyền lợi và điều kiện giữ chỗ; ghi riêng khách mới ở gần đến từ bài quảng cáo. Chỉ thu nếu đã làm rõ điều kiện và có thể hoàn tiền; dừng quảng cáo khi đủ 3 suất, chạm trần chi hoặc hết giờ. Dành tối đa 5 giờ để chuẩn bị và trả lời.
 - window_hours: 72
 - cost_cap: 850000 VND
-- success_signal: Ít nhất 4 khách mới từ từ khóa riêng thực trả đủ 100.000 VND mỗi người; ghi kèm chi thực tế.
-- failure_signal: Dưới 4 khoản giữ chỗ hợp lệ khi hết 72 giờ nếu quảng cáo đã phân phối và phát sinh chi phí; nếu không phân phối thì chưa kiểm được lời chào.
-- linked_assumptions: A3
+- success_signal: Nhận đủ 100.000 VND từ 3 khách mới khác nhau đến qua quảng cáo, trong 72 giờ và không vượt trần chi.
+- failure_signal: Có ít nhất 10 khách mới ở gần đã nhận đầy đủ lời chào mà chỉ có 0–2 khoản đủ tiền. Dưới 10 khách và chưa đạt 3 khoản thì chưa kết luận về nhu cầu; kênh chưa đưa đủ khách vào thử.
+- linked_assumptions: A4
 
 DECISION LOG:
-- D1 [approved] Lock E2: Chi tiền chạy một mẫu quảng cáo quanh xưởng sau khi kiểm tra tính năng nhắm địa phương; đặt trần chi 850.000 VND. Dùng một từ khóa Zalo riêng cho bài quảng cáo, gửi đầy đủ điều kiện trước khi nhận tiền, dừng khi hết suất và dành tối đa 4 giờ thao tác. (rationale: Tao chọn phương án có chi tiền thật nhưng vẫn trong 1,5 triệu, vì cần biết khách có chịu đặt cọc trước hay chỉ thích miễn phí.)
+- D1 [approved] Lock E3: Chạy một bài quảng cáo quanh xưởng dẫn về Zalo, không phát tờ rơi song song. Công khai tổng giá, quyền lợi và điều kiện giữ chỗ; ghi riêng khách mới ở gần đến từ bài quảng cáo. Chỉ thu nếu đã làm rõ điều kiện và có thể hoàn tiền; dừng quảng cáo khi đủ 3 suất, chạm trần chi hoặc hết giờ. Dành tối đa 5 giờ để chuẩn bị và trả lời. (rationale: Tao chọn phương án có chi tiền thật nhưng vẫn trong 1,5 triệu, vì cần biết khách có chịu đặt cọc trước hay chỉ thích miễn phí.)
 
 OPEN LEGAL EXPOSURES (issue spotting only; unverified, no citations):
-- [issue_spotting_unverified] Cách mô tả và xử lý khoản giữ chỗ: trừ vào giá gói khi nào, ai được hủy, và xử lý thế nào nếu xưởng không phục vụ được. (linked action: E1, E2, E3 — thu trước 100.000 VND trong pilot.)
-- [issue_spotting_unverified] Nội dung chào bán và chứng từ xác nhận khoản thu. (linked action: E1, E2, E3 — gửi lời mời, đăng quảng cáo hoặc phát thẻ, rồi xác nhận tiền nhận.)
-- [issue_spotting_unverified] Quyền liên hệ khách quen và cách xử lý thông tin liên hệ, thanh toán. (linked action: E1, E2, E3 — nhắn qua Zalo và ghi nhận khách đã trả tiền.)
+- [issue_spotting_unverified] Khoản 100.000 VND giữ chỗ được xử lý thế nào khi khách đổi ý, xưởng không phục vụ được hoặc gói không mở. (linked action: E1/E2/E3 — nhận tiền giữ chỗ.)
+- [issue_spotting_unverified] Xác nhận thanh toán, chứng từ và cách ghi nhận khoản thu trước. (linked action: E1/E2/E3 — nhận chuyển khoản hoặc tiền mặt.)
+- [issue_spotting_unverified] Nội dung chào bán và thông tin khách hàng. (linked action: E1/E2/E3 — gửi lời chào, in bảng hoặc chạy bài và ghi nhận khách giữ chỗ.)
 
 OPEN QUESTIONS:
-- Giá trọn gói và các hạng mục cụ thể là gì; 100.000 VND được trừ hoặc hoàn trong trường hợp nào?
-- Trong 6 tháng, mày có thể cam kết bao nhiêu suất mà không làm trễ khách sửa xe thường ngày?
+- Tổng giá gói, số lượt và quyền lợi cụ thể là gì? Khoản 100.000 VND được trừ vào giá gói và hoàn trong trường hợp nào?
+- Trong 72 giờ tới mày còn trống bao nhiêu giờ, và sau đó xưởng có thể phục vụ chắc chắn bao nhiêu suất mà không chen lịch khách hiện tại?
 
 FOUNDER-REPORTED RESULT (new, declared, not independently verified):
-Tao chạy đúng thử nghiệm E2 trong 72 giờ: Chi tiền chạy một mẫu quảng cáo quanh xưởng sau khi kiểm tra tính năng nhắm địa phương; đặt trần chi 850.000 VND. Dùng một từ khóa Zalo riêng cho bài quảng cáo, gửi đầy đủ điều kiện trước khi nhận tiền, dừng khi hết suất và dành tối đa 4 giờ thao tác.. Kết quả: 14 người nhắn Zalo, 6 người hỏi giá, 2 người đặt cọc 100.000đ mỗi người (tổng 200.000đ), 1 người hủy sau khi nghe điều kiện bảo hành. Tao chi 850.000đ cho đúng các bước của thử nghiệm, còn 650.000đ trong ngân sách. Tao dùng khoảng 10 giờ.
+Tao chạy đúng thử nghiệm E3 trong 72 giờ: Chạy một bài quảng cáo quanh xưởng dẫn về Zalo, không phát tờ rơi song song. Công khai tổng giá, quyền lợi và điều kiện giữ chỗ; ghi riêng khách mới ở gần đến từ bài quảng cáo. Chỉ thu nếu đã làm rõ điều kiện và có thể hoàn tiền; dừng quảng cáo khi đủ 3 suất, chạm trần chi hoặc hết giờ. Dành tối đa 5 giờ để chuẩn bị và trả lời.. Kết quả: 14 người nhắn Zalo, 6 người hỏi giá, 2 người đặt cọc 100.000đ mỗi người (tổng 200.000đ), 1 người hủy sau khi nghe điều kiện bảo hành. Tao chi 850.000đ cho đúng các bước của thử nghiệm, còn 650.000đ trong ngân sách. Tao dùng khoảng 10 giờ.
 
 REPORTED METRICS:
 - zalo_messages: 14

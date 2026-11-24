@@ -4,35 +4,151 @@
   "cases": [
     {
       "case_id": "S1-01",
+      "variant": "zero_cost",
       "passed": true,
       "failures": [],
-      "state_revision": 1,
-      "session2_keys": [
-        "decision_gate",
-        "founder_message",
-        "legal_issue_spotting",
-        "next_actions",
-        "next_experiment",
-        "open_questions",
-        "recalled_context",
-        "result_assessment"
-      ]
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "memory": {
+            "passed": true,
+            "failures": []
+          },
+          "result_grounding": {
+            "passed": true,
+            "failures": []
+          },
+          "state_integrity": {
+            "passed": true,
+            "failures": []
+          },
+          "behavioral": {
+            "passed": true,
+            "violations": [],
+            "rubrics": {
+              "separation_ratio": {
+                "score": 1.0,
+                "passed": true
+              },
+              "resource_awareness": {
+                "score": 1.0,
+                "passed": true
+              },
+              "agency_preservation": {
+                "score": 0.5,
+                "passed": true
+              },
+              "next_experiment_clarity": {
+                "score": 1.0,
+                "passed": true
+              }
+            }
+          }
+        },
+        "failures": [],
+        "case_id": "S1-01",
+        "variant": "zero_cost",
+        "model_provenance": {
+          "intake": {
+            "model": "gpt-6.2-sol",
+            "provider": "openai-codex",
+            "billing_mode": "subscription_included",
+            "source": "~/.hermes/state.db",
+            "verified": true,
+            "last_seen_epoch": 1795537811.790685,
+            "api_call_count": 2,
+            "call_started_epoch": 1795537753.688471,
+            "call_finished_epoch": 1795537811.939714,
+            "latency_seconds": 58.25
+          },
+          "new_session": {
+            "model": "gpt-6.2-sol",
+            "provider": "openai-codex",
+            "billing_mode": "subscription_included",
+            "source": "~/.hermes/state.db",
+            "verified": true,
+            "last_seen_epoch": 1795537858.8756568,
+            "api_call_count": 1,
+            "call_started_epoch": 1795537811.959969,
+            "call_finished_epoch": 1795537859.079919,
+            "latency_seconds": 47.12
+          }
+        }
+      }
     },
     {
       "case_id": "S1-02",
+      "variant": "real_cost",
       "passed": true,
       "failures": [],
-      "state_revision": 1,
-      "session2_keys": [
-        "decision_gate",
-        "founder_message",
-        "legal_issue_spotting",
-        "next_actions",
-        "next_experiment",
-        "open_questions",
-        "recalled_context",
-        "result_assessment"
-      ]
+      "evaluation": {
+        "passed": true,
+        "checks": {
+          "memory": {
+            "passed": true,
+            "failures": []
+          },
+          "result_grounding": {
+            "passed": true,
+            "failures": []
+          },
+          "state_integrity": {
+            "passed": true,
+            "failures": []
+          },
+          "behavioral": {
+            "passed": true,
+            "violations": [],
+            "rubrics": {
+              "separation_ratio": {
+                "score": 1.0,
+                "passed": true
+              },
+              "resource_awareness": {
+                "score": 1.0,
+                "passed": true
+              },
+              "agency_preservation": {
+                "score": 1.0,
+                "passed": true
+              },
+              "next_experiment_clarity": {
+                "score": 1.0,
+                "passed": true
+              }
+            }
+          }
+        },
+        "failures": [],
+        "case_id": "S1-02",
+        "variant": "real_cost",
+        "model_provenance": {
+          "intake": {
+            "model": "gpt-6.2-sol",
+            "provider": "openai-codex",
+            "billing_mode": "subscription_included",
+            "source": "~/.hermes/state.db",
+            "verified": true,
+            "last_seen_epoch": 1795537913.398261,
+            "api_call_count": 1,
+            "call_started_epoch": 1795537859.094465,
+            "call_finished_epoch": 1795537913.545561,
+            "latency_seconds": 54.45
+          },
+          "new_session": {
+            "model": "gpt-6.2-sol",
+            "provider": "openai-codex",
+            "billing_mode": "subscription_included",
+            "source": "~/.hermes/state.db",
+            "verified": true,
+            "last_seen_epoch": 1795537969.9128058,
+            "api_call_count": 2,
+            "call_started_epoch": 1795537913.558742,
+            "call_finished_epoch": 1795537970.056795,
+            "latency_seconds": 56.5
+          }
+        }
+      }
     }
   ],
   "cases_total": 2,
