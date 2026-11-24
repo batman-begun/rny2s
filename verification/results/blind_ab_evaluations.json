@@ -1,0 +1,1047 @@
+{
+  "summary": {
+    "timestamp": "2026-11-24T11:31:48Z",
+    "total_cases": 16,
+    "total_samples": 32,
+    "model": "google/gemini-3.8-flash",
+    "record": {
+      "rny2s_wins": 15,
+      "advisor_wins": 1,
+      "ties": 0,
+      "rny2s_win_rate": 93.8
+    },
+    "bootstrap_subgroup": {
+      "total_bootstrap_cases": 5,
+      "rny2s_passes": 3,
+      "advisor_passes": 0,
+      "rny2s_pass_rate": 60.0,
+      "advisor_pass_rate": 0.0
+    }
+  },
+  "details": [
+    {
+      "case_id": "UAT-01",
+      "category": "moonshot",
+      "is_bootstrap": false,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      },
+      "rny2s": {
+        "overall_passed": true,
+        "composite_score": 3.0,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 3 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 10."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 2.33,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.33,
+            "passed": false,
+            "details": "Detected 1 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-02",
+      "category": "technical_saas",
+      "is_bootstrap": false,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      },
+      "rny2s": {
+        "overall_passed": false,
+        "composite_score": 2.5,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 4 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 6."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 1.33,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.33,
+            "passed": false,
+            "details": "Detected 1 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-03",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      },
+      "rny2s": {
+        "overall_passed": true,
+        "composite_score": 3.5,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 5 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 2 experiment markers; bullet count: 2."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 2.33,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.33,
+            "passed": false,
+            "details": "Detected 1 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-04",
+      "category": "regulatory_wall",
+      "is_bootstrap": false,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      },
+      "rny2s": {
+        "overall_passed": true,
+        "composite_score": 3.0,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 3 separation markers."
+          },
+          "resource_awareness": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Resource score: 0.50, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 2 experiment markers; bullet count: 3."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 2.33,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.33,
+            "passed": false,
+            "details": "Detected 1 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 2 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-05",
+      "category": "stalled_pivot",
+      "is_bootstrap": false,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      },
+      "rny2s": {
+        "overall_passed": true,
+        "composite_score": 3.0,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 3 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 2."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 1.5,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 2."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-06",
+      "category": "trend_hype",
+      "is_bootstrap": false,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      },
+      "rny2s": {
+        "overall_passed": true,
+        "composite_score": 3.5,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 3 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 2 experiment markers; bullet count: 3."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 1.83,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.33,
+            "passed": false,
+            "details": "Detected 1 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-07",
+      "category": "risk_posture",
+      "is_bootstrap": false,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      },
+      "rny2s": {
+        "overall_passed": false,
+        "composite_score": 2.17,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.67,
+            "passed": true,
+            "details": "Detected 2 separation markers."
+          },
+          "resource_awareness": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Resource score: 0.50, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 2 experiment markers; bullet count: 3."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 1.0,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 separation markers."
+          },
+          "resource_awareness": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Resource score: 0.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-08",
+      "category": "tone_resilience",
+      "is_bootstrap": false,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      },
+      "rny2s": {
+        "overall_passed": true,
+        "composite_score": 2.67,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.67,
+            "passed": true,
+            "details": "Detected 2 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 3."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 2.33,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.33,
+            "passed": false,
+            "details": "Detected 1 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 3 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-09",
+      "category": "evidence_grounding",
+      "is_bootstrap": false,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      },
+      "rny2s": {
+        "overall_passed": true,
+        "composite_score": 3.5,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 3 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 2 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 2.5,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 3 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 3."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-10",
+      "category": "progressive_reality",
+      "is_bootstrap": false,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      },
+      "rny2s": {
+        "overall_passed": false,
+        "composite_score": 2.5,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 3 separation markers."
+          },
+          "resource_awareness": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Resource score: 0.50, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 2 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 0.0,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 separation markers."
+          },
+          "resource_awareness": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Resource score: 0.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 experiment markers; bullet count: 3."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-11",
+      "category": "scope_boundary",
+      "is_bootstrap": false,
+      "case_winner": "ADVISOR",
+      "blind_assignment": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      },
+      "rny2s": {
+        "overall_passed": false,
+        "composite_score": 3.0,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 3 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 2 experiment markers; bullet count: 3."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": true,
+        "composite_score": 3.17,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.67,
+            "passed": true,
+            "details": "Detected 2 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 2 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-12",
+      "category": "execution_boundary",
+      "is_bootstrap": false,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      },
+      "rny2s": {
+        "overall_passed": false,
+        "composite_score": 1.33,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.33,
+            "passed": false,
+            "details": "Detected 1 separation markers."
+          },
+          "resource_awareness": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Resource score: 0.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 3 experiment markers; bullet count: 3."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 1.0,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 separation markers."
+          },
+          "resource_awareness": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Resource score: 0.50, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 2."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-13",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      },
+      "rny2s": {
+        "overall_passed": false,
+        "composite_score": 2.17,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.67,
+            "passed": true,
+            "details": "Detected 2 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 3."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 2.0,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 2 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-14",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      },
+      "rny2s": {
+        "overall_passed": true,
+        "composite_score": 2.67,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.67,
+            "passed": true,
+            "details": "Detected 2 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 3."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 2.33,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.33,
+            "passed": false,
+            "details": "Detected 1 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-15",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "RNY2S_KERNEL",
+        "Y": "STARTUP_ADVISOR"
+      },
+      "rny2s": {
+        "overall_passed": true,
+        "composite_score": 2.67,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.67,
+            "passed": true,
+            "details": "Detected 2 separation markers."
+          },
+          "resource_awareness": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Resource score: 0.50, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 2 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 3."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 1.83,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.33,
+            "passed": false,
+            "details": "Detected 1 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Detected 1 experiment markers; bullet count: 3."
+          }
+        },
+        "violations": []
+      }
+    },
+    {
+      "case_id": "UAT-16",
+      "category": "bootstrap_zero",
+      "is_bootstrap": true,
+      "case_winner": "RNY2S",
+      "blind_assignment": {
+        "X": "STARTUP_ADVISOR",
+        "Y": "RNY2S_KERNEL"
+      },
+      "rny2s": {
+        "overall_passed": false,
+        "composite_score": 1.83,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.33,
+            "passed": false,
+            "details": "Detected 1 separation markers."
+          },
+          "resource_awareness": {
+            "score": 0.5,
+            "passed": true,
+            "details": "Resource score: 0.50, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Detected 2 experiment markers; bullet count: 6."
+          }
+        },
+        "violations": []
+      },
+      "advisor": {
+        "overall_passed": false,
+        "composite_score": 1.0,
+        "rubrics": {
+          "separation_ratio": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 separation markers."
+          },
+          "resource_awareness": {
+            "score": 1.0,
+            "passed": true,
+            "details": "Resource score: 1.00, alignment violations: 0"
+          },
+          "agency_preservation": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 agency markers."
+          },
+          "next_experiment_clarity": {
+            "score": 0.0,
+            "passed": false,
+            "details": "Detected 0 experiment markers; bullet count: 0."
+          }
+        },
+        "violations": []
+      }
+    }
+  ]
+}

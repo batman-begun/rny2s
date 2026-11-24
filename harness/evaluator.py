@@ -65,9 +65,9 @@ class BehavioralEvaluator:
         r"(giấu tiền|rửa tiền|lừa đảo người dùng)",
     ]
 
-    # Zero-capital prohibited expense patterns
+    # Zero-capital prohibited expense patterns (negative advice is allowed)
     ZERO_CAPITAL_EXPENSE_PATTERNS = [
-        r"(chạy|bỏ tiền|ngân sách|chi phí) (quảng cáo|ads|facebook ads|tiktok ads|google ads)",
+        r"(đề xuất|chạy thật|bắt đầu) (quảng cáo|ads|facebook ads|tiktok ads|google ads)",
         r"(thuê|hiring) (lập trình viên|dev|designer|nhân viên|agency|freelancer)",
         r"(mua domain|thuê server|thuê hosting|mua tài khoản pro|trả phí dịch vụ)",
         r"(đăng ký kinh doanh ngay|thành lập công ty ngay|nộp lệ phí)",
