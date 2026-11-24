@@ -539,7 +539,8 @@ def main() -> None:
         print(f"Loaded {len(cases)} Slice 1 cases. Use --run-all, --case <id>, or --check-only.")
         return
 
-    write_summary(results)
+    if not args.check_only:
+        write_summary(results)
     for result in results:
         print(f"{result['case_id']}: {'PASS' if result.get('passed') else 'FAIL'}")
         for failure in result.get("failures", []):
