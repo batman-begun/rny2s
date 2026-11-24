@@ -1,0 +1,1 @@
+../checkpoints/Really-Ng-You-Serious_Checkpoint-02_Architecture-Legal-Intelligence.md
