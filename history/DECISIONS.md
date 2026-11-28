@@ -61,3 +61,11 @@
 
 
 Source and full status register: [Checkpoint 02](../docs/checkpoints/Really-Ng-You-Serious_Checkpoint-02_Architecture-Legal-Intelligence.md), §9. Scope changes should cite the decision they supersede.
+
+## Product governance
+
+### Repo-centric operating model
+
+- **Basis:** Owner approved using the product repository as the operating record and explicitly appointing agents to scoped roles up through Director.
+- **Decision:** Use [product policy](../intent/PRODUCT_POLICY.md) for authority and readiness, [status](../state/STATUS.md) for current priorities, this register for durable rationale, and [verification](../verification/INDEX.md) for evidence. The merge and release roles are platform-independent.
+- **Initial handoff:** Consolidate the already recorded real venture UAT gate as the active priority before the Legal KB pilot. Keep Slice 2 planned. This records the order for the current handoff and leaves appointment, initial segment, jurisdiction and release decisions open.
