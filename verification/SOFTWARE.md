@@ -1,6 +1,6 @@
 # Software verification
 
-**Status:** Slice 0 behavioral baseline **VERIFIED**; Slice 1 stateful loop **EXECUTED — 2/2 PASS**. Checks below were run on 2026-11-24 at the tested revision.
+**Status:** Slice 0 behavioral baseline **VERIFIED**; Slice 1 stateful loop **EXECUTED — 2/2 PASS**. The original checks below were run on 2026-11-24. For the later separate-process and rejection follow-up see [process gate](slice1/PROCESS_GATE.md) (47 automated tests reported) and [revision replay evidence](slice1/S1-01/revision/session3.evaluation.json). Real venture UAT is pending.
 
 ## Executed checks
 
